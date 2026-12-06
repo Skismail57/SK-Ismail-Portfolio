@@ -1,125 +1,95 @@
 // Projects Section Functionality
-document.addEventListener('DOMContentLoaded', function() {
-  // Project filtering functionality
+// - Scroll-triggered reveal (IntersectionObserver)
+// - Staggered card animation via CSS custom property --i
+// - Tab filtering with re-triggered reveal
+// - Hover effects handled by CSS (no inline transform stacking)
+document.addEventListener('DOMContentLoaded', function () {
   const projectTabs = document.querySelectorAll('.projects-tab');
   const projectBoxes = document.querySelectorAll('.project-box');
-  
-  // Initialize projects with hidden state
-  projectBoxes.forEach(box => {
-    box.style.opacity = '0';
-    box.style.transform = 'translateY(50px)';
-    box.style.transition = 'all 0.6s ease';
+
+  // Assign staggered index to each card so CSS can compute transition-delay
+  projectBoxes.forEach((box, index) => {
+    box.style.setProperty('--i', index);
   });
-  
-  // Gagan-style project animations - continuous hover effects
-  function initGaganStyleAnimations() {
-    const visibleProjects = Array.from(projectBoxes).filter(box => 
-      box.style.display !== 'none' && getComputedStyle(box).display !== 'none'
+
+  // Reveal all visible project cards (used by IntersectionObserver and after filtering)
+  function revealProjects() {
+    const visible = Array.from(projectBoxes).filter(
+      (box) => getComputedStyle(box).display !== 'none'
     );
-    
-    visibleProjects.forEach((project, index) => {
-      // Initial state
-      project.style.transform = 'translateY(0) scale(1)';
-      project.style.opacity = '1';
-      project.style.transition = 'all 0.3s ease';
-      project.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
-      
-      // Add continuous subtle animation
-      project.addEventListener('mouseenter', () => {
-        project.style.transform = 'translateY(-10px) scale(1.02)';
-        project.style.boxShadow = '0 15px 35px rgba(0,0,0,0.2)';
-      });
-      
-      project.addEventListener('mouseleave', () => {
-        project.style.transform = 'translateY(0) scale(1)';
-        project.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
-      });
-      
-      // Staggered entrance animation
-      project.style.opacity = '0';
-      project.style.transform = 'translateY(50px)';
-      
-      setTimeout(() => {
-        project.style.opacity = '1';
-        project.style.transform = 'translateY(0)';
-      }, index * 150);
+    visible.forEach((box, index) => {
+      // Reset delay based on visible order so filtered lists stagger correctly
+      box.style.setProperty('--i', index);
+      box.classList.add('revealed');
     });
   }
-  
-  // Initialize Gagan-style animations
-  setTimeout(initGaganStyleAnimations, 500);
-  
-  // Animate projects one by one
-  function animateProjectsSequentially() {
-    const visibleProjects = Array.from(projectBoxes).filter(box => 
-      box.style.display !== 'none' && getComputedStyle(box).display !== 'none'
-    );
-    
-    visibleProjects.forEach((box, index) => {
-      setTimeout(() => {
-        box.style.opacity = '1';
-        box.style.transform = 'translateY(0)';
-        
-        // Add alternating slide effects
-        if (index % 2 === 0) {
-          box.style.transform = 'translateX(-30px) translateY(0)';
-          setTimeout(() => {
-            box.style.transform = 'translateY(0)';
-          }, 100);
-        } else {
-          box.style.transform = 'translateX(30px) translateY(0)';
-          setTimeout(() => {
-            box.style.transform = 'translateY(0)';
-          }, 100);
+
+  // Hide project cards (used before re-revealing after a filter change)
+  function hideProjects() {
+    projectBoxes.forEach((box) => {
+      box.classList.remove('revealed');
+    });
+  }
+
+  // Scroll-triggered reveal: observe each card individually.
+  // (Observing the whole section fails on short viewports because the
+  //  section is much taller than the viewport, so 15% of it is never visible.)
+  const cardObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
         }
-      }, index * 200); // 200ms delay between each project
-    });
-  }
-  
-  // Add click event to each tab
-  projectTabs.forEach(tab => {
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  projectBoxes.forEach((box) => cardObserver.observe(box));
+
+  // Tab filtering
+  projectTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      // Remove active class from all tabs
-      projectTabs.forEach(t => t.classList.remove('active'));
-      
-      // Add active class to clicked tab
+      projectTabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
-      
-      // Get filter value
+
       const filterValue = tab.getAttribute('data-filter');
-      
-      // Filter projects
-      projectBoxes.forEach(box => {
-        // Reset animations
-        box.style.opacity = '0';
-        box.style.transform = 'translateY(50px)';
-        
+
+      // Hide first, then show matching cards with a staggered re-reveal
+      hideProjects();
+
+      projectBoxes.forEach((box) => {
         if (filterValue === 'all' || box.getAttribute('data-category') === filterValue) {
           box.style.display = 'flex';
         } else {
           box.style.display = 'none';
         }
       });
-      
-      // Reset and re-animate projects after filtering
-      projectBoxes.forEach(box => {
-        box.style.opacity = '0';
-        box.style.transform = 'translateY(50px)';
-      });
+
+      // Re-reveal after the filter has been applied (small delay lets display settle)
       setTimeout(() => {
-        animateProjectsSequentially();
-      }, 100);
+        revealProjects();
+      }, 80);
     });
   });
-  
-  // Project hover effects
-  projectBoxes.forEach(box => {
-    box.addEventListener('mouseenter', () => {
-      box.classList.add('hovered');
+
+  // Search functionality
+  const searchInput = document.getElementById('projectSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase().trim();
+      hideProjects();
+
+      projectBoxes.forEach((box) => {
+        const title = (box.querySelector('h3')?.textContent || '').toLowerCase();
+        const desc = (box.querySelector('p')?.textContent || '').toLowerCase();
+        const matches = title.includes(query) || desc.includes(query);
+        box.style.display = matches ? 'flex' : 'none';
+      });
+
+      setTimeout(() => {
+        revealProjects();
+      }, 80);
     });
-    
-    box.addEventListener('mouseleave', () => {
-      box.classList.remove('hovered');
-    });
-  });
+  }
 });

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0710" />
+    <title>404 &middot; This page came unplugged</title>
+    <!-- Absolute paths on purpose: this same file is served for ANY missing URL
+         (e.g. /a/b/c) and by the service worker, so relative paths would break. -->
+    <link rel="stylesheet" href="/unplugged/style.css" />
+    <script>
+      /* Decide the variant BEFORE first paint:
+           1. window.__UNPLUGGED_START_OFFLINE  (set by the service worker's fallback)
+           2. navigator.onLine === false
+           3. ?__offline=1 in the URL (handy for testing)
+         Flips live when the browser fires online / offline. */
+      (function () {
+        try {
+          var forced = (typeof window.__UNPLUGGED_START_OFFLINE === 'boolean') ? window.__UNPLUGGED_START_OFFLINE : null;
+          var swFlag = /[?&]__offline=1(&|#|$)/.test(window.location.search);
+          var online = (typeof navigator !== 'undefined') ? !!navigator.onLine : true;
+          var startOffline = (forced !== null) ? forced : (swFlag || !online);
+          window.__UNPLUGGED_START_OFFLINE = startOffline;
+          document.documentElement.setAttribute('data-net', startOffline ? 'offline' : 'online');
+          if (startOffline) document.title = 'Offline · Your connection came unplugged';
+          function flip(net) {
+            document.documentElement.setAttribute('data-net', net);
+            document.title = net === 'offline' ? 'Offline · Your connection came unplugged' : '404 · This page came unplugged';
+          }
+          window.addEventListener('online',  function () { flip('online');  });
+          window.addEventListener('offline', function () { flip('offline'); });
+        } catch (_) {}
+      })();
+
+      /* Make sure the site-wide service worker (/sw.js) is installed even if the visitor's
+         very first page was this one, so the offline version works next time. */
+      (function () {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="font:16px/1.5 system-ui,sans-serif;color:#fbfbfd;text-align:center;padding:48px 16px">
+        404 &mdash; this page could not be found. <a href="/" style="color:#fbfbfd">Take me home</a>
+      </p>
+    </noscript>
+    <script src="/unplugged/script.js"></script>
+  </body>
+</html>

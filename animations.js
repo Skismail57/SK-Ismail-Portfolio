@@ -100,19 +100,8 @@ document.addEventListener('DOMContentLoaded', function() {
             observer.observe(card);
         });
 
-        // Project section animations
-        const projectBoxes = document.querySelectorAll('.project-box');
-        projectBoxes.forEach((box, index) => {
-            // Always alternate left-right for desktop and mobile
-            if (index % 2 === 0) {
-                box.classList.add('slide-in-left');
-            } else {
-                box.classList.add('slide-in-right');
-            }
-            // Add staggered delay for better visual effect
-            box.style.transitionDelay = `${index * 0.1}s`;
-            observer.observe(box);
-        });
+        // Project section animations are handled by projects.js
+        // (IntersectionObserver + staggered --i reveal) to avoid conflicts.
 
         // Qualification section animations
         const qualificationData = document.querySelectorAll('.qualification-data');

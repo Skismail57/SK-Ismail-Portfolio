@@ -43,3 +43,7 @@ pids
 # Temporary files
 *.tmp
 *.temp
+
+# Local backups — contains database dumps with user records, contact
+# submissions and visitor logs. Must never be published.
+backups/

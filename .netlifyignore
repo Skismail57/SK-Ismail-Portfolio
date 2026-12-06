@@ -1,0 +1,23 @@
+.git/
+.github/
+.vscode/
+node_modules/
+Admin Panel/
+backups/
+config/
+data/
+migrations/
+models/
+utils/
+scripts/
+404\ Unplugged/
+Animated\ Login\ Lamp/
+unplugged-404-v1.0.0/
+.env*
+package.json
+package-lock.json
+README.md
+projects-backup.json
+env-config.txt
+gmail-*-instructions.txt
+*.log

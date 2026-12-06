@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Two-Factor Verification · Admin</title>
+<link rel="stylesheet" href="/auth-fonts.css">
+<style>
+:root{
+  --bg-0:#090a11;
+  --bg-1:#0f111a;
+  --bg-2:#151825;
+  --panel:rgba(23,26,43,0.85);
+  --line:rgba(255,255,255,0.06);
+  --line-strong:rgba(255,255,255,0.12);
+  --txt:#f1f5f9;
+  --txt-2:#94a3b8;
+  --muted:#64748b;
+  --a1:#6366f1;   /* Indigo 500 */
+  --a2:#3b82f6;   /* Blue 500   */
+  --a3:#8b5cf6;   /* Violet 500 */
+  --good:#10b981; /* Emerald 500 */
+  --warn:#f59e0b; /* Amber 500 */
+  --bad:#ef4444;  /* Red 500 */
+  --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);
+  --r-md:8px; --r-lg:12px; --r-xl:20px;
+  --sh-2:0 10px 25px -5px rgba(0,0,0,0.4);
+  --sh-3:0 20px 50px -12px rgba(0,0,0,0.5);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ease-out:cubic-bezier(0,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg-0);color:var(--txt);
+  overflow-x:hidden;display:grid;place-items:center;padding:24px;min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(at 0% 0%, rgba(99,102,241,0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(139,92,246,0.05) 0px, transparent 50%),
+    var(--bg-0);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+  background-image:radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(circle at 50% 50%, black, transparent 80%);
+}
+::selection{background:rgba(109,139,255,.35)}
+button,input{font:inherit;color:inherit}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:20px;border:2px solid transparent;background-clip:padding-box}
+
+.card{
+  position:relative;width:min(440px,100%);
+  background:var(--panel);backdrop-filter:blur(20px);
+  border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--sh-3);padding:40px 30px;
+  animation:rise .5s var(--ease-out) both;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;
+  mask-composite:exclude;
+  opacity:0.5;
+}
+.card::after{
+  content:"";position:absolute;width:320px;height:320px;top:-160px;right:-140px;
+  background:radial-gradient(circle,rgba(168,85,247,.28),transparent 68%);pointer-events:none
+}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.badge{
+  width:60px;height:60px;border-radius:15px;display:grid;place-items:center;margin:0 auto 24px;
+  background:var(--grad);box-shadow:0 8px 24px rgba(99,102,241,0.3);
+}
+.badge::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);
+  transform:translateX(-120%);animation:sheen 4.2s ease-in-out infinite
+}
+@keyframes sheen{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.badge svg{width:30px;height:30px;color:#fff;position:relative;z-index:1;stroke-width:1.9}
+
+h1{font-size:24px;font-weight:800;text-align:center}
+.sub{text-align:center;color:var(--txt-2);font-size:14px;margin-top:10px}
+.sub b{color:var(--a1)}
+.who{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;
+  padding:7px 14px;border-radius:999px;width:fit-content;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12.5px;color:var(--txt-2)
+}
+.who .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px rgba(16,185,129,0.4);animation:blip 1.8s infinite}
+@keyframes blip{50%{opacity:.35}}
+
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:26px 0 6px}
+.otp input{
+  width:100%;aspect-ratio:1/1.14;text-align:center;font-size:24px;font-weight:800;
+  background:rgba(255,255,255,0.05);border:1px solid var(--line);border-radius:var(--r-md);
+  color:#fff;outline:none;transition:all 0.3s;caret-color:var(--a1);
+  -moz-appearance:textfield
+}
+.otp input::-webkit-outer-spin-button,.otp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.otp input:hover{border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.otp input:focus{
+  border-color:var(--a1);box-shadow:0 0 15px rgba(0,243,255,0.3);
+  background:rgba(255,255,255,0.08);transform:scale(1.05);
+}
+.otp input.filled{border-color:rgba(109,139,255,.5);background:rgba(109,139,255,.09)}
+.otp.error input{border-color:rgba(248,113,113,.8);animation:shake .42s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.msg{min-height:20px;text-align:center;font-size:13px;margin-top:12px;transition:color .2s}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--good)}
+.msg.info{color:var(--txt-2)}
+
+button{font-family:inherit}
+.btn{
+  width:100%;margin-top:18px;padding:14px 20px;border:0;border-radius:var(--r-md);cursor:pointer;
+  background:var(--grad);color:#fff;font-weight:800;font-size:14.5px;letter-spacing:1px;
+  display:flex;align-items:center;justify-content:center;gap:9px;position:relative;overflow:hidden;
+  box-shadow:0 8px 20px rgba(99,102,241,0.25);transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s;
+  text-transform:uppercase;
+}
+.btn:hover:not(:disabled){
+  box-shadow:0 0 30px rgba(0,243,255,0.5);filter:brightness(1.2);
+}
+.btn:active:not(:disabled){transform:scale(0.98)}
+.btn:disabled{opacity:.62;cursor:not-allowed;box-shadow:none}
+.btn svg{width:18px;height:18px;stroke-width:2.1}
+.btn .spin{width:18px;height:18px;border-radius:50%;border:2.4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;font-size:13px}
+.link{color:var(--a1);cursor:pointer;background:none;border:0;font-weight:600;font-size:13px;transition:color .16s}
+.link:hover{color:var(--a2)}
+.link:disabled{color:var(--muted);cursor:not-allowed}
+.hint{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px}
+.hint svg{width:14px;height:14px;stroke-width:2}
+.timer{font-variant-numeric:tabular-nums;color:var(--a2);font-weight:600}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:50;
+  background:rgba(20,23,38,.95);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:12px 18px;font-size:13.5px;box-shadow:var(--sh-2);display:flex;align-items:center;gap:9px;
+  backdrop-filter:blur(14px);transition:transform .4s var(--ease-out)
+}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:17px;height:17px;color:var(--good);stroke-width:2.2}
+
+@media (max-width:420px){
+  body{padding:16px}
+  .card{padding:30px 22px 24px;border-radius:22px}
+  h1{font-size:20px}
+  .otp{gap:6px}
+  .otp input{font-size:19px;border-radius:11px}
+  .badge{width:54px;height:54px;border-radius:17px}
+  .badge svg{width:26px;height:26px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+</svg>
+
+<main class="card" role="main" aria-labelledby="tfa-title">
+  <div class="badge"><svg><use href="#i-shield"/></svg></div>
+  <h1 id="tfa-title">Two-Factor Verification</h1>
+  <p class="sub">Enter the 6-digit code sent to <b id="contactMask">your registered contact</b></p>
+  <div class="who"><span class="dot"></span><span id="whoName">Verifying session…</span></div>
+
+  <form id="otpForm" autocomplete="off">
+    <div class="otp" id="otpWrap" aria-label="One-time code">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div>
+    <div class="msg info" id="msg" role="status" aria-live="polite">Code expires in 10 minutes.</div>
+
+    <button class="btn" type="submit" id="verifyBtn">
+      <svg><use href="#i-lock"/></svg><span>Verify &amp; Continue</span>
+    </button>
+  </form>
+
+  <div class="row">
+    <button class="link" type="button" id="resendBtn" disabled>Resend code <span class="timer" id="timer"></span></button>
+    <button class="link" type="button" id="backBtn" style="display:flex;align-items:center;gap:6px">
+      <svg style="width:14px;height:14px;stroke-width:2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+      Back to sign in
+    </button>
+  </div>
+
+  <p class="hint"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Protected by two-factor authentication</p>
+</main>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+  'use strict';
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('#otpWrap input'));
+  var msgEl = document.getElementById('msg');
+  var verifyBtn = document.getElementById('verifyBtn');
+  var resendBtn = document.getElementById('resendBtn');
+  var backBtn = document.getElementById('backBtn');
+  var timerEl = document.getElementById('timer');
+  var otpWrap = document.getElementById('otpWrap');
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+  var verifying = false;
+  var resendLeft = 0;
+  var resendTimer = null;
+
+  function setMsg(text, kind){
+    msgEl.textContent = text || '';
+    msgEl.className = 'msg ' + (kind || 'info');
+  }
+  function showToast(text){
+    toastMsg.textContent = text;
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+  function code(){
+    return inputs.map(function(i){ return i.value; }).join('');
+  }
+  function syncFilled(){
+    inputs.forEach(function(i){ i.classList.toggle('filled', !!i.value); });
+  }
+  function shake(){
+    otpWrap.classList.add('error');
+    setTimeout(function(){ otpWrap.classList.remove('error'); }, 460);
+  }
+  function setBusy(busy){
+    verifying = busy;
+    verifyBtn.disabled = busy;
+    verifyBtn.innerHTML = busy
+      ? '<span class="spin"></span><span>Verifying…</span>'
+      : '<svg><use href="#i-lock"/></svg><span>Verify &amp; Continue</span>';
+  }
+
+  function startResendCooldown(sec){
+    resendLeft = sec;
+    resendBtn.disabled = true;
+    clearInterval(resendTimer);
+    var tick = function(){
+      if (resendLeft <= 0){
+        clearInterval(resendTimer);
+        timerEl.textContent = '';
+        resendBtn.disabled = false;
+        return;
+      }
+      timerEl.textContent = '(' + resendLeft + 's)';
+      resendLeft--;
+    };
+    tick();
+    resendTimer = setInterval(tick, 1000);
+  }
+
+  // --- Boot: load the pending session's masked contact ------------------
+  fetch('/api/auth/2fa-status', { credentials: 'same-origin' })
+    .then(function(r){ if (!r.ok) throw new Error('no-pending'); return r.json(); })
+    .then(function(d){
+      if (d && d.maskedContact) document.getElementById('contactMask').textContent = d.maskedContact;
+      if (d && d.username) document.getElementById('whoName').textContent = 'Signing in as ' + d.username;
+      inputs[0].focus();
+      startResendCooldown(30);
+    })
+    .catch(function(){
+      setMsg('Your verification session expired. Redirecting to sign in…', 'err');
+      setTimeout(function(){ window.location.href = '/admin/login'; }, 1800);
+    });
+
+  // --- OTP input behaviour ---------------------------------------------
+  inputs.forEach(function(inp, idx){
+    inp.addEventListener('input', function(){
+      inp.value = inp.value.replace(/\D/g, '').slice(-1);
+      syncFilled();
+      if (inp.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+      if (code().length === 6) submit();
+    });
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Backspace' && !inp.value && idx > 0){
+        inputs[idx - 1].focus();
+        inputs[idx - 1].value = '';
+        syncFilled();
+        e.preventDefault();
+      }
+      if (e.key === 'ArrowLeft' && idx > 0) inputs[idx - 1].focus();
+      if (e.key === 'ArrowRight' && idx < inputs.length - 1) inputs[idx + 1].focus();
+    });
+    inp.addEventListener('paste', function(e){
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+      if (!text) return;
+      text.split('').forEach(function(ch, i){ if (inputs[i]) inputs[i].value = ch; });
+      syncFilled();
+      var next = Math.min(text.length, inputs.length - 1);
+      inputs[next].focus();
+      if (text.length === 6) submit();
+    });
+    inp.addEventListener('focus', function(){ inp.select(); });
+  });
+
+  // --- Submit ----------------------------------------------------------
+  function submit(){
+    if (verifying) return;
+    var value = code();
+    if (value.length !== 6){
+      setMsg('Please enter all 6 digits.', 'err'); shake(); return;
+    }
+    setBusy(true);
+    setMsg('Verifying your code…', 'info');
+    fetch('/api/auth/verify-2fa', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ otp: value })
+    })
+    .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+    .then(function(res){
+      if (res.ok && res.d && res.d.success){
+        setMsg('Verified. Redirecting to the control center…', 'ok');
+        setTimeout(function(){ window.location.href = '/admin'; }, 650);
+        return;
+      }
+      setBusy(false);
+      shake();
+      inputs.forEach(function(i){ i.value = ''; });
+      syncFilled();
+      inputs[0].focus();
+      setMsg((res.d && res.d.error) || 'Invalid or expired code.', 'err');
+      if (res.status === 429 || res.status === 401){
+        resendBtn.disabled = false;
+        timerEl.textContent = '';
+        clearInterval(resendTimer);
+      }
+    })
+    .catch(function(){
+      setBusy(false);
+      setMsg('Network error. Please try again.', 'err');
+    });
+  }
+
+  document.getElementById('otpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    submit();
+  });
+
+  // --- Resend ----------------------------------------------------------
+  resendBtn.addEventListener('click', function(){
+    resendBtn.disabled = true;
+    clearInterval(resendTimer);
+    timerEl.textContent = '';
+    setMsg('Sending a new code…', 'info');
+    fetch('/api/auth/resend-2fa', { method: 'POST', credentials: 'same-origin' })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        if (res.ok && res.d && res.d.success){
+          setMsg('A fresh code has been sent.', 'ok');
+          showToast('New verification code sent');
+          if (res.d.maskedContact) document.getElementById('contactMask').textContent = res.d.maskedContact;
+          inputs.forEach(function(i){ i.value = ''; });
+          syncFilled();
+          inputs[0].focus();
+          startResendCooldown(45);
+        } else {
+          setMsg((res.d && res.d.error) || 'Could not resend the code.', 'err');
+          resendBtn.disabled = false;
+        }
+      })
+      .catch(function(){
+        setMsg('Network error. Please try again.', 'err');
+        resendBtn.disabled = false;
+      });
+  });
+
+  // --- Back to sign in -------------------------------------------------
+  backBtn.addEventListener('click', function(){
+    fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+      .catch(function(){})
+      .then(function(){ window.location.href = '/admin/login'; });
+  });
+})();
+</script>
+</body>
+</html>

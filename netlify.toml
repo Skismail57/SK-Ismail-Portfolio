@@ -2,7 +2,8 @@
   publish = "."
   
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "24"
+  NPM_FLAGS = "--omit=dev"
 
 [[headers]]
   for = "/*"
@@ -29,5 +30,27 @@
 
 [[headers]]
   for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# WebP is what the <picture>/srcset markup actually serves, so it needs the
+# same long cache as the PNG fallbacks it replaced.
+[[headers]]
+  for = "*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.webm"
   [headers.values]
     Cache-Control = "public, max-age=31536000"

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Web development illustration with a website in a browser, responsive devices and code tags">
+  <title>Web development</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.5" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3490"/>
+      <stop offset="1" stop-color="#0f1550"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8faff"/>
+      <stop offset="1" stop-color="#e3e9ff"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232d85"/>
+      <stop offset="1" stop-color="#0c1141"/>
+    </linearGradient>
+    <linearGradient id="gearFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8ecff"/>
+      <stop offset="1" stop-color="#8f9ae0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <g id="gearShape">
+      <rect x="-12" y="-62" width="24" height="26" rx="4"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(45)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(90)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(135)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(180)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(225)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(270)"/>
+      <rect x="-12" y="-62" width="24" height="26" rx="4" transform="rotate(315)"/>
+      <circle r="46"/>
+    </g>
+  </defs>
+
+  <!-- Shadows -->
+  <ellipse cx="560" cy="700" rx="360" ry="30" fill="#1d3ccf" opacity=".35" filter="url(#blur)"/>
+  <ellipse cx="960" cy="700" rx="140" ry="22" fill="#1d3ccf" opacity=".3" filter="url(#blur)"/>
+
+  <!-- Orbit ring (back) -->
+  <ellipse cx="600" cy="470" rx="510" ry="200" transform="rotate(-6 600 470)" fill="none" stroke="url(#ring)" stroke-width="6" opacity=".85" filter="url(#glow)"/>
+
+  <!-- Main browser window -->
+  <g transform="translate(230 185) skewY(3)">
+    <rect x="0" y="0" width="640" height="420" rx="24" fill="url(#chrome)" stroke="#5b8cff" stroke-width="3" filter="url(#glow)"/>
+    <circle cx="34" cy="28" r="9" fill="#ef4444"/>
+    <circle cx="64" cy="28" r="9" fill="#f59e0b"/>
+    <circle cx="94" cy="28" r="9" fill="#22c55e"/>
+    <rect x="130" y="11" width="400" height="34" rx="17" fill="#0c1245" stroke="#4f8cff" stroke-width="2"/>
+    <text x="154" y="35" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#cbd5ff">www.</text>
+    <g fill="none" stroke="#cbd5ff" stroke-width="3" stroke-linecap="round">
+      <circle cx="502" cy="27" r="7"/><line x1="507" y1="32" x2="514" y2="39"/>
+    </g>
+
+    <!-- Page -->
+    <path d="M0 56 H640 V396 A24 24 0 0 1 616 420 H24 A24 24 0 0 1 0 396 Z" fill="url(#page)"/>
+    <!-- nav -->
+    <rect x="0" y="56" width="640" height="46" fill="#ffffff"/>
+    <circle cx="36" cy="79" r="11" fill="#6366f1"/>
+    <g fill="#a5b4d8">
+      <rect x="64" y="73" width="52" height="11" rx="5.5"/><rect x="130" y="73" width="52" height="11" rx="5.5"/><rect x="196" y="73" width="52" height="11" rx="5.5"/>
+    </g>
+    <rect x="530" y="67" width="82" height="24" rx="12" fill="url(#btn)"/>
+    <!-- hero text -->
+    <rect x="34" y="132" width="260" height="20" rx="10" fill="#1e2a78"/>
+    <rect x="34" y="162" width="200" height="20" rx="10" fill="#1e2a78"/>
+    <g fill="#b6c1e6">
+      <rect x="34" y="202" width="250" height="9" rx="4.5"/><rect x="34" y="220" width="230" height="9" rx="4.5"/><rect x="34" y="238" width="180" height="9" rx="4.5"/>
+    </g>
+    <rect x="34" y="266" width="128" height="38" rx="19" fill="url(#btn)"/>
+    <rect x="52" y="281" width="60" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+    <!-- hero image -->
+    <rect x="352" y="120" width="260" height="190" rx="18" fill="url(#hero)"/>
+    <circle cx="552" cy="164" r="18" fill="#fde68a"/>
+    <path d="M352 310 L352 262 L420 188 L470 244 L510 206 L612 290 L612 292 Q612 310 594 310 Z" fill="#3730a3" opacity=".85"/>
+    <path d="M352 310 L352 284 L410 236 L456 282 L490 262 L560 310 Z" fill="#4f46e5" opacity=".9"/>
+    <!-- cards -->
+    <g>
+      <rect x="30" y="328" width="180" height="74" rx="14" fill="#ffffff" stroke="#d3dbf5" stroke-width="2"/>
+      <circle cx="62" cy="356" r="14" fill="#38bdf8"/><rect x="86" y="346" width="98" height="9" rx="4.5" fill="#1e2a78"/><rect x="86" y="364" width="72" height="8" rx="4" fill="#b6c1e6"/>
+      <rect x="230" y="328" width="180" height="74" rx="14" fill="#ffffff" stroke="#d3dbf5" stroke-width="2"/>
+      <circle cx="262" cy="356" r="14" fill="#a78bfa"/><rect x="286" y="346" width="98" height="9" rx="4.5" fill="#1e2a78"/><rect x="286" y="364" width="72" height="8" rx="4" fill="#b6c1e6"/>
+      <rect x="430" y="328" width="180" height="74" rx="14" fill="#ffffff" stroke="#d3dbf5" stroke-width="2"/>
+      <circle cx="462" cy="356" r="14" fill="#fb923c"/><rect x="486" y="346" width="98" height="9" rx="4.5" fill="#1e2a78"/><rect x="486" y="364" width="72" height="8" rx="4" fill="#b6c1e6"/>
+    </g>
+  </g>
+
+  <!-- Tablet (left, front) -->
+  <g transform="translate(95 395) rotate(5)" filter="url(#glow)">
+    <rect x="0" y="0" width="180" height="240" rx="20" fill="#141b66" stroke="#60a5fa" stroke-width="4"/>
+    <rect x="12" y="14" width="156" height="212" rx="12" fill="url(#page)"/>
+    <rect x="12" y="14" width="156" height="26" rx="12" fill="#ffffff"/>
+    <circle cx="28" cy="27" r="6" fill="#6366f1"/>
+    <rect x="24" y="52" width="132" height="70" rx="10" fill="url(#hero)"/>
+    <path d="M24 122 L24 108 L56 82 L80 106 L100 90 L156 118 L156 112 Q156 122 146 122 Z" fill="#3730a3" opacity=".8"/>
+    <circle cx="132" cy="70" r="8" fill="#fde68a"/>
+    <rect x="24" y="136" width="100" height="8" rx="4" fill="#1e2a78"/>
+    <rect x="24" y="152" width="120" height="6" rx="3" fill="#b6c1e6"/><rect x="24" y="166" width="96" height="6" rx="3" fill="#b6c1e6"/>
+    <rect x="24" y="186" width="64" height="22" rx="11" fill="url(#btn)"/>
+  </g>
+
+  <!-- Phone (right, front) -->
+  <g transform="translate(885 320) rotate(-6)" filter="url(#glow)">
+    <rect x="0" y="0" width="140" height="290" rx="26" fill="#141b66" stroke="#60a5fa" stroke-width="4"/>
+    <rect x="11" y="14" width="118" height="262" rx="16" fill="url(#page)"/>
+    <rect x="50" y="6" width="40" height="8" rx="4" fill="#0a0e30"/>
+    <rect x="11" y="24" width="118" height="26" fill="#ffffff"/>
+    <circle cx="28" cy="37" r="6" fill="#6366f1"/>
+    <g stroke="#6b7bb5" stroke-width="3" stroke-linecap="round"><line x1="104" y1="31" x2="118" y2="31"/><line x1="104" y1="37" x2="118" y2="37"/><line x1="104" y1="43" x2="118" y2="43"/></g>
+    <rect x="22" y="62" width="96" height="74" rx="10" fill="url(#hero)"/>
+    <path d="M22 136 L22 120 L52 94 L74 118 L90 104 L118 128 L118 126 Q118 136 108 136 Z" fill="#3730a3" opacity=".8"/>
+    <circle cx="98" cy="80" r="8" fill="#fde68a"/>
+    <rect x="22" y="150" width="84" height="9" rx="4.5" fill="#1e2a78"/>
+    <rect x="22" y="166" width="96" height="6" rx="3" fill="#b6c1e6"/><rect x="22" y="180" width="74" height="6" rx="3" fill="#b6c1e6"/>
+    <rect x="22" y="200" width="70" height="24" rx="12" fill="url(#btn)"/>
+    <rect x="22" y="238" width="96" height="26" rx="8" fill="#ffffff" stroke="#d3dbf5" stroke-width="2"/>
+  </g>
+
+  <!-- Code badge (top left) -->
+  <g transform="rotate(-8 175 175)">
+    <rect x="105" y="105" width="140" height="140" rx="30" fill="url(#tile)" stroke="#4f8cff" stroke-width="4" filter="url(#glow)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11" filter="url(#glow)">
+      <polyline points="150,148 128,175 150,202" stroke="#38bdf8"/>
+      <polyline points="200,148 222,175 200,202" stroke="#38bdf8"/>
+      <line x1="183" y1="140" x2="167" y2="210" stroke="#a5b4fc"/>
+    </g>
+  </g>
+
+  <!-- Palette badge (top right) -->
+  <g transform="rotate(8 1000 175)">
+    <rect x="930" y="105" width="140" height="140" rx="30" fill="url(#tile)" stroke="#4f8cff" stroke-width="4" filter="url(#glow)"/>
+    <circle cx="968" cy="148" r="15" fill="#f87171"/>
+    <circle cx="1018" cy="148" r="15" fill="#facc15"/>
+    <circle cx="968" cy="198" r="15" fill="#34d399"/>
+    <circle cx="1018" cy="198" r="15" fill="#60a5fa"/>
+  </g>
+
+  <!-- Floating code chips -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="bold" text-anchor="middle">
+    <g filter="url(#glow)">
+      <rect x="360" y="108" width="120" height="38" rx="19" fill="#141b66" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="530" y="82" width="116" height="38" rx="19" fill="#141b66" stroke="#a78bfa" stroke-width="2.5"/>
+      <rect x="690" y="108" width="150" height="38" rx="19" fill="#141b66" stroke="#facc15" stroke-width="2.5"/>
+    </g>
+    <text x="420" y="135" fill="#7dd3fc">&lt;html&gt;</text>
+    <text x="588" y="109" fill="#c4b5fd">{ css }</text>
+    <text x="765" y="135" fill="#fde68a">script();</text>
+  </g>
+
+  <!-- Gear (3D) -->
+  <g transform="translate(1040 655)">
+    <g fill="#3b46a0" transform="translate(7 9)"><use xlink:href="#gearShape" href="#gearShape"/></g>
+    <g fill="url(#gearFace)" stroke="#6f7bd0" stroke-width="2"><use xlink:href="#gearShape" href="#gearShape"/></g>
+    <circle r="22" fill="#0e1448" stroke="#7b86d8" stroke-width="3"/>
+  </g>
+
+  <!-- Cursor -->
+  <g transform="translate(312 478) scale(1.5)" filter="url(#glow)">
+    <polygon points="0,0 0,34 9,26 16,42 24,38 17,23 29,23" fill="#ffffff" stroke="#1e2a78" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Orbit ring (front arcs) -->
+  <path d="M110 560 A510 200 0 0 0 420 668" transform="rotate(-6 600 470)" fill="none" stroke="url(#ring)" stroke-width="6" filter="url(#glow)"/>
+</svg>

@@ -1,0 +1,28 @@
+/* ===== SELF-HOSTED FONTS (Admin console) =====
+   All admin pages share this file. Fonts live in ./fonts and are served under
+   /admin-assets/fonts/. Everything is a single variable file per family so we
+   ship one weight range instead of many static weights, and no request ever
+   waits on a third-party CDN. */
+
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/admin-assets/fonts/inter-var.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('/admin-assets/fonts/spacegrotesk-var.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url('/admin-assets/fonts/plusjakartasans-var.woff2') format('woff2')}
+
+/* Material Symbols subset: only the 8 icons the admin pages actually render. */
+@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:400;font-display:block;src:url('/admin-assets/fonts/materialsymbols-subset.woff2') format('woff2')}
+
+.material-symbols-outlined{
+  font-family:'Material Symbols Outlined';
+  font-weight:normal;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  letter-spacing:normal;
+  text-transform:none;
+  display:inline-block;
+  white-space:nowrap;
+  word-wrap:normal;
+  direction:ltr;
+  -webkit-font-feature-settings:'liga';
+  -webkit-font-smoothing:antialiased;
+}

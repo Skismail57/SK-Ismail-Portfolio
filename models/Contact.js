@@ -4,20 +4,27 @@ const contactSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true,
-    trim: true
+    trim: true,
+    minlength: [2, 'Name must be at least 2 characters'],
+    maxlength: [100, 'Name cannot exceed 100 characters']
   },
   email: {
     type: String,
     required: true,
-    lowercase: true
+    lowercase: true,
+    trim: true,
+    match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email']
   },
   phone: {
     type: String,
-    trim: true
+    trim: true,
+    match: [/^[\d\s\-\+\(\)]{10,15}$/, 'Please enter a valid phone number']
   },
   message: {
     type: String,
-    required: true
+    required: true,
+    minlength: [1, 'Message must be at least 1 character'],
+    maxlength: [5000, 'Message cannot exceed 5000 characters']
   },
   ip: {
     type: String

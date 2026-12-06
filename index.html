@@ -3,24 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  
+
+  <!-- Preloader (percentage loading) — inline so it paints before style.css arrives -->
+  <style>
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #030014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.6s ease;
+    }
+
+    #preloader.preloader--done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preloader-inner {
+      text-align: center;
+      width: 320px;
+      max-width: 76vw;
+    }
+
+    .preloader-name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      background: linear-gradient(90.01deg, #e59cff 0.01%, #ba9cff 50.01%, #9cb2ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .preloader-track {
+      height: 4px;
+      width: 100%;
+      border-radius: 4px;
+      background: rgba(112, 66, 248, 0.22);
+      overflow: hidden;
+    }
+
+    .preloader-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #a855f7 0%, #06b6d4 100%);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+      transition: width 0.2s ease-out;
+    }
+
+    .preloader-pct {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 2px;
+    }
+
+    .preloader-label {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7c7f9a;
+    }
+
+    .preloader-lock {
+      overflow: hidden !important;
+    }
+
+
+  </style>
+
+  <!-- Preconnect for faster external resource loading -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+
   <!-- SEO Meta Tags -->
-  <title>S K Ismail | AIML Engineer | Python Developer | Full Stack Developer</title>
-  <meta name="description" content="Portfolio of S K Ismail, AIML Engineer, Machine Learning Engineer, Python Developer, and Full Stack Developer specializing in web development, AI, and ML solutions.">
-  <meta name="keywords" content="S K Ismail, AIML Engineer, Machine Learning Engineer, Python Developer, Full Stack Developer, Portfolio">
+  <title>S K Ismail | Full Stack Web Developer | Python Backend Developer</title>
+  <meta name="description" content="Portfolio of S K Ismail, Full Stack Web Developer and Python Backend Developer specializing in Django, FastAPI, REST APIs and scalable web applications.">
+  <meta name="keywords" content="S K Ismail, Full Stack Web Developer, Python Backend Developer, Django, FastAPI, REST API, Portfolio">
   <meta name="author" content="S K Ismail">
-  
+
+  <!-- Performance Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#667eea">
+
+  <!-- Service Worker for Offline Support -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then(function(registration) {
+            console.log('Service Worker registered with scope:', registration.scope);
+          })
+          .catch(function(error) {
+            console.log('Service Worker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
   <!-- Open Graph / Social Media Tags -->
-  <meta property="og:title" content="S K Ismail | AIML Engineer & Full Stack Developer">
-  <meta property="og:description" content="Portfolio of S K Ismail, AIML Engineer, Machine Learning Engineer, and Python Developer.">
+  <meta property="og:title" content="S K Ismail | Full Stack Web Developer | Python Backend Developer">
+  <meta property="og:description" content="Portfolio of S K Ismail, Full Stack Web Developer and Python Backend Developer specializing in Django, FastAPI, REST APIs and scalable web applications.">
   <meta property="og:type" content="website">
 
-  <!-- Google Font (Poppins for Gagan style) -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts are self-hosted (see @font-face in style.css) — preload the two
+       Poppins weights used above the fold so first paint has no font swap delay -->
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="gallery.css?v=3">
+  <link rel="stylesheet" href="style.css?v=158">
+  <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -31,91 +137,308 @@
   <!-- AOS (Animate On Scroll) -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
-<body>
+<body class="dark-mode">
 
-<!-- Loading Screen -->
-<div id="loading-screen">
+<!-- Preloader — percentage loading counter -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-name">S K Ismail</div>
+    <div class="preloader-track">
+      <div class="preloader-fill" id="preloader-fill"></div>
+    </div>
+    <div class="preloader-pct"><span id="preloader-pct">0</span>%</div>
+    <div class="preloader-label">Loading Portfolio</div>
+  </div>
+</div>
+
+<!-- Fixed galaxy star-field layer — SpacePortfolio reference: "fixed inset-0 z-[20] pointer-events-none" -->
+<canvas id="galaxy-stars" class="galaxy-stars" aria-hidden="true"></canvas>
+
+<!-- Loading Screen - Disabled for now -->
+<!-- <div id="loading-screen">
   <div class="loading-content">
     <h1 class="loading-name">S K Ismail</h1>
     <div class="loading-spinner"></div>
     <p class="loading-text">Loading Portfolio...</p>
   </div>
-</div>
+</div> -->
 
 <!-- Navigation -->
-<nav>
-  <div class="logo">Welcome<span>.</span></div>
-  <div class="nav-controls">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-      <i class="fas fa-moon"></i>
-    </button>
-    <div class="menu-icon" onclick="toggleMenu()">☰</div>
-  </div>
-  <ul id="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#qualification">Qualification</a></li>
-        <li><a href="#services">Skills</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="public/icons/brain.png" alt="Logo" class="nav-logo-img">
+      <span class="logo-text">S K Ismail</span>
+    </div>
 
-<!-- Scroll Progress Bar -->
-<div id="scroll-progress" class="scroll-progress">
-  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
-</div>
+    <div class="nav-box">
+      <ul id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#tech-stack" class="nav-link">Tech Stack</a></li>
+        <li><a href="#services" class="nav-link">My Skills</a></li>
+        <li><a href="#qualification" class="nav-link">Qualification</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-social">
+      <a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/Skismail57" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+      <a href="mailto:shaikhmismail66@gmail.com" class="social-icon" aria-label="Send email"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <div class="nav-controls">
+      <button type="button" class="menu-icon" id="menuToggle" aria-label="Open navigation menu" aria-controls="nav-links" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</nav>
 
 <!-- Home Section -->
 <section id="home" class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <img src="_images/bg.jpg" alt="hero background" loading="eager" />
+  <!-- Galaxy / black-hole background video (merged from SpacePortfolio reference) -->
+  <video class="hero-galaxy" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="videos/blackhole.webm" type="video/webm" />
+  </video>
+
+  <!-- Background Image (right side decorative element) -->
+  <div class="hero-bg-image">
+    <picture><source type="image/webp" srcset="images/bg.webp"><img src="images/bg.png" alt="Background decoration" loading="lazy" decoding="async" width="1024" height="1024"></picture>
   </div>
-  <div class="overlay">
-    <div class="intro-text">
-      <p>Hello, I am</p>
-      <h1>S K Ismail</h1>
-      <h3>And I am a <span class="animated-role">Full Stack Web Developer!</span></h3>
-      <div class="hero-buttons">
-        <a href="#about" class="about-btn">About Me</a>
-        <button id="aiVideoBtn" class="ai-video-btn">
-          <i class="fas fa-play-circle"></i>
-          Watch AI Ismail
-        </button>
+
+  <!-- Hero Text Content -->
+  <div class="hero-text-container">
+    <p class="hero-greeting" style="opacity: 0; animation: fadeInUp 1s ease-out 0.3s forwards;">Hello, I am</p>
+    <h1 class="hero-name" style="opacity: 0; animation: fadeInUp 1s ease-out 0.5s forwards;">S K Ismail</h1>
+    <h3 class="hero-role" style="opacity: 0; animation: slideInLeft 1s ease-out 0.7s forwards;">
+      And I am a <span class="animated-role" aria-live="polite"></span>
+    </h3>
+    <p class="hero-description" style="opacity: 0; animation: fadeInUp 1s ease-out 0.9s forwards;">
+      I build fast, secure web applications with Python and Django, from clean user interfaces to powerful backend APIs, and add smart AI features when needed.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn--primary" style="opacity: 0; animation: fadeInUp 1s ease-out 1.1s forwards;">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i> Contact Me
+      </a>
+      <a href="#projects" class="btn btn--secondary" style="opacity: 0; animation: fadeInUp 1s ease-out 1.25s forwards;">
+        <i class="fas fa-layer-group" aria-hidden="true"></i> View My Work
+      </a>
+      <a href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" class="btn btn--secondary" style="opacity: 0; animation: fadeInUp 1s ease-out 1.4s forwards;" aria-label="Download S K Ismail resume as PDF">
+        <i class="fas fa-download" aria-hidden="true"></i> Resume
+      </a>
+    </div>
+    <div class="hero-meta" style="opacity: 0; animation: fadeInUp 1s ease-out 1.55s forwards;">
+      <span class="hero-meta__location"><i class="fas fa-location-dot" aria-hidden="true"></i> Bengaluru, India</span>
+      <a class="hero-meta__link" href="https://github.com/Skismail57" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+      </a>
+      <a class="hero-meta__link" href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <a class="hero-availability" href="#contact" aria-label="Open to full-time roles. Contact me">
+    <span class="hero-availability__dot" aria-hidden="true"></span>
+    <span>Open to full-time roles</span>
+    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+  </a>
+
+  <a class="hero-scroll-cue" href="#about" aria-label="Scroll down to About">
+    <span class="hero-scroll-cue__label">Scroll</span>
+    <span class="hero-scroll-cue__track" aria-hidden="true"></span>
+  </a>
+
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <!-- Encryption Lock Button -->
+  <div class="encryption-lock" id="encryptionLock" title="Click to unlock About Me">
+    <!-- Phase 11: WebGL lock takes over when JS adds .lock-3d-on; the SVG below
+         stays as the no-WebGL / reduced-motion fallback. -->
+    <canvas id="lockCanvas" aria-hidden="true"></canvas>
+    <svg
+      id="lockSvg"
+      viewBox="0 0 320 320"
+      role="img"
+      aria-label="Futuristic neon security lock"
+    >
+      <defs>
+        <linearGradient id="metal" x1="70" y1="70" x2="250" y2="265">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="35%" stop-color="#d8b4ff"/>
+          <stop offset="70%" stop-color="#a855ff"/>
+          <stop offset="100%" stop-color="#c9a3ff"/>
+        </linearGradient>
+
+        <linearGradient id="shackleColor" x1="100" y1="70" x2="210" y2="140">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#e0c3ff"/>
+          <stop offset="100%" stop-color="#b388ff"/>
+        </linearGradient>
+
+        <radialGradient id="core">
+          <stop offset="0%" stop-color="#2a0f5c"/>
+          <stop offset="100%" stop-color="#050719"/>
+        </radialGradient>
+
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Lock shackle -->
+      <g class="shackle" filter="url(#glow)">
+        <path d="M111 137 V104 A49 49 0 0 1 209 104 V137" stroke="#2a1060" stroke-width="23" stroke-linecap="round" fill="none"/>
+        <path d="M111 137 V104 A49 49 0 0 1 209 104 V137" stroke="url(#shackleColor)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M118 126 V104 A42 42 0 0 1 202 104 V126" stroke="#ffffff" stroke-width="2.5" opacity="0.85" fill="none"/>
+      </g>
+
+      <!-- Futuristic lock body -->
+      <g class="lock-body" filter="url(#glow)">
+        <path d="M103 124 H217 L241 145 V228 L218 250 H102 L79 228 V145 Z" fill="#080b24" stroke="url(#metal)" stroke-width="4.5"/>
+        <path d="M108 132 H212 L232 150 V224 L213 241 H107 L88 224 V150 Z" fill="url(#core)" stroke="#9d6bff" stroke-width="1.5"/>
+        <path d="M103 124 L123 137 H197 L217 124" stroke="#e0c3ff" stroke-width="2" fill="none"/>
+        <path d="M87 160 L99 148 V218 L87 207" stroke="#39deff" stroke-width="2" fill="none"/>
+        <path d="M233 160 L221 148 V218 L233 207" stroke="#39deff" stroke-width="2" fill="none"/>
+        <circle cx="160" cy="190" r="48" fill="#080a25" stroke="#a855ff" stroke-width="2"/>
+        <circle cx="160" cy="190" r="40" fill="none" stroke="#a855ff" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <circle cx="160" cy="190" r="32" fill="none" stroke="#c084fc" stroke-width="2"/>
+        <path d="M160 172 A10 10 0 0 0 150 182 C150 186 152 189 155 191 L151 208 H169 L165 191 C168 189 170 186 170 182 A10 10 0 0 0 160 172 Z" fill="#f1dfff" filter="url(#glow)"/>
+        <path d="M130 230 H190" stroke="#31dcff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="145" cy="230" r="2" fill="#b78cff"/>
+        <circle cx="175" cy="230" r="2" fill="#b78cff"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Encryption Video Background (lazy: fetched only when scrolled near on desktop) -->
+  <div class="about-encryption" id="aboutEncryption">
+    <video class="bg-defer-video" loop muted playsinline preload="none" src="videos/encryption.webm"></video>
+  </div>
+
+  <!-- About Content (Hidden by default) -->
+  <div class="about-container hidden" id="aboutContent">
+    <div class="about-content-wrapper">
+      <header class="sec-head">
+        <h2 class="sec-title">About Me</h2>
+        <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>Who Am I</p><span class="sec-line right" aria-hidden="true"></span></div>
+      </header>
+    </div>
+    <div class="about-content-body">
+      <div class="about-image-column">
+        <picture><source type="image/webp" srcset="images/your-photo-800.webp 800w, images/your-photo-1400.webp 1400w" sizes="380px"><img src="images/your-photo.png" loading="lazy" decoding="async" width="1705" height="1920" alt="S K Ismail Profile"></picture>
+      </div>
+      <div class="about-text">
+        <h3>I'm S K Ismail and I am a <span class="animated-role"></span></h3>
+        <p>
+          I'm S K Ismail, a <span class="about-kw">Full Stack Web Developer</span> specializing in <span class="about-kw">Python backend development</span>, building secure <span class="about-kw">REST APIs</span> and scalable web applications with <span class="about-kw">Django</span> and <span class="about-kw">FastAPI</span>.
+        </p>
+        <p>
+          My main focus is <span class="about-kw">Python</span>, with experience in <span class="about-kw">Flask</span>, <span class="about-kw">Django</span>, <span class="about-kw">REST APIs</span> and databases, plus <span class="about-kw">JavaScript</span>, <span class="about-kw">React</span> and <span class="about-kw">CSS</span> for the frontend. Alongside web development, I work with <span class="about-kw">Artificial Intelligence</span>, <span class="about-kw">Machine Learning</span> and data processing, and I add intelligent features to real applications.
+        </p>
+        <p>
+          Holding a <span class="about-kw">Diploma in Computer Science</span> and a <span class="about-kw">BE in AI &amp; Machine Learning</span>, along with practical internship experience, I'm now seeking a developer role where I can build impactful products and grow with a strong engineering team. Explore my work to see how I build and solve problems.
+        </p>
+        <a href="#qualification" class="section-nav-btn">My Qualification</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Circular Progress Indicator - Global (Outside all sections) -->
-<div class="progress-circle">
-  <svg width="70" height="70" viewBox="0 0 70 70">
-    <circle cx="35" cy="35" r="32" class="progress-bg"/>
-    <circle cx="35" cy="35" r="32" class="progress-bar"/>
-  </svg>
-  <div class="progress-text">
-    <span class="percentage">0</span>
-  </div>
-</div>
+<!-- Experience Section -->
+<section id="experience" class="experience section">
+  <header class="sec-head">
+    <h2 class="section-title sec-title">Experience</h2>
+    <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>My Professional Journey</p><span class="sec-line right" aria-hidden="true"></span></div>
+  </header>
 
-<!-- About Section -->
-<section id="about">
-  <h2>About Me</h2>
-  <p class="sub">— who am I —</p>
-  <div class="about-container">
-    <img src="_images/your-photo.jpg" alt="Profile Photo" />
-    <div class="about-text">
-      <h3>I'm S K Ismail and I am a <span class="animated-role">Machine Learning Engineer</span></h3>
-      <p>
-        I am a passionate Artificial Intelligence and Machine Learning (AIML) graduate from City Engineering College, Bengaluru. I have gained hands-on experience through internships and projects involving Python, SQL, Flask, Docker, and DevOps practices. My technical skills include Pandas, NumPy, TensorFlow, Scikit-learn, Git, and GitHub, with a strong interest in building intelligent solutions and solving real-world problems through AI and automation.
-      </p>
-      <p>
-        &nbsp;I also hold a Diploma in Computer Science from Sri Venkateshwara Polytechnic, which provided me with a strong foundation in programming, databases, and software development. I am seeking opportunities in Software Development, AI/ML, and related technology domains where I can contribute, learn, and grow professionally.
-      </p>
-      <p>&nbsp;Explore my portfolio to learn more about my qualifications, technical skills, projects, presentations, certifications, and achievements.</p>
-      <a href="#qualification" class="section-nav-btn">My Qualification</a>
+  <div class="qualification-container">
+    <div class="q-rule" aria-hidden="true"></div>
+    <div class="q-grid">
+      <!-- Left: isometric 3D illustration (reference "code" Lottie) -->
+      <div class="q-visual">
+        <span class="q-visual-glow" aria-hidden="true"></span>
+        <div class="q-lottie q-lottie--code" data-lottie="experience" role="img"
+             aria-label="Isometric 3D illustration of a workspace with charts and code"></div>
+      </div>
+
+      <!-- Right: evenly aligned experience cards (most recent first) -->
+      <div class="q-list">
+        <!-- Item 1 -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2025 &ndash; 2025</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">AI-DevOps Engineer (as Intern)</h3>
+                  <p class="q-inst">Rooman Technologies (IBM Collaboration)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <!-- Item 2 -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2023 &ndash; 2024</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">Machine Learning Engineer (as Intern)</h3>
+                  <p class="q-inst">Ethical Byte</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <!-- Item 3 -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2022 &ndash; 2023</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">Data Analysis &amp; Analytics (as Intern)</h3>
+                  <p class="q-inst">City Engineering College</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <!-- Item 4 -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2022 &ndash; 2022</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">Sales Executive</h3>
+                  <p class="q-inst">BPO Convergence Pvt. Ltd.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -123,475 +446,376 @@
 
 
 
+
+<!-- Tech Stack Section -->
+<section id="tech-stack" class="expertise-section-wrapper">
+  <!-- Animated cards background video (lazy: fetched only when scrolled near on desktop) -->
+  <div class="skills-cards-video" aria-hidden="true">
+    <video class="bg-defer-video" preload="none" playsinline loop muted>
+      <source src="videos/cards-video.webm" type="video/webm">
+    </video>
+  </div>
+
+  <div class="expertise-content-wrapper">
+    <header class="skills-header sec-head">
+      <h2 class="gradient-text sec-title">Tech Stack</h2>
+      <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>The Tools and Technologies I Use</p><span class="sec-line right" aria-hidden="true"></span></div>
+    </header>
+
+    <!-- Tech Icons (preserved from original Skills section) -->
+    <div class="skills-grid-container" style="margin-bottom: 30px;">
+      <!-- Row 1 — Web & Frontend -->
+      <div class="skills-row">
+        <div class="skill-icon-box" title="HTML 5"><img src="public/icons/html5-original.svg" alt="HTML 5" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="CSS 3"><img src="public/icons/css3-original.svg" alt="CSS 3" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="JavaScript"><img src="public/icons/javascript-original.svg" alt="JavaScript" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="TypeScript"><img src="public/icons/typescript-original.svg" alt="TypeScript" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="React"><img src="public/icons/react-original.svg" alt="React" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Next.js"><img src="public/icons/nextjs-original.svg" alt="Next.js" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Tailwind CSS"><img src="public/icons/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Bootstrap"><img src="public/icons/bootstrap-original.svg" alt="Bootstrap" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Node.js"><img src="public/icons/nodejs-original.svg" alt="Node.js" loading="lazy" decoding="async"></div>
+      </div>
+
+      <!-- Row 2 — Backend & Databases -->
+      <div class="skills-row">
+        <div class="skill-icon-box" title="Python"><img src="public/icons/python-original.svg" alt="Python" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Django"><img src="public/icons/django-plain.svg" alt="Django" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="FastAPI"><img src="public/icons/fastapi-original.svg" alt="FastAPI" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Flask"><img src="public/icons/flask-original.svg" alt="Flask" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="PostgreSQL"><img src="public/icons/postgresql-original.svg" alt="PostgreSQL" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="MySQL"><img src="public/icons/mysql-original.svg" alt="MySQL" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="SQLite"><img src="public/icons/sqlite-original.svg" alt="SQLite" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="MongoDB"><img src="public/icons/mongodb-original.svg" alt="MongoDB" loading="lazy" decoding="async"></div>
+      </div>
+
+      <!-- Row 3 — Data, AI & Other Languages -->
+      <div class="skills-row">
+        <div class="skill-icon-box" title="Pandas"><img src="public/icons/pandas-original.svg" alt="Pandas" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="NumPy"><img src="public/icons/numpy-original.svg" alt="NumPy" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="scikit-learn"><img src="public/icons/scikitlearn-original.svg" alt="scikit-learn" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Jupyter"><img src="public/icons/jupyter-original.svg" alt="Jupyter" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="ChatGPT"><img src="public/icons/chatgpt.png" alt="ChatGPT" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Java"><img src="public/icons/java-original.svg" alt="Java" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Android"><img src="public/icons/android-original.svg" alt="Android" loading="lazy" decoding="async"></div>
+      </div>
+
+      <!-- Row 4 — Version Control, Cloud & DevOps -->
+      <div class="skills-row">
+        <div class="skill-icon-box" title="Git"><img src="public/icons/git-original.svg" alt="Git" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="GitHub"><img src="public/icons/github-original.svg" alt="GitHub" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Docker"><img src="public/icons/docker-original.svg" alt="Docker" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Kubernetes"><img src="public/icons/kubernetes-original.svg" alt="Kubernetes" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="AWS"><img src="public/icons/aws-original.svg" alt="AWS" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="CI/CD"><img src="public/icons/githubactions-original.svg" alt="CI/CD" loading="lazy" decoding="async"></div>
+      </div>
+
+      <!-- Row 5 — Security, IDEs & Design -->
+      <div class="skills-row">
+        <div class="skill-icon-box" title="JWT"><img src="public/icons/jwt-original.svg" alt="JWT" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="VS Code"><img src="public/icons/vscode-original.svg" alt="VS Code" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="PyCharm"><img src="public/icons/pycharm-original.svg" alt="PyCharm" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Eclipse"><img src="public/icons/eclipse-original.svg" alt="Eclipse" loading="lazy" decoding="async"></div>
+        <div class="skill-icon-box" title="Figma"><img src="public/icons/figma-original.svg" alt="Figma" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Skills Section -->
 <section id="services">
-  <h2>My Skills</h2>
-  <p class="sub">— What I Can Do For You —</p>
-  
+  <header class="sec-head">
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>What I Can Do For You</p><span class="sec-line right" aria-hidden="true"></span></div>
+  </header>
+
   <div class="services-grid">
-    <div class="service-card">
-      <i class="fas fa-robot"></i>
-      <h3>Machine Learning Solutions</h3>
-      <p>End-to-end ML solutions including data preprocessing, model training, evaluation, and deployment using Python, TensorFlow, and Scikit-learn.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-globe"></i>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
+      <h3>AI & ML</h3>
+      <p>Applying AI and machine learning techniques to analyze data, develop models, and build intelligent applications.</p>
+    </article>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
       <h3>Web Development</h3>
-      <p>Modern, responsive web applications using HTML, CSS, JavaScript, React, Django, and PHP, with seamless user experiences.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-server"></i>
+      <p>Building responsive, production-ready web applications and reliable APIs with a focus on performance and usability.</p>
+    </article>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
       <h3>Backend Development</h3>
-      <p>Scalable backend APIs and services using Node.js, Flask, and Django, with database integration (MySQL, PostgreSQL, MongoDB).</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-database"></i>
+      <p>Building server-side functionality, handling application data, and connecting APIs with databases.</p>
+    </article>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
       <h3>Database Design</h3>
       <p>Optimal database design, normalization, optimization, and management for efficient data storage and retrieval.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-brain"></i>
-      <h3>AI Applications</h3>
-      <p>AI-powered solutions including chatbots, recommendation systems, image recognition, and natural language processing.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-chart-bar"></i>
+    </article>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
+      <h3>DBMS Concepts</h3>
+      <p>Applying database principles to organize data, manage relationships, and maintain data consistency.</p>
+    </article>
+    <article class="service-card service-card--reference">
+      <div class="service-icon" aria-hidden="true"></div>
       <h3>Data Analysis</h3>
       <p>Comprehensive data analysis, visualization, and reporting using Pandas, NumPy, Excel, Tableau, and matplotlib.</p>
-    </div>
+    </article>
   </div>
 </section>
-
-<!-- Expertise Section -->
-<section id="expertise"> 
-    <h2 class="section-title">Expertise</h2> 
-
-    <div class="expertise-grid"> 
-        <div class="icon-box" data-skill="HTML 5">
-            <img src="public/icons/html5-original.svg" alt="Html 5">
-            <span class="skill-name">HTML 5</span>
-        </div> 
-        <div class="icon-box" data-skill="JavaScript">
-            <img src="public/icons/javascript-original.svg" alt="Java Script">
-            <span class="skill-name">JavaScript</span>
-        </div> 
-        <div class="icon-box" data-skill="React">
-            <img src="public/icons/react-original.svg" alt="React">
-            <span class="skill-name">React</span>
-        </div> 
-        <div class="icon-box" data-skill="AngularJS">
-            <img src="public/icons/angularjs-original.svg" alt="AngularJS">
-            <span class="skill-name">AngularJS</span>
-        </div> 
-        <div class="icon-box" data-skill="Next.js">
-            <img src="public/icons/nextjs-original.svg" alt="Next js 13">
-            <span class="skill-name">Next.js</span>
-        </div> 
-        <div class="icon-box" data-skill="Node.js">
-            <img src="public/icons/nodejs-original.svg" alt="Node js">
-            <span class="skill-name">Node.js</span>
-        </div> 
-        <div class="icon-box" data-skill="PHP">
-            <img src="public/icons/php-original.svg" alt="PHP">
-            <span class="skill-name">PHP</span>
-        </div> 
-        <div class="icon-box" data-skill="Python">
-            <img src="public/icons/python-original.svg" alt="Python">
-            <span class="skill-name">Python</span>
-        </div> 
-        <div class="icon-box" data-skill="Java">
-            <img src="public/icons/java-original.svg" alt="Java">
-            <span class="skill-name">Java</span>
-        </div> 
-        <div class="icon-box" data-skill="PostgreSQL">
-            <img src="public/icons/postgresql-original.svg" alt="Postger SQL">
-            <span class="skill-name">PostgreSQL</span>
-        </div> 
-        <div class="icon-box" data-skill="MySQL">
-            <img src="public/icons/mysql-original.svg" alt="My SQL">
-            <span class="skill-name">MySQL</span>
-        </div> 
-        <div class="icon-box" data-skill="MongoDB">
-            <img src="public/icons/database-file.png" alt="Mongo db">
-            <span class="skill-name">MongoDB</span>
-        </div> 
-        <div class="icon-box" data-skill="GitHub">
-            <img src="public/icons/github-original.svg" alt="GitHub">
-            <span class="skill-name">GitHub</span>
-        </div> 
-        <div class="icon-box" data-skill="Netlify">
-            <img src="public/icons/netlify-original.svg" alt="Netlify">
-            <span class="skill-name">Netlify</span>
-        </div> 
-        <div class="icon-box" data-skill="VS Code">
-            <img src="public/icons/visualstudio-original.svg" alt="VS Code">
-            <span class="skill-name">VS Code</span>
-        </div> 
-        <div class="icon-box" data-skill="ChatGPT">
-            <img src="public/icons/chatgpt.png" alt="ChatGPT">
-            <span class="skill-name">ChatGPT</span>
-        </div> 
-        <div class="icon-box" data-skill="AI/ML">
-            <img src="public/icons/brain.png" alt="AI/ML">
-            <span class="skill-name">AI/ML</span>
-        </div> 
-    </div> 
-</section> 
 
 
 <!-- Qualification Section -->
 <section id="qualification" class="qualification section">
-  <h2 class="section-title">Qualification</h2>
-  <span class="section-subtitle">My personal journey</span>
+  <header class="sec-head">
+    <h2 class="section-title sec-title">Qualification</h2>
+    <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>My Educational Journey</p><span class="sec-line right" aria-hidden="true"></span></div>
+  </header>
 
   <div class="qualification-container">
-    <!-- Tabs -->
-    <div class="qualification-tabs">
-      <div class="qualification-button button--flex qualification-active" data-target="#education">
-        🏫 Education
-      </div>
-      <div class="qualification-button button--flex" data-target="#work">
-        💼 Work
-      </div>
-    </div>
-
-    <!-- Content -->
-    <div class="qualification-sections">
-      <!-- Education Content -->
-      <div class="qualification-content qualification-active" id="education">
-        <!-- Item 1 -->
-        <div class="qualification-data">
-          <div>
-            <h3 class="qualification-title">Class-10<sup>th</sup></h3>
-            <span class="qualification-subtitle">The Alisons Educational School, Bengaluru</span>
-            <div class="qualification-calendar">📅 2018</div>
-          </div>
-          <div>
-            <span class="qualification-rounder"></span>
-            <span class="qualification-line"></span>
-          </div>
-        </div>
-        <!-- Item 2 -->
-        <div class="qualification-data">
-          <div></div>
-          <div>
-            <span class="qualification-rounder"></span>
-            <span class="qualification-line"></span>
-          </div>
-          <div>
-            <h3 class="qualification-title">Diploma in CSE</h3>
-            <span class="qualification-subtitle">Sri Venkateshwara Polytechnic, Bengaluru</span>
-            <div class="qualification-calendar">📅 2021</div>
-          </div>
-        </div>
-        <!-- Item 3 -->
-        <div class="qualification-data">
-          <div>
-            <h3 class="qualification-title">B.E in AI & ML</h3>
-            <span class="qualification-subtitle">City Engineering College, Bengaluru</span>
-            <div class="qualification-calendar">📅 2025</div>
-          </div>
-          <div>
-            <span class="qualification-rounder"></span>
-          </div>
-        </div>
+    <div class="q-rule" aria-hidden="true"></div>
+    <div class="q-grid">
+      <!-- Left: isometric 3D illustration (reference "study" Lottie) -->
+      <div class="q-visual">
+        <span class="q-visual-glow" aria-hidden="true"></span>
+        <div class="q-lottie" data-lottie="study" role="img"
+             aria-label="Isometric 3D illustration of a laptop, monitors, charts and gears"></div>
       </div>
 
-      <!-- Work Content -->
-      <div class="qualification-content" id="work">
-        <!-- Item 1 -->
-        <div class="qualification-data">
-          <div>
-            <h3 class="qualification-title">Sales Executive</h3>
-            <span class="qualification-subtitle">BPO Convergence Pvt. Ltd.</span>
-            <div class="qualification-calendar">📅 2022 – 2022</div>
-          </div>
-          <div>
-            <span class="qualification-rounder"></span>
-            <span class="qualification-line"></span>
-          </div>
+      <!-- Right: evenly aligned education cards -->
+      <div class="q-list">
+        <!-- Degree -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2026</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">B.E. in Artificial Intelligence &amp; Machine Learning</h3>
+                  <p class="q-inst">City Engineering College, Bengaluru</p>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-        <!-- Item 2 -->
-        <div class="qualification-data">
-          <div></div>
-          <div>
-            <span class="qualification-rounder"></span>
-            <span class="qualification-line"></span>
-          </div>
-          <div>
-            <h3 class="qualification-title">Data Analysis & Analytics</h3>
-            <span class="qualification-subtitle">City Engineering College</span>
-            <div class="qualification-calendar">📅 2022 – 2023</div>
-          </div>
+        <!-- Diploma -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2021</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">Diploma in Computer Science</h3>
+                  <p class="q-inst">Sri Venkateshwara Polytechnic, Bengaluru</p>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-        <!-- Item 3 -->
-        <div class="qualification-data">
-          <div></div>
-          <div>
-            <span class="qualification-rounder"></span>
-            <span class="qualification-line"></span>
-          </div>
-          <div>
-            <h3 class="qualification-title">Machine Learning Engineer (as Intern)</h3>
-            <span class="qualification-subtitle">Ethical Byte</span>
-            <div class="qualification-calendar">📅 2023 – 2024</div>
-          </div>
-        </div>
-        <!-- Item 4 -->
-        <div class="qualification-data">
-          <div>
-            <h3 class="qualification-title">AI-DevOps Engineer Intern</h3>
-            <span class="qualification-subtitle">Rooman Technologies (IBM Collaboration)</span>
-            <div class="qualification-calendar">📅 2024 – 2024</div>
-          </div>
-          <div>
-            <span class="qualification-rounder"></span>
-          </div>
+        <!-- SSLC -->
+        <div class="glow-container">
+          <article class="glow-card">
+            <div class="glows" aria-hidden="true"></div>
+            <div class="q-card-body">
+              <p class="q-duration">2018</p>
+              <div class="q-card-main">
+                <span class="q-icon"><i class="fas fa-school" aria-hidden="true"></i></span>
+                <div class="q-card-text">
+                  <h3 class="q-title">10th &ndash; SSLC</h3>
+                  <p class="q-inst">The Alisons Educational School, Bengaluru</p>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Projects Section -->
-<section id="projects">
-  <h2>My Projects</h2>
-  <p class="sub">— My creative works & experiences —</p>
-  
-  <div class="projects-intro">
-    <p>As a fresh technology student, I've had the opportunity to work on a variety of projects that have allowed me to apply theoretical knowledge in practical settings. Here are some highlights.</p>
-  </div>
-  
-  <div class="projects-container">
-    <div class="projects-header">
-      <div class="projects-tabs">
-        <div class="projects-tab active" data-filter="all">All Projects</div>
-        <div class="projects-tab" data-filter="ml">Machine Learning</div>
-        <div class="projects-tab" data-filter="data">Data Analysis</div>
-        <div class="projects-tab" data-filter="web">Web Development</div>
-        <div class="projects-tab" data-filter="arduino">Arduino Microcontroller</div>
-      </div>
-      <div class="projects-search">
-        <input type="text" id="projectSearch" placeholder="Search projects..." />
-      </div>
+<!-- Projects Section - Stacked Cards -->
+<section class="projects" id="projects">
+  <div class="projects-header">
+    <header class="sec-head">
+      <h2 class="projects-main-label sec-title">My Projects</h2>
+      <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>Engineering Excellence &amp; Intelligent Systems</p><span class="sec-line right" aria-hidden="true"></span></div>
+    </header>
+
+    <div class="projects-description-box">
+      <p>Collection of innovative projects showcasing my engineering excellence in AI, web technologies, and intelligent systems development.</p>
     </div>
-    
-    <div class="project-container">
-      <!-- UPI Fraud Detection Using Machine Learning -->
-      <div class="project-box" data-category="ml">
-        <div class="project-image">
-          <img src="_images/upi-project.jpg" alt="UPI Fraud Detection Using Machine Learning" />
-        </div>
-        <div class="project-content">
-          <h3>UPI Fraud Detection Using Machine Learning</h3>
-          <p>ML-based system using Flask API, Random Forest, SVM, and Logistic Regression algorithms to identify fraudulent transactions in real-time.</p>
-          <div class="project-links">
-            <a href="https://github.com/Skismail57/UPI_Fraud_Detection_Using_Machine_Learning" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Skismail57/UPI_Fraud_Detection_Using_Machine_Learning" target="_blank" class="project-btn">View Project</a>
-          </div>
-        </div>
+
+    <div class="projects-controls">
+      <div class="projects-filters" role="group" aria-label="Filter projects by category">
+        <button class="project-filter-btn active" data-filter="all">All Projects</button>
+        <button class="project-filter-btn" data-filter="AI/ML">AI / ML</button>
+        <button class="project-filter-btn" data-filter="Web Development">Web Development</button>
+        <button class="project-filter-btn" data-filter="Mobile Apps">Mobile Apps</button>
+        <button class="project-filter-btn" data-filter="Data Science">Data Science</button>
+        <button class="project-filter-btn" data-filter="Blockchain">Blockchain</button>
       </div>
 
-      <!-- AI-Powered Student Management System -->
-      <div class="project-box" data-category="web">
-        <div class="project-image">
-          <img src="_images/AI-Powered-Student-Management-System.jpg" alt="AI-Powered Student Management System" />
-        </div>
-        <div class="project-content">
-          <h3>AI-Powered Student Management System</h3>
-          <p>Comprehensive student management system with AI features for attendance tracking, performance analytics, and automated report generation.</p>
-          <div class="project-links">
-            <a href="https://github.com/Skismail57/AI-Powered-Student-Management-System" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Skismail57/AI-Powered-Student-Management-System" target="_blank" class="project-btn">View Project</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Health Stack System -->
-      <div class="project-box" data-category="web">
-        <div class="project-image">
-          <img src="_images/hospital-project.jpg" alt="Health Stack System" />
-        </div>
-        <div class="project-content">
-          <h3>Health Stack System</h3>
-          <p>Modern healthcare management system for patient records, appointment scheduling, and medical inventory tracking with secure data handling.</p>
-          <div class="project-links">
-            <a href="https://github.com/Skismail57/Health-Stack-System" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Skismail57/Health-Stack-System" target="_blank" class="project-btn">View Project</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCKELECT - Blockchain Voting System -->
-      <div class="project-box" data-category="web">
-        <div class="project-image">
-          <img src="_images/voting-project.jpg" alt="BLOCKELECT Blockchain Voting System" />
-        </div>
-        <div class="project-content">
-          <h3>BLOCKELECT - Blockchain Voting System</h3>
-          <p>Secure and transparent voting system built on blockchain technology to ensure tamper-proof elections and verifiable results.</p>
-          <div class="project-links">
-            <a href="https://github.com/Skismail57/BLOCKELECT-BlockchainVoting-System" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Skismail57/BLOCKELECT-BlockchainVoting-System" target="_blank" class="project-btn">View Project</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Django To-Do List with User Authentication -->
-      <div class="project-box" data-category="web">
-        <div class="project-image">
-          <img src="_images/Django-To-Do-List_with_User_Authentication.jpg" alt="Django To-Do List with User Authentication" />
-        </div>
-        <div class="project-content">
-          <h3>Django To-Do List with User Authentication</h3>
-          <p>Full-featured task management application built with Django, featuring user authentication, task CRUD operations, and personalized dashboards.</p>
-          <div class="project-links">
-            <a href="https://github.com/Skismail57/Django-To-Do-List_with_User_Authentication" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://github.com/Skismail57/Django-To-Do-List_with_User_Authentication" target="_blank" class="project-btn">View Project</a>
-          </div>
+      <div class="projects-search-wrapper">
+        <div class="search-input-container">
+          <input type="text" id="projectSearchInput" placeholder="Search projects..." aria-label="Search projects">
+          <i class="fas fa-search search-icon"></i>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="stack" id="stack"></div>
 </section>
 
 <!-- Gallery Section -->
 <section id="gallery" class="gallery-section">
-  <h2>My Gallery</h2>
-  <p class="sub">— Certifications & Achievements —</p>
-  
+  <header class="sec-head">
+    <h2 class="gradient-text sec-title">My Gallery</h2>
+    <div class="sec-sub"><span class="sec-line left" aria-hidden="true"></span><p>Certifications &amp; Achievements</p><span class="sec-line right" aria-hidden="true"></span></div>
+  </header>
+
   <div class="gallery-controls">
-    <button id="galleryPrev" class="gallery-btn"><i class="fas fa-chevron-left"></i></button>
-    <button id="galleryNext" class="gallery-btn"><i class="fas fa-chevron-right"></i></button>
+    <button id="galleryPrev" class="gallery-btn" aria-label="Previous certificate"><i class="fas fa-chevron-left"></i></button>
+    <button id="galleryAutoplay" class="gallery-btn autoplay-btn" aria-label="Pause Autoplay"><i class="fas fa-pause"></i></button>
+    <button id="galleryNext" class="gallery-btn" aria-label="Next certificate"><i class="fas fa-chevron-right"></i></button>
   </div>
-  
+
+  <!-- Gallery Search -->
+  <div class="gallery-search">
+    <input type="text" id="gallerySearchInput" placeholder="Search certificates..." aria-label="Search certificates" />
+    <button id="clearSearch" class="clear-search-btn" aria-label="Clear search"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="category-filters" role="group" aria-label="Filter certificates by category">
+    <button class="category-btn active" data-filter="all" aria-label="Show all certificates">All</button>
+    <button class="category-btn" data-filter="course" aria-label="Show courses only">Courses</button>
+    <button class="category-btn" data-filter="achievement" aria-label="Show achievements only">Achievements</button>
+  </div>
+
   <div id="scrollGallery" class="scroll-gallery">
     <div id="galleryTrack" class="gallery-track">
-      <!-- Gallery Items -->
-      <div class="gallery-item">
-        <img src="_images/AI-DevOps-Engineer-Internship-Certificate.jpg" alt="AI-DevOps Internship Certificate">
-        <div class="gallery-overlay">
-          <h3>AI-DevOps Internship</h3>
-          <p>Rooman Technologies</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <div class="image-skeleton"></div>
+        <picture><source type="image/webp" srcset="images/AI%20%26%20Machine%20Learning%20Engineering%20Intern%20%E2%80%93%20Ethical%20Byte.webp"><img src="images/AI & Machine Learning Engineering Intern – Ethical Byte.png" loading="lazy" decoding="async" fetchpriority="low"  alt="AI & Machine Learning Engineering Intern – Ethical Byte" ></picture>
+        <div class="certificate-name">AI & Machine Learning Engineering Intern – Ethical Byte</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/AI- DevOps-Engineer-Training-Certificate.jpg" alt="AI-DevOps Training Certificate">
-        <div class="gallery-overlay">
-          <h3>AI-DevOps Training</h3>
-          <p>IBM Collaboration</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/AI-DevOps%20Engineer%20%20Internship%20Professional%20Program%20%E2%80%93%20Rooman%20Technologies%20%28in%20association%20with%20IBM%20%26%20NASSCOM%29.webp"><img src="images/AI-DevOps Engineer  Internship Professional Program – Rooman Technologies (in association with IBM & NASSCOM).png" loading="lazy" decoding="async" fetchpriority="low" alt="AI-DevOps Engineer  Internship Professional Program – Rooman Technologies (in association with IBM & NASSCOM)"></picture>
+        <div class="certificate-name">AI-DevOps Engineer  Internship Professional Program – Rooman Technologies (in association with IBM & NASSCOM)</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/AIML-internship-Ethical-Byte.jpg" alt="AIML Internship">
-        <div class="gallery-overlay">
-          <h3>AIML Internship</h3>
-          <p>Ethical Byte</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/AI-DevOps%20On-the-Job%20Training%20%28OJT%29%20%E2%80%93%20CyberEye%20Academy.webp"><img src="images/AI-DevOps On-the-Job Training (OJT) – CyberEye Academy.png" loading="lazy" decoding="async" fetchpriority="low" alt="AI-DevOps On-the-Job Training (OJT) – CyberEye Academy"></picture>
+        <div class="certificate-name">AI-DevOps On-the-Job Training (OJT) – CyberEye Academy</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/IBM-Certificate.jpg" alt="IBM Certificate">
-        <div class="gallery-overlay">
-          <h3>IBM Certificate</h3>
-          <p>Cloud-Native Development</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Cloud-Native%20Application%20Development%20with%20IBM%20Cloud%20and%20Kubernetes%20%E2%80%93%20IBM%20CEP.webp"><img src="images/Cloud-Native Application Development with IBM Cloud and Kubernetes – IBM CEP.png" loading="lazy" decoding="async" fetchpriority="low" alt="Cloud-Native Application Development with IBM Cloud and Kubernetes – IBM CEP"></picture>
+        <div class="certificate-name">Cloud-Native Application Development with IBM Cloud and Kubernetes – IBM CEP</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/On-Job-Training-Certificate.jpg" alt="On-Job Training">
-        <div class="gallery-overlay">
-          <h3>On-Job Training</h3>
-          <p>Rooman Technologies</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Diploma%20in%20Computer%20Science%20%26%20Engineering%20%28First%20Class%29%20%E2%80%93%20Board%20of%20Technical%20Examinations%2C%20Karnataka.webp"><img src="images/Diploma in Computer Science & Engineering (First Class) – Board of Technical Examinations, Karnataka.png" loading="lazy" decoding="async" fetchpriority="low" alt="Diploma in Computer Science & Engineering (First Class) – Board of Technical Examinations, Karnataka"></picture>
+        <div class="certificate-name">Diploma in Computer Science & Engineering (First Class) – Board of Technical Examinations, Karnataka</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Diploma Degree.jpg" alt="Diploma Certificate">
-        <div class="gallery-overlay">
-          <h3>Diploma Degree</h3>
-          <p>Computer Science</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Experience%20%26%20Relieving%20Certificate%20Sales%20Executive%20%E2%80%93%20BPO%20Convergence%20Pvt.%20Ltd..webp"><img src="images/Experience & Relieving Certificate Sales Executive – BPO Convergence Pvt. Ltd..png" loading="lazy" decoding="async" fetchpriority="low" alt="Experience & Relieving Certificate Sales Executive – BPO Convergence Pvt. Ltd."></picture>
+        <div class="certificate-name">Experience & Relieving Certificate Sales Executive – BPO Convergence Pvt. Ltd.</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Relieving Letter.jpg" alt="Relieving Letter">
-        <div class="gallery-overlay">
-          <h3>Relieving Letter</h3>
-          <p>Work Experience</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Front%20end%20Development%20%E2%80%93%20Great%20Learning%20Academy.webp"><img src="images/Front end Development – Great Learning Academy.png" loading="lazy" decoding="async" fetchpriority="low" alt="Front end Development – Great Learning Academy"></picture>
+        <div class="certificate-name">Front end Development – Great Learning Academy</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 1.jpg" alt="Certificate 1">
-        <div class="gallery-overlay">
-          <h3>Certificate 1</h3>
-          <p>Frontend Development</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Machine%20Learning%20%20-%20Simplilearn%20SkillUp.webp"><img src="images/Machine Learning  - Simplilearn SkillUp.png" loading="lazy" decoding="async" fetchpriority="low" alt="Machine Learning  - Simplilearn SkillUp"></picture>
+        <div class="certificate-name">Machine Learning  - Simplilearn SkillUp</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 2.jpg" alt="Certificate 2">
-        <div class="gallery-overlay">
-          <h3>Certificate 2</h3>
-          <p>Machine Learning</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Artificial%20Intelligence%20%E2%80%93%20Simplilearn%20SkillUp.webp"><img src="images/Artificial Intelligence – Simplilearn SkillUp.png" loading="lazy" decoding="async" fetchpriority="low" alt="Artificial Intelligence – Simplilearn SkillUp"></picture>
+        <div class="certificate-name">Artificial Intelligence – Simplilearn SkillUp</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 3.jpg" alt="Certificate 3">
-        <div class="gallery-overlay">
-          <h3>Certificate 3</h3>
-          <p>Introduction to AI</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Applications%20of%20AI%20%E2%80%93%20Great%20Learning%20Academy.webp"><img src="images/Applications of AI – Great Learning Academy.png" loading="lazy" decoding="async" fetchpriority="low" alt="Applications of AI – Great Learning Academy"></picture>
+        <div class="certificate-name">Applications of AI – Great Learning Academy</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 4.jpg" alt="Certificate 4">
-        <div class="gallery-overlay">
-          <h3>Certificate 4</h3>
-          <p>Additional Certification</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Python%20Data%20Structures%20%E2%80%93%20Great%20Learning%20Academy.webp"><img src="images/Python Data Structures – Great Learning Academy.png" loading="lazy" decoding="async" fetchpriority="low" alt="Python Data Structures – Great Learning Academy"></picture>
+        <div class="certificate-name">Python Data Structures – Great Learning Academy</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 5.jpg" alt="Certificate 5">
-        <div class="gallery-overlay">
-          <h3>Certificate 5</h3>
-          <p>Additional Certification</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Python%20Simplilearn%20SkillUp.webp"><img src="images/Python Simplilearn SkillUp.png" loading="lazy" decoding="async" fetchpriority="low" alt="Python Simplilearn SkillUp"></picture>
+        <div class="certificate-name">Python Simplilearn SkillUp</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 6.jpg" alt="Certificate 6">
-        <div class="gallery-overlay">
-          <h3>Certificate 6</h3>
-          <p>Additional Certification</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Software%20Testing%20%E2%80%93%20Simplilearn%20SkillUp.webp"><img src="images/Software Testing – Simplilearn SkillUp.png" loading="lazy" decoding="async" fetchpriority="low" alt="Software Testing – Simplilearn SkillUp"></picture>
+        <div class="certificate-name">Software Testing – Simplilearn SkillUp</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 7.jpg" alt="Certificate 7">
-        <div class="gallery-overlay">
-          <h3>Certificate 7</h3>
-          <p>Additional Certification</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Life%20Skills%20%28Jeevan%20Kaushal%202.0%29%20Certification%20%E2%80%93%20Wadhwani%20Foundation.webp"><img src="images/Life Skills (Jeevan Kaushal 2.0) Certification – Wadhwani Foundation.png" loading="lazy" decoding="async" fetchpriority="low" alt="Life Skills (Jeevan Kaushal 2.0) Certification – Wadhwani Foundation"></picture>
+        <div class="certificate-name">Life Skills (Jeevan Kaushal 2.0) Certification – Wadhwani Foundation</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Certificate 8.jpg" alt="Certificate 8">
-        <div class="gallery-overlay">
-          <h3>Certificate 8</h3>
-          <p>Additional Certification</p>
-        </div>
+      <div class="gallery-item" data-category="achievement">
+        <picture><source type="image/webp" srcset="images/Advanced%20Java%20Programming%20Certification%20%28Grade%20A1%29%20%E2%80%93%20Anudip%20Foundation%20%26%20Accenture.webp"><img src="images/Advanced Java Programming Certification (Grade A1) – Anudip Foundation & Accenture.png" loading="lazy" decoding="async" fetchpriority="low" alt="Advanced Java Programming Certification (Grade A1) – Anudip Foundation & Accenture"></picture>
+        <div class="certificate-name">Advanced Java Programming Certification (Grade A1) – Anudip Foundation & Accenture</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Advance Java Programming.jpg" alt="Advance Java Programming">
-        <div class="gallery-overlay">
-          <h3>Advance Java</h3>
-          <p>Programming Certificate</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Official%20Assessment%20Marksheet%20%E2%80%93%20National%20Skills%20Qualifications%20Framework%20%28NSQF%20Level%205%29.webp"><img src="images/Official Assessment Marksheet – National Skills Qualifications Framework (NSQF Level 5).png" loading="lazy" decoding="async" fetchpriority="low" alt="Official Assessment Marksheet – National Skills Qualifications Framework (NSQF Level 5)"></picture>
+        <div class="certificate-name">Official Assessment Marksheet – National Skills Qualifications Framework (NSQF Level 5)</div>
       </div>
-      <div class="gallery-item">
-        <img src="_images/Marksheet-of-AI-DevOps-Engineer-Certificate.jpg" alt="Marksheet">
-        <div class="gallery-overlay">
-          <h3>Marksheet</h3>
-          <p>AI-DevOps Engineer</p>
-        </div>
+      <div class="gallery-item" data-category="course">
+        <picture><source type="image/webp" srcset="images/Wadhwani%20Foundation%20Certificate%20S%20K%20Ismail-%206747004fcc55d99b8488e082-1.webp"><img src="images/Wadhwani Foundation Certificate S K Ismail- 6747004fcc55d99b8488e082-1.png" loading="lazy" decoding="async" fetchpriority="low" alt="Wadhwani Foundation Certificate S K Ismail- 6747004fcc55d99b8488e082-1"></picture>
+        <div class="certificate-name">Wadhwani Foundation Certificate S K Ismail- 6747004fcc55d99b8488e082-1</div>
       </div>
     </div>
   </div>
-  
+
   <div id="galleryDots" class="gallery-dots"></div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous certificate"><i class="fas fa-chevron-left"></i></button>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next certificate"><i class="fas fa-chevron-right"></i></button>
+      <div class="lightbox-image-container">
+        <img id="lightboxImage" src="" alt="Certificate image" />
+        <div class="lightbox-caption">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDescription"></p>
+        </div>
+      </div>
+      <div class="lightbox-counter" aria-live="polite">
+        <span id="lightboxCounter"></span>
+      </div>
+
+      <!-- Thumbnail Strip -->
+      <div class="thumbnail-strip" id="thumbnailStrip"></div>
+
+      <!-- Slideshow Controls -->
+      <div class="lightbox-slideshow">
+        <button class="slideshow-btn" id="zoomToggle" aria-label="Zoom in/out">
+          <i class="fas fa-search-plus"></i>
+        </button>
+        <button class="slideshow-btn" id="shareBtn" aria-label="Share certificate">
+          <i class="fas fa-share-alt"></i>
+        </button>
+        <button class="slideshow-btn" id="fullscreenToggle" aria-label="Toggle fullscreen">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+
+      <!-- Share Panel -->
+      <div class="share-panel" id="sharePanel">
+        <button class="share-option" data-platform="whatsapp" aria-label="Share on WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="share-option" data-platform="copy" aria-label="Copy link">
+          <i class="fas fa-link"></i>
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Contact Section -->
@@ -603,7 +827,7 @@
         <h2 style="text-align: center;">Let's get in touch</h2>
         <div class="profile-circle">
           <div class="profile-image">
-            <img src="_images/your-photo.jpg" alt="S K Ismail Profile" />
+            <picture><source type="image/webp" srcset="images/your-photo-800.webp 800w, images/your-photo-1400.webp 1400w" sizes="296px"><img src="images/your-photo.png" loading="lazy" decoding="async" alt="S K Ismail Profile" width="1705" height="1920"></picture>
           </div>
         </div>
         <p>Let's be connected to find solutions in dynamic environment to solve real-time problem by working together.</p>
@@ -619,7 +843,7 @@
           <a href="mailto:shaikhmismail66@gmail.com"><i class="fas fa-envelope"></i></a>
           <a href="https://wa.me/918904851665" target="_blank"><i class="fab fa-whatsapp"></i></a>
         </div>
-        
+
         <!-- Resume Section -->
         <div class="resume-section">
           <p class="resume-text">Download my resume :</p>
@@ -631,7 +855,7 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Right Side Contact Form -->
     <div class="contact-right">
       <div class="contact-form-container">
@@ -653,9 +877,9 @@
             <textarea id="message" name="message" rows="5" required></textarea>
             <label for="message">Message</label>
           </div>
-          <button type="submit" class="send-btn">Send Message</button>
+          <button type="submit">Send Message</button>
         </form>
-        <div id="formMessage" class="form-message"></div>
+        <div id="formMessage" style="margin-top: 20px; text-align: center; min-height: 24px;"></div>
       </div>
     </div>
   </div>
@@ -664,175 +888,207 @@
 <!-- Footer -->
 <footer class="footer">
   <div class="footer-content">
-    <p>Created By <span class="highlight">S K Ismail</span> | © 2025 S K Ismail, All rights reserved.</p>
+    <p>Created By <span class="footer-name">S K Ismail</span> | All rights reserved.</p>
   </div>
 </footer>
 
+<!-- Circular Progress Indicator - Global (Outside all sections) -->
+<div class="progress-circle">
+  <svg width="70" height="70" viewBox="0 0 70 70">
+    <circle cx="35" cy="35" r="32" class="progress-bar"/>
+  </svg>
+  <div class="progress-text">
+    <span class="scroll-percentage">0</span>
+  </div>
+</div>
+
+<!-- Home Arrow / Back to Top -->
+<a href="#home" class="home-arrow" id="homeArrow" aria-label="Back to Top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
 <!-- Scripts -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+<!-- Lottie (vendored, SVG renderer only) + the Experience/Qualification illustration
+     data ("code" and "study"). All local so both sections keep working offline and
+     over file://. -->
+<script src="vendor/lottie_svg.min.js" defer></script>
+<script src="assets/lottie/study.js" defer></script>
+<script src="assets/lottie/experience.js" defer></script>
+<script src="script.js?v=96" defer></script>
+<script src="galaxy-stars.js?v=8" defer></script>
+<script src="three-d-effects.js?v=14" defer></script>
+<script type="module">
+/* WebGL layer (three-scenes.js pulls in ~2 MB of vendored Three.js).
+   It only draws the encryption-lock scene, so there is no reason to make the
+   first paint wait on it. Load it once the browser is idle — the scene still
+   mounts on scroll-in exactly as before — and skip it entirely on the two
+   cases where the module would exit immediately anyway. */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  try {
+    var c = document.createElement('canvas');
+    if (!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))) return;
+  } catch (e) { return; }
 
-<script>
-  AOS.init({
-    duration: 1200,
-    once: false
-  });
+  function load() { import('./three-scenes.js?v=4'); }
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2500 });
+  else setTimeout(load, 1200);
+})();
 </script>
-<script src="script.js"></script>
-<script src="simple-gallery.js"></script>
-<script src="skills.js"></script>
-<script src="projects.js"></script>
-<script src="animations.js"></script>
-<script src="progress-indicator.js"></script>
-<script src="about-typing.js"></script>
-<script src="home-arrow.js"></script>
-  <script src="contact-handler.js"></script>
-<script src="project-tracking.js"></script>
-    <!-- AI Video Introduction Modal -->
-    <div id="aiVideoModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2><i class="fas fa-robot"></i> AI Video Introduction</h2>
-                <span id="closeModal" class="close">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="ai-avatar-section">
-                    <div class="ai-avatar" id="aiAvatar">
-                        <img src="_images/your-photo.jpg" alt="S K Ismail" />
-                    </div>
-                    <button id="ttsPlayBtn" class="tts-play-btn">
-                        <i class="fas fa-volume-up fa-3x"></i>
-                    </button>
-                </div>
-                <div class="ai-tech-stack">
-                    <h4>AI Avatar Powered By:</h4>
-                    <div class="tech-options">
-                        <span class="tech-option"><i class="fas fa-brain"></i> Tavus</span>
-                        <span class="tech-option"><i class="fas fa-video"></i> HeyGen</span>
-                        <span class="tech-option"><i class="fas fa-film"></i> Synthesia</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Back To Top Button -->
-    <button id="backToTop" class="back-to-top">
-      <i class="fas fa-arrow-up"></i>
-    </button>
-<script> 
-const icons = document.querySelectorAll('.icon-box'); 
-const section = document.querySelector('#expertise'); 
-
-const observer = new IntersectionObserver(entries => { 
-    entries.forEach(entry => { 
-        if (entry.isIntersecting) { 
-            icons.forEach(icon => { 
-                icon.classList.add('show'); 
-            }); 
-        } 
-    }); 
-}, { threshold: 0.3 }); 
-
-observer.observe(section); 
-
-// Click to toggle skill name display
-icons.forEach(iconBox => {
-    iconBox.addEventListener('click', function() {
-        icons.forEach(box => {
-            if (box !== this) {
-                box.classList.remove('active');
-            }
-        });
-        this.classList.toggle('active');
+<script src="contact-handler.js?v=2" defer></script>
+<script>
+/* About Me: on phones show only the first paragraph, rest behind "Read more" */
+(function () {
+  function init() {
+    var t = document.querySelector('.about-text');
+    if (!t || t.getAttribute('data-rm')) return;
+    var ps = t.querySelectorAll(':scope > p');
+    if (ps.length < 2) return;
+    var more = document.createElement('div');
+    more.className = 'about-more';
+    for (var i = 1; i < ps.length; i++) more.appendChild(ps[i]);
+    ps[0].insertAdjacentElement('afterend', more);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'about-readmore';
+    btn.textContent = 'Read more';
+    btn.setAttribute('aria-expanded', 'false');
+    more.insertAdjacentElement('afterend', btn);
+    btn.addEventListener('click', function () {
+      var open = t.classList.toggle('about-open');
+      btn.textContent = open ? 'Show less' : 'Read more';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-});
+    t.setAttribute('data-rm', '1');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+/* Projects (phones/tablets): adds the "+N" tech chip and turns the sticky stack
+   off only on screens too short to hold a whole card. */
+(function () {
+  var mq = window.matchMedia('(max-width: 1023px)');
+  var stack = document.getElementById('stack');
+  var sec = document.getElementById('projects');
+  if (!stack || !sec) return;
+  var MAX_CHIPS = 6;
 
-document.addEventListener('click', function(e) {
-    if (!e.target.closest('.icon-box')) {
-        icons.forEach(box => {
-            box.classList.remove('active');
-        });
-    }
-});
+  function addMore(chips) {
+    if (chips.querySelector('.chip-more')) return;
+    var n = chips.querySelectorAll('.chip').length;
+    if (n <= MAX_CHIPS) return;
+    var b = document.createElement('span');
+    b.className = 'chip txt chip-more';
+    b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+    b.setAttribute('aria-label', 'Show all technologies');
+    b.textContent = '+' + (n - MAX_CHIPS);
+    chips.appendChild(b);
+  }
+  function fit() {
+    sec.style.removeProperty('--top0'); sec.style.removeProperty('--hh');
+    sec.classList.remove('no-stick');
+    if (!mq.matches) return;
+    var tallest = 0;
+    stack.querySelectorAll('.card').forEach(function (c) { tallest = Math.max(tallest, c.offsetHeight); });
+    var MIN_TOP = 62, TOP = 72, HH = 34, AIR = 8;
+    var maxTop = window.innerHeight - tallest - AIR;   /* lowest pin that keeps the buttons on screen */
+    if (maxTop < MIN_TOP) { sec.classList.add('no-stick'); return; }
+    var span = maxTop - TOP;
+    if (span >= 3 * HH) return;                         /* roomy: default 72px + 34px steps */
+    var top0 = Math.max(MIN_TOP, Math.min(TOP, maxTop - 3 * 12));
+    sec.style.setProperty('--top0', top0 + 'px');
+    sec.style.setProperty('--hh', Math.max(10, Math.floor((maxTop - top0) / 3)) + 'px');
+  }
+  function prepare() {
+    stack.querySelectorAll('.chips').forEach(function (c) {
+      if (mq.matches) addMore(c);
+      else { var m = c.querySelector('.chip-more'); if (m) m.remove(); c.classList.remove('chips-expanded'); }
+    });
+    fit();
+  }
+  function toggleChips(more) {
+    var chips = more.closest('.chips');
+    var open = chips.classList.toggle('chips-expanded');
+    var n = chips.querySelectorAll('.chip').length - 1;
+    more.textContent = open ? '−' : '+' + (n - MAX_CHIPS);
+    more.setAttribute('aria-label', open ? 'Show fewer technologies' : 'Show all technologies');
+    fit();
+  }
+  stack.addEventListener('click', function (e) {
+    var m = e.target.closest('.chip-more');
+    if (m && mq.matches) toggleChips(m);
+  });
+  stack.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var m = e.target.closest('.chip-more');
+    if (m && mq.matches) { e.preventDefault(); toggleChips(m); }
+  });
+  new MutationObserver(prepare).observe(stack, { childList: true });
+  if (mq.addEventListener) mq.addEventListener('change', prepare);
+  window.addEventListener('resize', function () { fit(); });
+  window.addEventListener('load', prepare);
+  prepare();
+})();
+</script>
+<script>
+/* Real-user monitoring: collect Core Web Vitals-style timings for this visit and
+   beacon them once the page has settled. Tiny and non-blocking, so it can never
+   affect the experience it measures; the server clamps every value it receives. */
+(function () {
+  if (!('performance' in window) || !navigator.sendBeacon) return;
+  var nav = performance.getEntriesByType('navigation')[0] || {};
+  var m = {};
 
-// AI Video Modal
-const aiVideoBtn = document.getElementById('aiVideoBtn');
-const aiVideoModal = document.getElementById('aiVideoModal');
-const closeModal = document.getElementById('closeModal');
-const ttsPlayBtn = document.getElementById('ttsPlayBtn');
-const aiAvatar = document.getElementById('aiAvatar');
+  try {   /* Largest Contentful Paint — keep the latest candidate */
+    new PerformanceObserver(function (list) {
+      var es = list.getEntries();
+      if (es.length) m.lcp = es[es.length - 1].startTime;
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch (e) {}
 
-let speechSynthesisUtterance;
-let voices = [];
+  try {   /* Cumulative Layout Shift */
+    var cls = 0;
+    new PerformanceObserver(function (list) {
+      list.getEntries().forEach(function (en) { if (!en.hadRecentInput) cls += en.value; });
+      m.cls = cls;
+    }).observe({ type: 'layout-shift', buffered: true });
+  } catch (e) {}
 
-// Load voices
-function loadVoices() {
-    voices = window.speechSynthesis.getVoices();
-}
-
-if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = loadVoices;
-}
-
-loadVoices();
-
-aiVideoBtn.addEventListener('click', () => {
-    aiVideoModal.style.display = 'flex';
-});
-
-closeModal.addEventListener('click', () => {
-    aiVideoModal.style.display = 'none';
-    window.speechSynthesis.cancel();
-});
-
-window.addEventListener('click', (e) => {
-    if (e.target === aiVideoModal) {
-        aiVideoModal.style.display = 'none';
-        window.speechSynthesis.cancel();
-    }
-});
-
-// Text-to-Speech Functionality
-const introText = "Good day, welcome to my portfolio. I'm S K Ismail, an AIML Engineer specializing in Artificial Intelligence, Machine Learning, Web Development, and DevOps practices. It is a pleasure to have you here. Please, allow me to take you through my work and achievements.";
-
-function getMaleVoice() {
-    const allVoices = window.speechSynthesis.getVoices();
-    console.log('Available voices:', allVoices);
-
-    // Prioritize specific male voices
-    const priorityNames = [
-        'daniel', 'alex', 'fred', 'george', 'tom', 'sam', 
-        'google uk english male', 'google us english male', 'male'
-    ];
-    
-    for (const name of priorityNames) {
-        const voice = allVoices.find(v => v.name.toLowerCase().includes(name));
-        if (voice) return voice;
-    }
-
-    // Fall back to English voices
-    return allVoices.find(v => v.lang.startsWith('en')) || allVoices[0];
-}
-
-ttsPlayBtn.addEventListener('click', () => {
-    if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        ttsPlayBtn.innerHTML = '<i class="fas fa-volume-up fa-3x"></i>';
-        aiAvatar.classList.remove('talking');
-    } else {
-        speechSynthesisUtterance = new SpeechSynthesisUtterance(introText);
-        speechSynthesisUtterance.rate = 0.85; // Slightly slower for gentlemanly pace
-        speechSynthesisUtterance.pitch = 0.6; // Lower pitch for more masculine, gentlemanly sound
-        speechSynthesisUtterance.voice = getMaleVoice();
-        speechSynthesisUtterance.onend = () => {
-            ttsPlayBtn.innerHTML = '<i class="fas fa-volume-up fa-3x"></i>';
-            aiAvatar.classList.remove('talking');
-        };
-        window.speechSynthesis.speak(speechSynthesisUtterance);
-        ttsPlayBtn.innerHTML = '<i class="fas fa-stop-circle fa-3x"></i>';
-        aiAvatar.classList.add('talking');
-    }
-});
-</script> 
+  function device() {
+    var w = window.innerWidth;
+    return w < 768 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+  }
+  function fcp() {
+    var e = performance.getEntriesByName('first-contentful-paint')[0];
+    return e ? e.startTime : 0;
+  }
+  function send() {
+    if (m.__sent) return;
+    m.__sent = true;
+    var payload = {
+      path: location.pathname,
+      device: device(),
+      connection: (navigator.connection && (navigator.connection.effectiveType || navigator.connection.type)) || '',
+      ttfb: Math.round(nav.responseStart || 0),
+      fcp: Math.round(fcp()),
+      lcp: Math.round(m.lcp || 0),
+      cls: m.cls != null ? Math.round(m.cls * 1000) / 1000 : 0,
+      loadTime: Math.round(nav.loadEventEnd || performance.now())
+    };
+    try {
+      navigator.sendBeacon('/api/rum', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(send, 0);
+  else window.addEventListener('load', function () { setTimeout(send, 0); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') send();
+  });
+})();
+</script>
 </body>
 </html>
