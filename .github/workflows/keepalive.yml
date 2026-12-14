@@ -1,0 +1,23 @@
+# Keeps the Render web service warm.
+#
+# Render's free instance sleeps after ~15 minutes of inactivity, so the first
+# request after a quiet period (e.g. a contact-form submission) can take 30-60s
+# while the instance wakes up. Pinging the health endpoint every 10 minutes
+# prevents that cold start.
+#
+# --fail makes a failed ping fail the job with a real error instead of
+# silently succeeding, so outages are visible.
+
+name: Keep service warm
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the health endpoint
+        run: curl --fail --silent --show-error --max-time 90 https://sk-ismail-portfolio.onrender.com/api/health
