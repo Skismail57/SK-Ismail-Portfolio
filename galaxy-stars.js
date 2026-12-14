@@ -37,11 +37,10 @@
   var STAR_COUNT = 1666;
   var RADIUS = 1.2;
   var GROUP_Z = Math.PI / 4;
-  // The reference used fov 75, which projects only ~1080 of the 1666 stars onto
-  // a 1440x900 viewport — the rest fall outside the frustum. A wider field of
-  // view sees more of the same sphere at once: fov 105 lifts that to ~1380 on
-  // desktop and ~980 on a phone while keeping the 1666-star pool untouched.
-  var FOV = 105 * Math.PI / 180;
+  // Reference fov. A wider field of view pulls more of the sphere on screen but
+  // also concentrates the stars into a dense core, which looked far busier than
+  // the intended even scatter — so the reference value is kept.
+  var FOV = 75 * Math.PI / 180;
   var POINT_SIZE = 0.0026;
 
   // Exclusion zones for face, outfit, laptop, bottle
