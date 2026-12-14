@@ -12128,7 +12128,7 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 #services .services-grid > .service-card:nth-child(1) .service-icon::before {
-  background-image: url("public/icons/skills/data-analytics.svg");
+  background-image: url("public/icons/skills/ai-ml.svg");
 }
 
 #services .services-grid > .service-card:nth-child(2) .service-icon::before {

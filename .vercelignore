@@ -1,0 +1,37 @@
+# Vercel only serves the static portfolio. The Express backend (sessions,
+# MongoDB, uploads, admin panel) cannot run on Vercel, so it is hosted on
+# Render and reached through the rewrites in vercel.json.
+
+# Backend source — must not be published as static files
+Admin Panel/
+models/
+utils/
+migrations/
+config/
+data/
+test/
+scripts/
+
+# Separate standalone projects, not part of this site
+404 Unplugged/
+unplugged-404-v1.0.0/
+Animated Login Lamp/
+
+# Secrets and local-only configuration
+.env
+.env.*
+env-config.txt
+gmail-app-password-steps.txt
+gmail-setup-instructions.txt
+
+# Not needed for the static build
+backups/
+projects-backup.json
+package.json
+package-lock.json
+README.md
+netlify.toml
+.netlifyignore
+.github/
+.gitattributes
+.gitignore

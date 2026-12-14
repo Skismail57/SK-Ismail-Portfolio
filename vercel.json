@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "adminpanel": {
+      "root": "Admin Panel",
+      "framework": "express"
+    },
+    "product": {
+      "root": "unplugged-404-v1.0.0/product",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "adminpanel" }
+    },
+    {
+      "source": "/admin",
+      "destination": { "service": "adminpanel" }
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": { "service": "adminpanel" }
+    },
+    {
+      "source": "/admin-assets/(.*)",
+      "destination": { "service": "adminpanel" }
+    },
+    {
+      "source": "/product",
+      "destination": { "service": "product" }
+    },
+    {
+      "source": "/product/(.*)",
+      "destination": { "service": "product" }
+    }
+  ]
+}
