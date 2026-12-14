@@ -32,8 +32,8 @@
   // Reference proportions — exact port of the r3f scene.
   //   Float32Array(4998) / stride 3 -> 1666 star points inside a sphere r = 1.2
   //   PointMaterial size 0.002, sizeAttenuation, white
-  // Each star is painted at a minimum one-pixel radius so it reads as a real
-  // star rather than antialiasing away to a faint smudge.
+  // Stars are deliberately tiny — a fine, even particle dust rather than bold
+  // dots — so the field stays subtle behind the hero.
   var STAR_COUNT = 1666;
   var RADIUS = 1.2;
   var GROUP_Z = Math.PI / 4;
@@ -41,7 +41,7 @@
   // also concentrates the stars into a dense core, which looked far busier than
   // the intended even scatter — so the reference value is kept.
   var FOV = 75 * Math.PI / 180;
-  var POINT_SIZE = 0.0026;
+  var POINT_SIZE = 0.002;
 
   // Exclusion zones for face, outfit, laptop, bottle
   var faceLeft, faceRight, faceTop, faceBottom;
@@ -175,18 +175,15 @@
         continue; // Skip particles in bottle area
       }
 
-      // Size attenuation — mirrors three.js PointsMaterial:
+      // Size attenuation — mirrors three.js PointsMaterial exactly:
       //   gl_PointSize = size * (height / 2) / depth  (a point *diameter*).
       // canvas arc() takes a radius, so half it.
       var radius = (POINT_SIZE * (H / 2)) / depth / 2;
 
-      // A sub-pixel arc covers so little area that the fill antialiases it away
-      // to a faint grey smudge — at radius 0.5 the whole 1666-star pool painted
-      // as ~2 lit pixels per star, which is why the field read as "very low"
-      // even though STAR_COUNT is 1666. Floor the radius at one CSS pixel so
-      // every on-screen star paints as a crisp, clearly visible speck. This
-      // only ever enlarges stars; none are added or dropped.
-      if (radius < 1) radius = 1;
+      // Keep the specks small. three.js clamps gl_PointSize to a 1px minimum, so
+      // mirror that at half a pixel of radius: every on-screen star paints as a
+      // tiny but present speck, and none are dropped.
+      if (radius < 0.5) radius = 0.5;
 
       // moveTo first so each arc starts its own subpath instead of being joined
       // to the previous speck by a stray line.
