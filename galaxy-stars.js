@@ -102,8 +102,19 @@
   }
 
   // Camera sits at (0, 0, 1) looking at the origin.
-  function focalLength() {
-    return (H / 2) / Math.tan(FOV / 2);
+  //
+  // The reference projects against the viewport *height* (three.js takes a
+  // vertical fov), which on a tall, narrow phone throws most of the sphere off
+  // the sides: only ~560 of the 1666 points survive the off-screen cull,
+  // against ~1080 on a desktop. So the horizontal focal is squeezed to the
+  // viewport *width* whenever the screen is taller than it is wide, which pulls
+  // the sphere back to the framing it has on a desktop — ~78% of the shorter
+  // side, filled edge to edge — for ~940 visible points. On a landscape screen
+  // (W >= H) the factor is exactly 1, leaving the desktop field byte-for-byte
+  // unchanged.
+  function focalLengths() {
+    var fHeight = (H / 2) / Math.tan(FOV / 2);
+    return { x: fHeight * Math.min(1, W / H), y: fHeight };
   }
 
   var rotX = 0;
@@ -112,7 +123,7 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    var f = focalLength();
+    var f = focalLengths();
     var cx = W / 2;
     var cy = H / 2;
 
@@ -149,9 +160,10 @@
       var depth = 1 - z2;
       if (depth <= 0.2) continue;
 
-      var scale = f / depth;
-      var sx = cx + x3 * scale;
-      var sy = cy + y3 * scale;
+      var scaleX = f.x / depth;
+      var scaleY = f.y / depth;
+      var sx = cx + x3 * scaleX;
+      var sy = cy + y3 * scaleY;
 
       if (sx < -12 || sx > W + 12 || sy < -12 || sy > H + 12) continue;
 
