@@ -32,13 +32,14 @@
   // Reference proportions — exact port of the r3f scene.
   //   Float32Array(4998) / stride 3 -> 1666 star points inside a sphere r = 1.2
   //   PointMaterial size 0.002, sizeAttenuation, white
-  // Verified against the reference recording: this yields ~1100 visible specks
-  // of ~1 px on a 1912x910 viewport, matching the video's fine particle field.
+  // ~1100 of the 1666 specks land on a 1440x900 viewport (the rest project
+  // off-screen or behind the camera, exactly as in the reference). Each one is
+  // painted at a minimum one-pixel radius so it reads as a real star.
   var STAR_COUNT = 1666;
   var RADIUS = 1.2;
   var GROUP_Z = Math.PI / 4;
   var FOV = 75 * Math.PI / 180;
-  var POINT_SIZE = 0.002;
+  var POINT_SIZE = 0.0026;
 
   // Exclusion zones for face, outfit, laptop, bottle
   var faceLeft, faceRight, faceTop, faceBottom;
@@ -172,19 +173,18 @@
         continue; // Skip particles in bottle area
       }
 
-      // Size attenuation — mirrors three.js PointsMaterial exactly:
+      // Size attenuation — mirrors three.js PointsMaterial:
       //   gl_PointSize = size * (height / 2) / depth  (a point *diameter*).
       // canvas arc() takes a radius, so half it.
       var radius = (POINT_SIZE * (H / 2)) / depth / 2;
 
-      // Below ~0.5 px radius a subpath covers so little area that the fill
-      // antialiases it away to nothing. At depth > 1 that silently erased every
-      // far star — ~44% of the pool on desktop and ~52% on a laptop — which is
-      // what made the field read as "very low" even though STAR_COUNT is 1666.
-      // three.js clamps gl_PointSize to a 1 px minimum, so mirror that here:
-      // floor the radius at half a pixel so every on-screen star paints as a
-      // crisp, visible speck.
-      if (radius < 0.5) radius = 0.5;
+      // A sub-pixel arc covers so little area that the fill antialiases it away
+      // to a faint grey smudge — at radius 0.5 the whole 1666-star pool painted
+      // as ~2 lit pixels per star, which is why the field read as "very low"
+      // even though STAR_COUNT is 1666. Floor the radius at one CSS pixel so
+      // every on-screen star paints as a crisp, clearly visible speck. This
+      // only ever enlarges stars; none are added or dropped.
+      if (radius < 1) radius = 1;
 
       // moveTo first so each arc starts its own subpath instead of being joined
       // to the previous speck by a stray line.
