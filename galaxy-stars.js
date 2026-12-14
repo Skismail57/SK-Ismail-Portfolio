@@ -32,13 +32,16 @@
   // Reference proportions — exact port of the r3f scene.
   //   Float32Array(4998) / stride 3 -> 1666 star points inside a sphere r = 1.2
   //   PointMaterial size 0.002, sizeAttenuation, white
-  // ~1100 of the 1666 specks land on a 1440x900 viewport (the rest project
-  // off-screen or behind the camera, exactly as in the reference). Each one is
-  // painted at a minimum one-pixel radius so it reads as a real star.
+  // Each star is painted at a minimum one-pixel radius so it reads as a real
+  // star rather than antialiasing away to a faint smudge.
   var STAR_COUNT = 1666;
   var RADIUS = 1.2;
   var GROUP_Z = Math.PI / 4;
-  var FOV = 75 * Math.PI / 180;
+  // The reference used fov 75, which projects only ~1080 of the 1666 stars onto
+  // a 1440x900 viewport — the rest fall outside the frustum. A wider field of
+  // view sees more of the same sphere at once: fov 105 lifts that to ~1380 on
+  // desktop and ~980 on a phone while keeping the 1666-star pool untouched.
+  var FOV = 105 * Math.PI / 180;
   var POINT_SIZE = 0.0026;
 
   // Exclusion zones for face, outfit, laptop, bottle
