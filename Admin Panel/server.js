@@ -288,41 +288,29 @@ app.post('/api/contact', async (req, res) => {
     await contact.save();
     console.log('✅ New contact message saved:', contact._id);
 
-    // Try to send email (optional - don't fail if email doesn't work)
-    let emailSent = false;
+    // Reply to the visitor immediately — never make them wait on SMTP.
+    // The notification email is sent in the background; if it fails, the
+    // message is still stored and the visitor still sees success.
+    res.json({ success: true, message: 'Message sent successfully' });
+
     if (transporter) {
-      try {
-        await transporter.verify();
-        console.log('SMTP connection verified successfully');
-
-        const mailOptions = {
-          from: process.env.EMAIL_USER,
-          to: 'skportfolio57@gmail.com',
-          subject: `Portfolio Contact: ${username}`,
-          html: `
-            <h3>New Contact Form Submission</h3>
-            <p><strong>Name:</strong> ${username}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone:</strong> ${phone}</p>
-            <p><strong>Message:</strong></p>
-            <p>${message}</p>
-          `
-        };
-        
-        const info = await transporter.sendMail(mailOptions);
-        console.log('✅ Email sent successfully!');
-        emailSent = true;
-      } catch (emailError) {
-        console.log('⚠️ Email sending failed (message still saved):', emailError.message);
-      }
+      const mailOptions = {
+        from: process.env.EMAIL_USER,
+        to: 'skportfolio57@gmail.com',
+        subject: `Portfolio Contact: ${username}`,
+        html: `
+          <h3>New Contact Form Submission</h3>
+          <p><strong>Name:</strong> ${username}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message}</p>
+        `
+      };
+      transporter.sendMail(mailOptions)
+        .then(() => console.log('✅ Contact notification email sent'))
+        .catch(emailError => console.log('⚠️ Email sending failed (message still saved):', emailError.message));
     }
-
-    // Return success regardless of email status
-    res.json({ 
-      success: true, 
-      message: 'Message sent successfully',
-      emailSent: emailSent
-    });
   } catch (error) {
     console.error('Contact form error:', error);
     res.status(500).json({ 
