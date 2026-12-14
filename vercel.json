@@ -2,15 +2,25 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "adminpanel": {
-      "root": "Admin Panel",
-      "framework": "express"
+      "root": ".",
+      "framework": "express",
+      "entrypoint": "Admin Panel/server.js"
     },
     "product": {
       "root": "unplugged-404-v1.0.0/product",
-      "framework": "vite"
+      "framework": "vite",
+      "outputDirectory": "demo/dist"
     }
   },
   "rewrites": [
+    {
+      "source": "/product",
+      "destination": { "service": "product" }
+    },
+    {
+      "source": "/product/(.*)",
+      "destination": { "service": "product" }
+    },
     {
       "source": "/api/(.*)",
       "destination": { "service": "adminpanel" }
@@ -28,12 +38,8 @@
       "destination": { "service": "adminpanel" }
     },
     {
-      "source": "/product",
-      "destination": { "service": "product" }
-    },
-    {
-      "source": "/product/(.*)",
-      "destination": { "service": "product" }
+      "source": "/(.*)",
+      "destination": { "service": "adminpanel" }
     }
   ]
 }

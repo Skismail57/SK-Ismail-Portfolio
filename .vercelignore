@@ -1,37 +1,24 @@
-# Vercel only serves the static portfolio. The Express backend (sessions,
-# MongoDB, uploads, admin panel) cannot run on Vercel, so it is hosted on
-# Render and reached through the rewrites in vercel.json.
+# Vercel services:
+#   adminpanel -> Express app at the repo root (portfolio + admin console + API)
+#   product    -> Vite demo of the standalone unplugged-404 library, at /product
+# Only exclude secrets and things neither service needs.
 
-# Backend source — must not be published as static files
-Admin Panel/
-models/
-utils/
-migrations/
-config/
-data/
-test/
-scripts/
-
-# Separate standalone projects, not part of this site
-404 Unplugged/
-unplugged-404-v1.0.0/
-Animated Login Lamp/
-
-# Secrets and local-only configuration
+# Secrets and local-only configuration — never publish
 .env
 .env.*
 env-config.txt
 gmail-app-password-steps.txt
 gmail-setup-instructions.txt
 
-# Not needed for the static build
+# Separate standalone projects, not part of either service
+404 Unplugged/
+Animated Login Lamp/
+
+# Not needed to build or run either service
 backups/
 projects-backup.json
-package.json
-package-lock.json
-README.md
 netlify.toml
 .netlifyignore
 .github/
-.gitattributes
-.gitignore
+scripts/
+test/
