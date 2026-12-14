@@ -62,7 +62,13 @@ function lookupGeoip(ip) {
 if (!process.env.SESSION_SECRET && !IS_PRODUCTION) {
   console.warn('SESSION_SECRET is unset; sessions will be invalidated when the server restarts.');
 }
-if (process.env.TRUST_PROXY) app.set('trust proxy', process.env.TRUST_PROXY);
+// Render (and most PaaS) terminate TLS at one reverse proxy and forward plain
+// HTTP with an X-Forwarded-Proto header. Express must trust that hop, otherwise
+// req.secure stays false and express-session silently drops the `secure: true`
+// session cookie — so admin sign-in bounces straight back to the login page.
+// TRUST_PROXY (a numeric hop count) overrides the production default of 1.
+const trustProxyHops = Number(process.env.TRUST_PROXY || (IS_PRODUCTION ? 1 : 0));
+if (trustProxyHops > 0) app.set('trust proxy', trustProxyHops);
 
 // MongoDB connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/portfolio';
