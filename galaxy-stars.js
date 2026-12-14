@@ -174,9 +174,17 @@
 
       // Size attenuation — mirrors three.js PointsMaterial exactly:
       //   gl_PointSize = size * (height / 2) / depth  (a point *diameter*).
-      // canvas arc() takes a radius, so half it: keeps every speck a crisp
-      // 1 px dot instead of the 2 px blobs a radius of `size` would produce.
+      // canvas arc() takes a radius, so half it.
       var radius = (POINT_SIZE * (H / 2)) / depth / 2;
+
+      // Below ~0.5 px radius a subpath covers so little area that the fill
+      // antialiases it away to nothing. At depth > 1 that silently erased every
+      // far star — ~44% of the pool on desktop and ~52% on a laptop — which is
+      // what made the field read as "very low" even though STAR_COUNT is 1666.
+      // three.js clamps gl_PointSize to a 1 px minimum, so mirror that here:
+      // floor the radius at half a pixel so every on-screen star paints as a
+      // crisp, visible speck.
+      if (radius < 0.5) radius = 0.5;
 
       // moveTo first so each arc starts its own subpath instead of being joined
       // to the previous speck by a stray line.
