@@ -120,7 +120,11 @@
     var cosX = Math.cos(currentRotX), sinX = Math.sin(currentRotX);
     var cosZ = Math.cos(GROUP_Z), sinZ = Math.sin(GROUP_Z);
 
-    var white = '#ffffff';
+    // Every speck is added to one path and painted with a single fill(). Issuing
+    // a beginPath/arc/fill per star meant ~1666 separate draw calls every frame,
+    // which alone saturates the compositor on a phone. One fill of the same
+    // disjoint circles rasterises identically.
+    ctx.beginPath();
 
     for (var i = 0; i < STAR_COUNT; i++) {
       var x0 = stars[i * 3];
@@ -174,11 +178,14 @@
       // 1 px dot instead of the 2 px blobs a radius of `size` would produce.
       var radius = (POINT_SIZE * (H / 2)) / depth / 2;
 
-      ctx.fillStyle = white;
-      ctx.beginPath();
+      // moveTo first so each arc starts its own subpath instead of being joined
+      // to the previous speck by a stray line.
+      ctx.moveTo(sx + radius, sy);
       ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-      ctx.fill();
     }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
   }
 
   var running = true;

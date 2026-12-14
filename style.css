@@ -7657,7 +7657,11 @@ section:not(.hero) {
     opacity: 0;
     visibility: hidden;
     transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Only opacity/transform actually animate here. `transition: all` also makes
+       the browser watch every other animatable property on the section's whole
+       subtree, which is a real cost on the tall sections further down a page. */
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 section.revealed,
@@ -7671,7 +7675,8 @@ section.visible {
 .skill-card, .project-box, .expertise-card, .gallery-item, .skill-icon-box {
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .skill-card.revealed, .project-box.revealed, .expertise-card.revealed,

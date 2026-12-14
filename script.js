@@ -62,10 +62,12 @@ function toggleMenu(force) {
 })();
 
 // ===== Lazy background videos =====
-// The About (encryption) and Tech-Stack (cards) background videos are decorative and
-// are hidden below 768px. Instead of downloading them on every visit they are only
-// fetched once their section approaches the viewport (desktop), so mobile never pays
-// for them.
+// The About (encryption) and Tech-Stack (cards) background videos are decorative
+// and are hidden below 768px. Instead of downloading them on every visit they are
+// only fetched once their section approaches the viewport, so mobile never pays
+// for them. Playback is then tied to visibility: a video that has scrolled out of
+// view is paused, because a decoding video keeps a full-frame layer alive and is
+// one of the most expensive things a phone can be asked to composit.
 (function lazyBackgroundVideos() {
   const videos = Array.prototype.slice.call(document.querySelectorAll('.bg-defer-video'));
   if (!videos.length) return;
@@ -75,24 +77,50 @@ function toggleMenu(force) {
     video.dataset.bgActive = '1';
     video.preload = 'auto';
     try { video.load(); } catch (e) { /* ignore */ }
+  }
+
+  function play(video) {
+    activate(video);
     const played = video.play();
     if (played && played.catch) played.catch(function () { /* autoplay may be blocked */ });
   }
 
   if (!('IntersectionObserver' in window)) {
-    if (window.innerWidth >= 768) videos.forEach(activate);
+    if (window.innerWidth >= 768) videos.forEach(play);
     return;
   }
 
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      activate(entry.target);
+      const video = entry.target;
+      if (entry.isIntersecting) play(video);
+      else if (video.dataset.bgActive === '1' && !video.paused) video.pause();
     });
   }, { rootMargin: '300px 0px' });
 
   videos.forEach(function (video) { observer.observe(video); });
+})();
+
+// ===== Hero video keeps its cost only while the hero is on screen =====
+// blackhole.webm is a 4K clip. Left playing it forces a full-viewport 4K video
+// layer for the whole page, which is what makes everything below the fold crawl
+// on phones. It is only ever seen inside the hero, so pause it once the hero
+// scrolls away and resume on the way back.
+(function heroVideoVisibility() {
+  const hero = document.getElementById('home');
+  const video = hero && hero.querySelector('video.hero-galaxy');
+  if (!hero || !video || !('IntersectionObserver' in window)) return;
+
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const played = video.play();
+        if (played && played.catch) played.catch(function () { /* autoplay may be blocked */ });
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { threshold: 0 }).observe(hero);
 })();
 
 // ===== Anchor navigation focus =====
@@ -361,20 +389,41 @@ function toggleMenu(force) {
       var animationData = globalName && window[globalName];
       if (!window.lottie || !animationData) return;
 
-      node.dataset.lottieReady = '1';
-      window.lottie.loadAnimation({
-        container: node,
-        renderer: 'svg',
-        loop: !reduce,
-        // Reduced motion holds the first frame: the illustration stays as the
-        // column's visual identity without the loop.
-        autoplay: !reduce,
-        animationData: animationData,
-        rendererSettings: {
-          preserveAspectRatio: 'xMidYMid meet',
-          progressiveLoad: true
-        }
-      });
+      // The SVG renderer draws the illustration as a large DOM subtree (the
+      // Qualification one alone is well over a thousand nodes). Building both up
+      // front made the page pay for two animations looping off-screen from the
+      // first paint. Build each one the first time its section approaches the
+      // viewport, then keep it in sync with visibility.
+      function build() {
+        if (node.dataset.lottieReady) return;
+        node.dataset.lottieReady = '1';
+        node.lottieAnimation = window.lottie.loadAnimation({
+          container: node,
+          renderer: 'svg',
+          loop: !reduce,
+          // Reduced motion holds the first frame: the illustration stays as the
+          // column's visual identity without the loop.
+          autoplay: !reduce,
+          animationData: animationData,
+          rendererSettings: {
+            preserveAspectRatio: 'xMidYMid meet',
+            progressiveLoad: true
+          }
+        });
+      }
+
+      if (!('IntersectionObserver' in window)) { build(); return; }
+
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            build();
+            if (!reduce && node.lottieAnimation) node.lottieAnimation.play();
+          } else if (!reduce && node.lottieAnimation) {
+            node.lottieAnimation.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px' }).observe(node);
     });
 })();
 
@@ -510,11 +559,20 @@ function setupTypingEffect(elementSelector, roleList, forwardSpeed = 120, backwa
 // ===== Reveal Animation (Single Observer) =====
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
+    if (!entry.isIntersecting) return;
+    // A target taller than the viewport can never show 15% of itself at once, so
+    // on a phone the tall sections (Projects is several screens high) would never
+    // pass the threshold and would stay hidden until the safety fallback fired.
+    // Require 15% only while 15% is actually reachable, otherwise reveal as soon
+    // as a comfortable part of it is on screen. Short targets are unaffected, so
+    // the desktop timing is unchanged.
+    const height = entry.boundingClientRect.height || 1;
+    const needed = Math.min(0.15, (window.innerHeight * 0.6) / height);
+    if (entry.intersectionRatio >= needed) {
       entry.target.classList.add('revealed', 'visible');
     }
   });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: [0, 0.05, 0.1, 0.15], rootMargin: '0px 0px -40px 0px' });
 
 // Projects section removed from here and moved to the end of file to ensure rendering.
 
