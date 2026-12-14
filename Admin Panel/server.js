@@ -1,7 +1,6 @@
 const express = require('express');
 const compression = require('compression');
 const cors = require('cors');
-const nodemailer = require('nodemailer');
 const bodyParser = require('body-parser');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -19,8 +18,7 @@ const productionRequirements = [
   'SESSION_SECRET',
   'DEFAULT_ADMIN_PASSWORD',
   'DEFAULT_ADMIN_EMAIL',
-  'EMAIL_USER',
-  'EMAIL_PASS'
+  'RESEND_API_KEY'
 ];
 if (IS_PRODUCTION) {
   const missing = productionRequirements.filter(name => !process.env[name]);
@@ -231,17 +229,26 @@ app.use(['/api/auth/login', '/api/auth/verify-2fa', '/api/auth/resend-2fa',
          '/api/auth/forgot-password', '/api/auth/reset-password'], adminAuth.limiter);
 app.use('/admin', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
-// Email configuration
-const transporter = process.env.EMAIL_USER && process.env.EMAIL_PASS ? nodemailer.createTransport({
-  service: 'gmail',
-  host: 'smtp.gmail.com',
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS.replace(/\s+/g, '')
-  }
-}) : null;
+// Email configuration — sent over Resend's HTTPS API (port 443).
+// Render's free tier blocks outbound SMTP (25/465/587), so plain Gmail SMTP
+// would hang and never deliver. HTTPS is not blocked.
+const EMAIL_FROM = process.env.EMAIL_FROM || 'Portfolio Admin <onboarding@resend.dev>';
+
+async function sendEmail({ to, subject, html, text }) {
+  if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, html, text }),
+    signal: AbortSignal.timeout(15000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || `Resend API error (${response.status})`);
+  return data;
+}
 
 // Contact form endpoint
 app.post('/api/contact', async (req, res) => {
@@ -293,12 +300,10 @@ app.post('/api/contact', async (req, res) => {
     // message is still stored and the visitor still sees success.
     res.json({ success: true, message: 'Message sent successfully' });
 
-    if (transporter) {
-      const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: 'skportfolio57@gmail.com',
-        subject: `Portfolio Contact: ${username}`,
-        html: `
+    sendEmail({
+      to: process.env.EMAIL_TO || 'skportfolio57@gmail.com',
+      subject: `Portfolio Contact: ${username}`,
+      html: `
           <h3>New Contact Form Submission</h3>
           <p><strong>Name:</strong> ${username}</p>
           <p><strong>Email:</strong> ${email}</p>
@@ -306,11 +311,9 @@ app.post('/api/contact', async (req, res) => {
           <p><strong>Message:</strong></p>
           <p>${message}</p>
         `
-      };
-      transporter.sendMail(mailOptions)
-        .then(() => console.log('✅ Contact notification email sent'))
-        .catch(emailError => console.log('⚠️ Email sending failed (message still saved):', emailError.message));
-    }
+    })
+      .then(() => console.log('✅ Contact notification email sent'))
+      .catch(emailError => console.log('⚠️ Email sending failed (message still saved):', emailError.message));
   } catch (error) {
     console.error('Contact form error:', error);
     res.status(500).json({ 
@@ -1052,21 +1055,8 @@ app.post('/api/emails/send', requireAuth, async (req, res) => {
     
     // Try to send email
     try {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS
-        }
-      });
-      
-      await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to,
-        subject,
-        text: body
-      });
-      
+      await sendEmail({ to, subject, text: body });
+
       email.status = 'sent';
       email.sentAt = new Date();
       await email.save();
@@ -1099,21 +1089,8 @@ app.post('/api/emails/retry/:id', requireAuth, async (req, res) => {
     
     // Retry sending
     try {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS
-        }
-      });
-      
-      await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: email.to,
-        subject: email.subject,
-        text: email.body
-      });
-      
+      await sendEmail({ to: email.to, subject: email.subject, text: email.body });
+
       email.status = 'sent';
       email.sentAt = new Date();
       await email.save();
@@ -1168,25 +1145,12 @@ function generateOTP() {
 // Send OTP via Email
 async function sendEmailOTP(email, otp, username) {
   try {
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    if (!process.env.RESEND_API_KEY) {
       if (!IS_PRODUCTION) console.warn('Email service is not configured; 2FA code was not sent.');
       return false;
     }
 
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER.trim(),
-        pass: process.env.EMAIL_PASS.replace(/\s+/g, '')
-      }
-    });
-
-    // Test connection first
-    await transporter.verify();
-    console.log('✅ Gmail connection verified');
-
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
+    await sendEmail({
       to: email,
       subject: 'Portfolio Admin Verification Code',
       html: `
@@ -1203,11 +1167,8 @@ async function sendEmailOTP(email, otp, username) {
           <p style="color: #666; font-size: 12px;">Portfolio Admin System</p>
         </div>
       `
-    };
-
-    const result = await transporter.sendMail(mailOptions);
+    });
     console.log(`✅ Email OTP sent successfully to ${email}`);
-    console.log(`📧 Message ID: ${result.messageId}`);
     return true;
   } catch (error) {
     console.error('❌ Email sending failed:', error.message);
