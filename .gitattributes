@@ -10,3 +10,16 @@
 *.yml text eol=lf
 .gitignore text eol=lf
 .netlifyignore text eol=lf
+
+# ---- GitHub language statistics (Linguist) ----
+# Exported Lottie animation data is a machine-generated JSON payload stored in
+# a .js file, not hand-written source, so keep it out of the Languages bar.
+assets/lottie/** linguist-generated
+
+# Third-party libraries. Linguist already ignores vendor/ by default; listed
+# here so the intent is documented and stays in effect.
+vendor/** linguist-vendored
+
+# Local backup/reference material (git-ignored, but guard against an accidental
+# commit ever counting toward the language stats).
+backups/** linguist-vendored
