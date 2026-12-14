@@ -190,6 +190,35 @@
 
   var running = true;
   var last = 0;
+  var lastDraw = 0;
+  var dirty = false; // a resize clears the canvas, so it needs one repaint regardless
+
+  // This canvas is fixed behind the whole page, so every redraw is also the new
+  // backdrop for each of the glass panels sitting on top of it — all of them have
+  // to be re-blurred whenever a frame is painted. That is affordable on a desktop
+  // GPU but not on a phone, so both concessions below apply on small screens only;
+  // from 1024px up the field keeps spinning exactly as it always has.
+  //
+  // 1. The camera turns at about 6 deg/s, which a 30 fps repaint portrays
+  //    identically — the rotation is still advanced by real elapsed time, so the
+  //    drift is neither faster nor slower, only sampled half as often.
+  // 2. The star field is only ever *looked at* in the hero. Past it the same dots
+  //    are still on screen (the canvas is never cleared), but repainting them only
+  //    feeds the glass panels' backdrop. So the last hero frame is left standing
+  //    while the rest of the page is scrolled, and painting resumes on the way up.
+  var lightCanvas = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
+  var FRAME_MS = lightCanvas ? 1000 / 30 : 0;
+
+  var heroOnScreen = true;
+  var hero = lightCanvas ? document.getElementById('home') : null;
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroOnScreen = entry.isIntersecting;
+        if (entry.isIntersecting) { last = 0; lastDraw = 0; }
+      });
+    }, { threshold: 0 }).observe(hero);
+  }
 
   function frame(now) {
     if (!running) return;
@@ -197,13 +226,18 @@
     var dt = last ? (now - last) / 1000 : 0;
     last = now;
 
-    draw();
-
     if (!reducedMotion) {
       rotX -= dt / 10; // reference: rotation.x -= delta / 10
       rotY -= dt / 15; // reference: rotation.y -= delta / 15
-      requestAnimationFrame(frame);
     }
+
+    if (dirty || ((!hero || heroOnScreen) && (!lastDraw || now - lastDraw >= FRAME_MS))) {
+      dirty = false;
+      lastDraw = now;
+      draw();
+    }
+
+    if (!reducedMotion) requestAnimationFrame(frame);
   }
 
   document.addEventListener('visibilitychange', function () {
@@ -212,12 +246,20 @@
     } else {
       running = true;
       last = 0;
+      lastDraw = 0;
       requestAnimationFrame(frame);
     }
   });
 
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('load', resize, { passive: true });
+  function onResize() {
+    resize();
+    dirty = true;
+    // Without a running loop (reduced motion) nothing else will pick this up.
+    if (reducedMotion) { dirty = false; draw(); }
+  }
+
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('load', onResize, { passive: true });
 
   resize(); // Initial call to set up exclusion zone
   requestAnimationFrame(frame);

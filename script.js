@@ -389,25 +389,26 @@ function toggleMenu(force) {
       var animationData = globalName && window[globalName];
       if (!window.lottie || !animationData) return;
 
-      // The SVG renderer draws the illustration as a large DOM subtree (the
-      // Qualification one alone is well over a thousand nodes). Building both up
-      // front made the page pay for two animations looping off-screen from the
-      // first paint. Build each one the first time its section approaches the
-      // viewport, then keep it in sync with visibility.
+      // The illustrations are drawn to a canvas rather than as SVG. The SVG
+      // renderer builds each one as a large DOM subtree (the Qualification one
+      // alone is well over a thousand nodes) and rewrites those nodes' attributes
+      // on every frame, which is enough to stall a phone. The canvas renderer
+      // paints the identical artwork into a single element at a fraction of the
+      // cost. Build each one the first time its section approaches the viewport,
+      // then keep it in sync with visibility.
       function build() {
         if (node.dataset.lottieReady) return;
         node.dataset.lottieReady = '1';
         node.lottieAnimation = window.lottie.loadAnimation({
           container: node,
-          renderer: 'svg',
+          renderer: 'canvas',
           loop: !reduce,
           // Reduced motion holds the first frame: the illustration stays as the
           // column's visual identity without the loop.
           autoplay: !reduce,
           animationData: animationData,
           rendererSettings: {
-            preserveAspectRatio: 'xMidYMid meet',
-            progressiveLoad: true
+            preserveAspectRatio: 'xMidYMid meet'
           }
         });
       }

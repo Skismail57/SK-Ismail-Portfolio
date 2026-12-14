@@ -909,14 +909,17 @@
 
 <!-- Scripts -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
-<!-- Lottie (vendored, SVG renderer only) + the Experience/Qualification illustration
+<!-- Lottie (vendored, canvas renderer) + the Experience/Qualification illustration
      data ("code" and "study"). All local so both sections keep working offline and
-     over file://. -->
-<script src="vendor/lottie_svg.min.js" defer></script>
+     over file://. The canvas build is used instead of the SVG build: the SVG
+     renderer turns each illustration into a >1000-node DOM subtree and rewrites
+     its attributes every frame, which is what stalls a phone. Canvas draws the
+     same artwork (verified pixel-for-pixel) to a single element. -->
+<script src="vendor/lottie.min.js" defer></script>
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=97" defer></script>
-<script src="galaxy-stars.js?v=9" defer></script>
+<script src="script.js?v=98" defer></script>
+<script src="galaxy-stars.js?v=10" defer></script>
 <script src="three-d-effects.js?v=14" defer></script>
 <script type="module">
 /* WebGL layer (three-scenes.js pulls in ~2 MB of vendored Three.js).
