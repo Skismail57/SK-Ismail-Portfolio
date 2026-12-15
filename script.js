@@ -61,6 +61,21 @@ function toggleMenu(force) {
   }
 })();
 
+// ===== Background-video capability gate =====
+// Decoding a full-screen background video mid-scroll froze weaker Android phones
+// to a black screen, so the Tech-Stack cards video is shown only on devices with
+// enough headroom: >=4 GB RAM and >=6 CPU cores. The ?video=on / ?video=off query
+// flag forces the decision for testing. CSS hides #tech-stack .skills-cards-video
+// on phones unless <html> carries .video-capable.
+(function backgroundVideoGate() {
+  const flag = (location.search.match(/[?&]video=([^&]*)/) || [])[1];
+  let capable;
+  if (flag === 'on') capable = true;
+  else if (flag === 'off') capable = false;
+  else capable = navigator.deviceMemory >= 4 && navigator.hardwareConcurrency >= 6;
+  document.documentElement.classList.toggle('video-capable', capable);
+})();
+
 // ===== Lazy background videos =====
 // The About (encryption) and Tech-Stack (cards) background videos are decorative
 // and are hidden below 768px. Instead of downloading them on every visit they are

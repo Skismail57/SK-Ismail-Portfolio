@@ -12045,9 +12045,13 @@ section[id] h2[tabindex="-1"]:focus,
    a sensible size so a tall phone section doesn't zoom it in. Desktop untouched.
    ========================================================================== */
 @media (max-width: 767px) {
-  /* Phones: no decorative video (decoding it froze Android to black). */
-  #tech-stack .skills-cards-video { display: none !important; }
-  #tech-stack .skills-cards-video video { display: none !important; }
+  /* Phones: the decorative cards video is shown only on capable devices.
+     script.js adds .video-capable to <html> when the device reports >=4 GB RAM
+     and >=6 CPU cores (or the URL asks for ?video=on). Weaker phones keep the
+     old behaviour — no video — because decoding it full-screen froze Android
+     to a black screen during scroll. */
+  html:not(.video-capable) #tech-stack .skills-cards-video { display: none !important; }
+  html:not(.video-capable) #tech-stack .skills-cards-video video { display: none !important; }
 }
 
 /* Reference-matched technical skills: glossy blue and chrome icon artwork. */
