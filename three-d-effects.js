@@ -374,6 +374,10 @@
     var rafId = 0;
     var inView = false;
     var built = false;
+    // Last measured horizontal position of the track. The coverflow layout
+    // depends only on that value, so the per-card pass below is skipped on every
+    // frame where it has not moved (a vertical page scroll, for instance).
+    var lastLeft = null;
 
     // Reads use offsetLeft/offsetWidth (layout metrics) rather than
     // getBoundingClientRect, because our own transform would otherwise
@@ -382,7 +386,7 @@
       var trackRect = track.getBoundingClientRect();
       var trackOffsetLeft = track.offsetLeft;
       var scrollRect = scroll.getBoundingClientRect();
-      if (!scrollRect.width) return;
+      if (!scrollRect.width) return false;
 
       var cx = scrollRect.left + scrollRect.width / 2;
 
@@ -396,7 +400,10 @@
         lefts[i] = trackRect.left + (items[i].offsetLeft - trackOffsetLeft);
         if (!unit && widths[i]) unit = widths[i];
       }
-      if (!unit) unit = 305;
+      // No card could be measured yet (the section has not been laid out), so
+      // this pass would write nothing. Report failure so the caller retries on
+      // the next frame rather than latching a stale "nothing changed".
+      if (!unit) return false;
 
       for (var j = 0; j < n; j++) {
         var el = items[j];
@@ -428,15 +435,29 @@
         var centre = ad < 0.45;
         if (el.classList.contains('is-center') !== centre) el.classList.toggle('is-center', centre);
       }
+
+      return true;
     }
 
     function tick() {
       rafId = window.requestAnimationFrame(tick);
-      update();
+      // One cheap measurement decides whether anything changed. The track only
+      // moves horizontally when the slide transform or the drag-scroll moves it,
+      // so a plain vertical scroll leaves it put — and re-reading every card's
+      // offset and re-writing six custom properties per card for an unchanged
+      // frame is the layout thrash that made phones stutter.
+      var left = track.getBoundingClientRect().left;
+      if (lastLeft !== null && Math.abs(left - lastLeft) < 0.5) return;
+      // Only remember the position once a pass has really been applied, so a
+      // frame that could not measure (a zero-width container) is retried on the
+      // next frame instead of being cached as "nothing changed".
+      if (update()) lastLeft = left;
     }
 
     function start() {
       if (rafId || !built) return;
+      // Force a fresh pass: the track may have been repositioned while stopped.
+      lastLeft = null;
       rafId = window.requestAnimationFrame(tick);
     }
 

@@ -8636,10 +8636,13 @@ img {
     padding-right: 8px;
   }
 
-  /* Mobile performance: drop the decorative About/Skills background videos.
-     The hero black-hole video is kept (it is part of the hero design). */
+  /* Mobile performance: drop the decorative About background video, and the
+     Tech-Stack cards video only on phones that fail the capability gate.
+     The hero black-hole video is kept (it is part of the hero design).
+     Phones that pass the gate get `html.video-capable` (set in script.js), so
+     the Tech-Stack video is restored there instead of being blanket-hidden. */
   .about-encryption video,
-  .skills-cards-video video {
+  html:not(.video-capable) .skills-cards-video video {
     display: none !important;
   }
 }

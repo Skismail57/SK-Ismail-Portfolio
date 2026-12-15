@@ -77,15 +77,23 @@ function toggleMenu(force) {
 })();
 
 // ===== Lazy background videos =====
-// The About (encryption) and Tech-Stack (cards) background videos are decorative
-// and are hidden below 768px. Instead of downloading them on every visit they are
-// only fetched once their section approaches the viewport, so mobile never pays
-// for them. Playback is then tied to visibility: a video that has scrolled out of
-// view is paused, because a decoding video keeps a full-frame layer alive and is
-// one of the most expensive things a phone can be asked to composit.
+// The About (encryption) and Tech-Stack (cards) background videos are decorative.
+// Instead of downloading them on every visit they are only fetched once their
+// section approaches the viewport, so mobile never pays for them up front.
+// Playback is then tied to visibility: a video that has scrolled out of view is
+// paused, because a decoding video keeps a full-frame layer alive and is one of
+// the most expensive things a phone can be asked to composit. On touch devices
+// the decode is also held back until the scroll gesture has settled, so it can
+// never be competing with the compositor mid-swipe.
 (function lazyBackgroundVideos() {
   const videos = Array.prototype.slice.call(document.querySelectorAll('.bg-defer-video'));
   if (!videos.length) return;
+
+  // Touch devices take the conservative path: their decode does not begin until
+  // the scroll gesture has settled (see below).
+  const coarse = window.matchMedia
+    ? window.matchMedia('(hover: none), (pointer: coarse)').matches
+    : false;
 
   function activate(video) {
     if (video.dataset.bgActive === '1') return;
@@ -105,15 +113,65 @@ function toggleMenu(force) {
     return;
   }
 
-  const observer = new IntersectionObserver(function (entries) {
+  // 1. Fetch early: download the clip while its section is still about a screen
+  //    away, so the bytes are ready before the visitor arrives. Desktops also
+  //    start playing here, exactly as before — they have the headroom to decode
+  //    during the scroll.
+  const loader = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      const video = entry.target;
-      if (entry.isIntersecting) play(video);
-      else if (video.dataset.bgActive === '1' && !video.paused) video.pause();
+      if (!entry.isIntersecting) return;
+      activate(entry.target);
+      if (!coarse) play(entry.target);
     });
   }, { rootMargin: '300px 0px' });
 
-  videos.forEach(function (video) { observer.observe(video); });
+  // 2. Play/pause on visibility. On a phone the start of playback is held back
+  //    until the finger has stopped moving: beginning a full-width decode in the
+  //    middle of a swipe is what stalls the compositor and blanks mid-range
+  //    Android to a black screen. A short quiet period after the last scroll
+  //    event is the signal that it is safe to decode.
+  const pending = new Set();
+  let settleTimer = 0;
+
+  function flushPending() {
+    settleTimer = 0;
+    pending.forEach(play);
+    pending.clear();
+  }
+
+  function schedulePlay(video) {
+    pending.add(video);
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(flushPending, 180);
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        // Desktops resume the moment the clip is back on screen; phones wait
+        // for the scroll to settle first.
+        if (coarse) schedulePlay(video);
+        else play(video);
+      } else {
+        pending.delete(video);
+        if (video.dataset.bgActive === '1' && !video.paused) video.pause();
+      }
+    });
+  }, { threshold: 0.01 });
+
+  if (coarse) {
+    window.addEventListener('scroll', function () {
+      if (!pending.size) return;
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(flushPending, 180);
+    }, { passive: true });
+  }
+
+  videos.forEach(function (video) {
+    loader.observe(video);
+    observer.observe(video);
+  });
 })();
 
 // ===== Hero video keeps its cost only while the hero is on screen =====
