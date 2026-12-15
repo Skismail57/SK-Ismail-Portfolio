@@ -3601,10 +3601,14 @@ body.dark-mode .service-card {
   font-family: 'Poppins', sans-serif;
   font-size: 24px;
   font-weight: 600;
-  color: #000080 !important; /* Navy Blue */
+  color: #800000 !important; /* Maroon */
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #800000 !important; /* Maroon */
   margin-bottom: 8px;
   text-align: center;
-  border-bottom: 3px solid #000080; /* Also make underline navy blue */
+  border-bottom: 3px solid #800000; /* Maroon underline */
   display: inline-block;
   padding-bottom: 3px;
 }
@@ -11854,11 +11858,11 @@ section[id] h2[tabindex="-1"]:focus,
 /* ---- 4. CONTACT: readable heading on the teal form panel --------------- */
 @media (max-width: 992px) {
   .contact-right .contact-form-container h2 {
-    color: #ffffff !important;
+    color: #800000 !important; /* Maroon */
     background: none !important;
     -webkit-background-clip: border-box !important;
     background-clip: border-box !important;
-    -webkit-text-fill-color: #ffffff !important;
+    -webkit-text-fill-color: #800000 !important; /* Maroon */
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
