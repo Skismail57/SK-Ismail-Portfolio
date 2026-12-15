@@ -125,7 +125,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=165">
+  <link rel="stylesheet" href="style.css?v=188">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -838,7 +838,7 @@
     <!-- Left Side with Profile Image -->
     <div class="contact-left">
       <div class="contact-info">
-        <h2 style="text-align: center;">Let's get in touch</h2>
+        <h2 style="text-align: center;"><img class="heading-icon" src="public/icons/social/handshake.webp" alt="" loading="lazy" decoding="async">Let's get in touch</h2>
         <div class="profile-circle">
           <div class="profile-image">
             <picture><source type="image/webp" srcset="images/your-photo-800.webp 800w, images/your-photo-1400.webp 1400w" sizes="296px"><img src="images/your-photo.png" loading="lazy" decoding="async" alt="S K Ismail Profile" width="1705" height="1920"></picture>
@@ -846,24 +846,23 @@
         </div>
         <p>Let's be connected to find solutions in dynamic environment to solve real-time problem by working together.</p>
         <div class="contact-details">
-          <p><i class="fas fa-map-marker-alt"></i> Bengaluru-560070</p>
-          <p><i class="fas fa-envelope"></i> shaikhmismail66@gmail.com</p>
-          <p><i class="fas fa-phone-alt"></i> +91 8904851665</p>
+          <p><a class="contact-detail-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bengaluru%20560070%2C%20Karnataka%2C%20India" target="_blank" rel="noopener noreferrer" aria-label="Open Bengaluru 560070 on Google Maps"><img class="contact-detail-icon" src="public/icons/social/mappin.webp" alt="Location" loading="lazy" decoding="async"></a> Bengaluru-560070</p>
+          <p><a class="contact-detail-link" href="mailto:shaikhmismail66@gmail.com" aria-label="Email shaikhmismail66@gmail.com"><img class="contact-detail-icon" src="public/icons/social/gmail.webp" alt="Email" loading="lazy" decoding="async"></a> shaikhmismail66@gmail.com</p>
+          <p><a class="contact-detail-link" href="tel:+918904851665" aria-label="Call +91 8904851665"><img class="contact-detail-icon" src="public/icons/social/call.webp" alt="Call" loading="lazy" decoding="async"></a> +91 8904851665</p>
         </div>
         <p class="connect-text">Connect with us :</p>
         <div class="social-icons">
-          <a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/Skismail57" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="mailto:shaikhmismail66@gmail.com"><i class="fas fa-envelope"></i></a>
-          <a href="https://wa.me/918904851665" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank"><img src="public/icons/social/linkedin.webp" alt="LinkedIn" loading="lazy" decoding="async"></a>
+          <a href="https://github.com/Skismail57" target="_blank"><img src="public/icons/social/github.webp" alt="GitHub" loading="lazy" decoding="async"></a>
+          <a href="mailto:shaikhmismail66@gmail.com"><img src="public/icons/social/gmail.webp" alt="Gmail" loading="lazy" decoding="async"></a>
+          <a href="https://wa.me/918904851665" target="_blank"><img src="public/icons/social/whatsapp.webp" alt="WhatsApp" loading="lazy" decoding="async"></a>
         </div>
 
         <!-- Resume Section -->
         <div class="resume-section">
-          <p class="resume-text">Download my resume :</p>
           <div class="resume-buttons">
-            <a href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" class="resume-btn download-btn">
-              <i class="fas fa-download"></i> Download Resume
+            <a href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" class="resume-btn download-btn" aria-label="Download Resume">
+              <img src="public/icons/skills/download-resume-button.svg" alt="Download Resume" width="220" height="52">
             </a>
           </div>
         </div>
@@ -873,7 +872,7 @@
     <!-- Right Side Contact Form -->
     <div class="contact-right">
       <div class="contact-form-container">
-        <h2 style="text-align: center;">Contact us</h2>
+        <h2 style="text-align: center;"><img class="heading-icon" src="public/icons/social/headphone.webp" alt="" loading="lazy" decoding="async">Contact us</h2>
         <form class="contact-form" id="contactForm">
           <div class="input-group">
             <input type="text" id="username" name="username" required />
@@ -891,7 +890,7 @@
             <textarea id="message" name="message" rows="5" required></textarea>
             <label for="message">Message</label>
           </div>
-          <button type="submit">Send Message</button>
+          <button type="submit"><img class="send-icon" src="public/icons/social/paper-plane.webp" alt="" loading="lazy" decoding="async"><span class="btn-label">Send Message</span></button>
         </form>
         <div id="formMessage" style="margin-top: 20px; text-align: center; min-height: 24px;"></div>
       </div>
@@ -900,11 +899,85 @@
 </section>
 
 <!-- Footer -->
-<footer class="footer">
-  <div class="footer-content">
-    <p>Created By <span class="footer-name">S K Ismail</span> | All rights reserved.</p>
+<footer class="footer" id="footer">
+  <div class="footer-wrap">
+
+    <!-- CTA band -->
+    <div class="footer-cta">
+      <div class="footer-cta-text">
+        <h3>Let's work together</h3>
+        <p>I'm actively seeking a role where I can contribute my skills, keep learning and grow with a great team. Let's connect and build something great together.</p>
+      </div>
+      <a href="#contact" class="footer-cta-btn">
+        Hire me
+        <img src="public/icons/social/paper-plane.webp" alt="" loading="lazy" decoding="async">
+      </a>
+    </div>
+
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <h2><span class="footer-brand-icon"><i class="fa-solid fa-code"></i></span> <span class="footer-brand-name">S K Ismail</span></h2>
+        <p>Thank you for visiting my personal portfolio. Let's connect to find solutions in a dynamic environment and solve real-time problems by working together.</p>
+        <span class="footer-badge"><span class="footer-badge-dot"></span> Available for work</span>
+        <div class="footer-socials">
+          <a class="fs-in" href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><img src="public/icons/skills/Glowing Glass LinkedIn Icon.png" alt="LinkedIn" loading="lazy" decoding="async"></a>
+          <a class="fs-gh" href="https://github.com/Skismail57" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><img src="public/icons/skills/Neon Purple GitHub Glass Icon.png" alt="GitHub" loading="lazy" decoding="async"></a>
+          <a class="fs-gm" href="mailto:shaikhmismail66@gmail.com" aria-label="Send email"><img src="public/icons/social/gmail.webp" alt="Gmail" loading="lazy" decoding="async"></a>
+          <a class="fs-wa" href="https://wa.me/918904851665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="public/icons/skills/Glossy Neon WhatsApp Icon.png" alt="WhatsApp" loading="lazy" decoding="async"></a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About</a></li>
+          <li><a href="#services"><i class="fa-solid fa-chevron-right"></i> My Skills</a></li>
+          <li><a href="#qualification"><i class="fa-solid fa-chevron-right"></i> Qualification</a></li>
+          <li><a href="#projects"><i class="fa-solid fa-chevron-right"></i> Projects</a></li>
+          <li><a href="#contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact info -->
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul class="footer-info">
+          <li>
+            <img class="footer-info-icon" src="public/icons/skills/Glowing Blue Call Icon.png" alt="" loading="lazy" decoding="async">
+            <a href="tel:+918904851665">+91 8904851665</a>
+          </li>
+          <li>
+            <img class="footer-info-icon" src="public/icons/social/gmail.webp" alt="" loading="lazy" decoding="async">
+            <a href="mailto:shaikhmismail66@gmail.com">shaikhmismail66@gmail.com</a>
+          </li>
+          <li>
+            <img class="footer-info-icon" src="public/icons/skills/Glossy Neon Map Pin Icon.png" alt="" loading="lazy" decoding="async">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Bengaluru%20560070%2C%20Karnataka%2C%20India" target="_blank" rel="noopener noreferrer">Bengaluru, India - 560070</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <span>&copy; <span id="footerYear"></span> <b>S K Ismail</b>. All rights reserved.</span>
+      <a class="footer-top" href="#home" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i> Back to top</a>
+      <span>Designed with <i class="fa-solid fa-heart footer-heart"></i> by <span class="footer-accent">S K Ismail</span></span>
+    </div>
+
   </div>
 </footer>
+<script>
+(function () {
+  var y = document.getElementById('footerYear');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
 
 <!-- Circular Progress Indicator - Global (Outside all sections) -->
 <div class="progress-circle">

@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('contactForm');
     const messageDiv = document.getElementById('formMessage');
     const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.querySelector('.btn-label');
+    const planeIcon = submitBtn.querySelector('.send-icon');
 
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -16,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Disable button and show loading
         submitBtn.disabled = true;
-        submitBtn.textContent = 'SENDING...';
+        if (submitLabel) submitLabel.textContent = 'SENDING...';
         messageDiv.innerHTML = '<p style="color: #0a66c2;">Sending message...</p>';
 
         try {
@@ -34,6 +36,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 messageDiv.innerHTML = '<p style="color: white; font-weight: bold;">✓ Message sent successfully! Thank you for contacting me.</p>';
                 form.reset();
 
+                // Fly the paper plane away as a "sent" gesture.
+                if (planeIcon) {
+                    planeIcon.classList.remove('fly-away');
+                    void planeIcon.offsetWidth; // restart the animation if re-sent
+                    planeIcon.classList.add('fly-away');
+                    setTimeout(() => planeIcon.classList.remove('fly-away'), 1250);
+                }
+
                 // Phase 11: release the 3D message particles from the send button.
                 if (typeof window.__contactBurst === 'function') window.__contactBurst();
 
@@ -50,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } finally {
             // Re-enable button
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
+            if (submitLabel) submitLabel.textContent = 'Send Message';
         }
     });
 });

@@ -12250,3 +12250,978 @@ section[id] h2[tabindex="-1"]:focus,
   #services .services-grid { perspective: none; }
   #services .service-card--reference { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ==========================================================================
+   CONTACT — ICON LAYER
+
+   The contact card keeps its original colour scheme (violet section, teal
+   form panel, yellow CTA, white left panel). Everything in this block only
+   styles the artwork icons that replaced the old FontAwesome glyphs — the
+   panels themselves are left untouched.
+   ========================================================================== */
+
+/* ---------- Social tiles — official glass brand-icon artwork ----------
+   Markup order: 1 LinkedIn · 2 GitHub · 3 Gmail · 4 WhatsApp.
+   Each tile now hosts the full-colour glass icon (which already ships its
+   own neon glow), so the tile itself is transparent and the artwork
+   carries the brand colour. */
+.social-icons a {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+/* The old teal gloss overlay used to sit behind the FontAwesome glyph. */
+.social-icons a::before { display: none !important; }
+
+.social-icons a img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+
+/* Keep the site's lift on hover, but drop the teal box glow — the artwork
+   brings its own colour now. */
+.social-icons a:hover { box-shadow: none !important; }
+
+/* ---------- Contact details — glass icons (location / email / call) ---------- */
+.contact-details img.contact-detail-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* Location / email / phone — the ICON is the link; the text beside it stays
+   plain, so each icon-link gets a tidy circular hit area of its own. */
+.contact-details a.contact-detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-details a.contact-detail-link:hover,
+.contact-details a.contact-detail-link:focus-visible {
+  transform: translateY(-2px) scale(1.18);
+  outline: none;
+}
+
+.contact-details a.contact-detail-link:hover img,
+.contact-details a.contact-detail-link:focus-visible img {
+  filter: drop-shadow(0 3px 8px rgba(23, 167, 154, 0.7));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-details a.contact-detail-link,
+  .contact-details a.contact-detail-link:hover,
+  .contact-details a.contact-detail-link:focus-visible {
+    transform: none;
+  }
+}
+
+/* ---------- Section headings — glass icons (handshake / headphone) ---------- */
+.contact-info h2 .heading-icon,
+.contact-form-container h2 .heading-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ---------- Send button — glass paper-plane icon ---------- */
+.contact-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-form button .send-icon {
+  width: auto;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.28));
+}
+
+/* ---------- Resume button — provided pill artwork + motion ----------
+   The wrapper is only a stage: the artwork already paints the pill, so the
+   wrapper keeps no chrome and just hosts a looping sheen, a pulsing aura and
+   a gentle float. */
+.resume-btn.download-btn {
+  position: relative;
+  display: inline-flex;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 26px !important;
+  overflow: hidden;
+  animation: resumeFloat 3.4s ease-in-out infinite,
+             resumePulse 2.6s ease-out infinite;
+}
+
+/* Highlight that travels the pill on a loop; `overflow: hidden` above clips
+   it to the rounded shape. */
+.resume-btn.download-btn::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 45%;
+  height: 120%;
+  background: linear-gradient(100deg,
+              rgba(255, 255, 255, 0) 0%,
+              rgba(255, 255, 255, 0.7) 50%,
+              rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-220%) skewX(-18deg);
+  animation: resumeSheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.resume-btn.download-btn img {
+  display: block;
+  width: 220px;
+  height: 52px;
+  border-radius: 26px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.4));
+}
+
+/* `!important` on the hover transform is deliberate: the idle float
+   animation runs on this same element and would otherwise out-rank a plain
+   declaration (animations beat normal author rules in the cascade). */
+.resume-btn.download-btn:hover,
+.resume-btn.download-btn:focus-visible {
+  background: none !important;
+  box-shadow: none !important;
+  transform: translateY(-4px) scale(1.04) !important;
+  outline: none;
+}
+
+.resume-btn.download-btn:hover img,
+.resume-btn.download-btn:focus-visible img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 12px 24px rgba(139, 92, 246, 0.65));
+}
+
+.resume-btn.download-btn:active {
+  transform: translateY(-1px) scale(0.99) !important;
+}
+
+@keyframes resumeSheen {
+  0%   { transform: translateX(-220%) skewX(-18deg); }
+  60%  { transform: translateX(340%) skewX(-18deg); }
+  100% { transform: translateX(340%) skewX(-18deg); }
+}
+
+@keyframes resumePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5); }
+  70%  { box-shadow: 0 0 0 14px rgba(139, 92, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+}
+
+@keyframes resumeFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-btn.download-btn,
+  .resume-btn.download-btn::before {
+    animation: none !important;
+  }
+
+  .resume-btn.download-btn:hover,
+  .resume-btn.download-btn:hover img {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   CONTACT — ROYAL / ELECTRIC BLUE THEME
+
+   Deep royal-blue form panel washed with electric-blue gradients, cyan-glowing
+   glass input fields, electric-blue floating bubbles on both panels, and a
+   multi-layer royal-blue halo around the profile photo with a rotating sparkle
+   sweep. Appended last so it out-ranks the earlier contact blocks.
+   ========================================================================== */
+
+:root {
+  --elec-royal:     #1b2fbf;
+  --elec-blue:      #2f6bff;
+  --elec-bright:    #00b3ff;
+  --elec-cyan:      #38e1ff;
+  --elec-cyan-soft: rgba(56, 225, 255, 0.75);
+}
+
+/* ---------- Right panel — royal blue → electric blue ---------- */
+.contact-right,
+body.dark-mode .contact-right {
+  background: linear-gradient(160deg, #141fb0 0%, #2f6bff 52%, #00b3ff 100%) !important;
+  box-shadow: inset 0 0 0 2px rgba(56, 225, 255, 0.55),
+              inset 0 0 60px rgba(0, 150, 255, 0.35),
+              0 0 34px rgba(0, 160, 255, 0.55) !important;
+}
+
+/* ---------- Floating bubbles — electric blue on BOTH panels ---------- */
+.contact-left::before {
+  background: radial-gradient(circle at 32% 28%, #cbe8ff 0%, #3f8bff 46%, #1b3fd0 100%) !important;
+  opacity: 0.95 !important;
+  animation: float 6s ease-in-out infinite !important;
+}
+
+.contact-left::after {
+  background: radial-gradient(circle at 34% 30%, #9cc6ff 0%, #2f6bff 52%, #1433a0 100%) !important;
+  opacity: 0.9 !important;
+  animation: float 8s ease-in-out infinite reverse !important;
+}
+
+/* The form panel's ::before was a flat dot texture; make it a blue bubble. */
+.contact-right::before {
+  top: -70px !important;
+  left: auto !important;
+  right: -60px !important;
+  bottom: auto !important;
+  width: 190px !important;
+  height: 190px !important;
+  background: radial-gradient(circle at 32% 28%, #cbe8ff 0%, #38b6ff 46%, #0a63d6 100%) !important;
+  border-radius: 50% !important;
+  opacity: 0.9 !important;
+  pointer-events: none !important;
+  animation: float 6s ease-in-out infinite !important;
+}
+
+.contact-right::after {
+  background: radial-gradient(circle at 34% 30%, #a9d4ff 0%, #2f9bff 55%, #0a5fd0 100%) !important;
+  opacity: 0.75 !important;
+  animation: float 8s ease-in-out infinite reverse !important;
+}
+
+/* ---------- Heading on the blue panel ---------- */
+.contact-form-container h2,
+.contact-right .contact-form-container h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-bottom-color: rgba(120, 230, 255, 0.9) !important;
+  text-shadow: 0 0 10px rgba(56, 225, 255, 0.55);
+}
+
+/* ---------- Fields — cyan-glowing glass ---------- */
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 2px solid var(--elec-cyan-soft) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(9px) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
+  box-shadow: 0 0 12px rgba(56, 225, 255, 0.45),
+              inset 0 0 14px rgba(56, 225, 255, 0.15),
+              0 6px 18px rgba(6, 20, 70, 0.35) !important;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form input#username:focus,
+.contact-form input#email:focus,
+.contact-form input#phone:focus,
+.contact-form textarea#message:focus {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: #7ff2ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(56, 225, 255, 0.5),
+              0 0 26px rgba(56, 225, 255, 0.95),
+              inset 0 0 16px rgba(120, 240, 255, 0.25) !important;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.input-group label {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.contact-form input:focus + label,
+.contact-form textarea:focus + label,
+.contact-form input:valid + label,
+.contact-form textarea:valid + label {
+  color: #ffffff !important;
+  background: #1b3fd0 !important;
+}
+
+/* Match the desktop 3D focus glow (declared in the Phase-6 block) to cyan;
+   equal specificity, appended later, so it wins. */
+.contact-form .input-group:focus-within > input,
+.contact-form .input-group:focus-within > textarea {
+  box-shadow: 0 18px 34px rgba(6, 20, 70, 0.34),
+              0 0 0 3px rgba(120, 240, 255, 0.35),
+              0 0 26px rgba(56, 225, 255, 0.7) !important;
+}
+
+/* ---------- Submit CTA — electric blue with cyan glow ---------- */
+.contact-form button {
+  background: linear-gradient(135deg, #1b3fd0 0%, #2f6bff 48%, #00b3ff 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(120, 240, 255, 0.95) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px rgba(56, 225, 255, 0.7),
+              0 0 46px rgba(0, 150, 255, 0.5),
+              inset 0 0 16px rgba(160, 240, 255, 0.35) !important;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(135deg, #1636b8 0%, #2a60f0 48%, #00c6ff 100%) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 28px rgba(120, 240, 255, 0.9),
+              0 0 64px rgba(0, 150, 255, 0.6),
+              inset 0 0 18px rgba(180, 248, 255, 0.45) !important;
+}
+
+.contact-form button .send-icon {
+  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.6))
+          drop-shadow(0 3px 8px rgba(0, 20, 60, 0.35));
+}
+
+/* ---------- Profile photo — royal-blue multi-ring halo + sparkle ----------
+   `.profile-circle` is the 12px padding ring around the photo; recolour it
+   royal blue, then stack the concentric rings on `.profile-image` on top. */
+.profile-circle {
+  background: linear-gradient(135deg, #5b9bff 0%, #2f6bff 46%, #1433b0 100%) !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9),
+              0 0 0 10px rgba(0, 180, 255, 0.85),
+              0 0 34px 8px rgba(47, 107, 255, 0.75),
+              0 0 74px 24px rgba(0, 150, 255, 0.5) !important;
+}
+
+.profile-image {
+  border: 4px solid #ffffff !important;
+  box-shadow: 0 0 0 2px #2f6bff,
+              0 0 0 7px rgba(120, 200, 255, 0.95),
+              0 0 0 12px #1b3fd0,
+              0 0 24px 8px rgba(56, 225, 255, 0.8),
+              0 0 54px 18px rgba(0, 140, 255, 0.5) !important;
+}
+
+.profile-circle::before {
+  top: -22px !important;
+  left: -22px !important;
+  right: -22px !important;
+  bottom: -22px !important;
+  background: radial-gradient(circle,
+              rgba(120, 200, 255, 0.65) 0%,
+              rgba(0, 150, 255, 0.35) 52%,
+              rgba(0, 150, 255, 0) 74%) !important;
+  opacity: 1 !important;
+  filter: blur(2px);
+}
+
+/* Rotating bright arcs — a continuous sparkle sweep around the ring. */
+.profile-circle::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  background: conic-gradient(from 0deg,
+              rgba(255, 255, 255, 0) 0deg,
+              rgba(255, 255, 255, 0) 118deg,
+              rgba(180, 230, 255, 0.95) 160deg,
+              #ffffff 180deg,
+              rgba(255, 255, 255, 0) 224deg,
+              rgba(255, 255, 255, 0) 296deg,
+              rgba(140, 210, 255, 0.85) 332deg,
+              #ffffff 348deg,
+              rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: cdRingSpin 4s linear infinite;
+}
+
+@keyframes cdRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-left::before,
+  .contact-left::after,
+  .contact-right::before,
+  .contact-right::after,
+  .profile-circle::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   CONTACT — REFINEMENTS
+   Green send CTA · paper-plane fly-away · white field interior on focus ·
+   shining outline around the whole form (mirrors the profile-photo sparkle).
+
+   Appended last so every rule out-ranks the earlier contact blocks. The
+   field rules repeat the `#id` selectors because `!important` ties are
+   broken by specificity, and the base rules target the ids.
+   ========================================================================== */
+
+/* ---------- Send CTA — green ---------- */
+.contact-form button {
+  background: linear-gradient(135deg, #0f9d58 0%, #22c55e 50%, #4ade80 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(150, 255, 190, 0.95) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.7),
+              0 0 46px rgba(16, 185, 129, 0.5),
+              inset 0 0 16px rgba(180, 255, 210, 0.35) !important;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(135deg, #0c8a4d 0%, #1fb455 50%, #3fd977 100%) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 28px rgba(120, 255, 170, 0.9),
+              0 0 64px rgba(16, 185, 129, 0.6),
+              inset 0 0 18px rgba(200, 255, 220, 0.45) !important;
+}
+
+.contact-form button:disabled {
+  background: linear-gradient(135deg, #0a7a45 0%, #149a4c 50%, #2bb865 100%) !important;
+  opacity: 0.85;
+}
+
+.contact-form button:active {
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4),
+              inset 0 5px 12px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Keep icon + text aligned now that the label lives in its own span. */
+.contact-form button .btn-label {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* ---------- Paper plane flies away on a successful send ---------- */
+.contact-form button .send-icon.fly-away {
+  animation: cdPlaneFly 1.25s cubic-bezier(0.5, 0, 0.85, 0.35) forwards;
+}
+
+@keyframes cdPlaneFly {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  18%  { transform: translate(-6px, 4px) rotate(-8deg) scale(1.06); opacity: 1; }
+  100% { transform: translate(130px, -95px) rotate(38deg) scale(0.3); opacity: 0; }
+}
+
+/* ---------- Field interior turns white on focus / while filled ---------- */
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form input:valid,
+.contact-form textarea:valid,
+.contact-form input#username:focus,
+.contact-form input#email:focus,
+.contact-form input#phone:focus,
+.contact-form textarea#message:focus,
+.contact-form input#username:valid,
+.contact-form input#email:valid,
+.contact-form input#phone:valid,
+.contact-form textarea#message:valid {
+  background: #ffffff !important;
+  color: #0b1437 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(120, 240, 255, 0.6),
+              0 0 28px rgba(56, 225, 255, 0.95),
+              inset 0 0 0 1px rgba(56, 225, 255, 0.4) !important;
+}
+
+/* Match the desktop 3D focus glow to the white interior. */
+.contact-form .input-group:focus-within > input,
+.contact-form .input-group:focus-within > textarea {
+  background: #ffffff !important;
+  color: #0b1437 !important;
+  box-shadow: 0 18px 34px rgba(6, 20, 70, 0.34),
+              0 0 0 3px rgba(120, 240, 255, 0.4),
+              0 0 30px rgba(56, 225, 255, 0.8) !important;
+}
+
+/* ---------- Certificate-style outline around the contact form card ----------
+   The glow ring frames the whole contact card (its rounded corners) — a 2px
+   line plus a thin inner ring. It gently breathes so it keeps shining, and
+   lights up in a new colour whenever the visitor clicks a field. */
+.contact-container {
+  border: 2px solid rgba(130, 235, 255, 0.85) !important;
+  box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.35),
+              0 22px 60px rgba(0, 0, 0, 0.18),
+              0 0 26px rgba(56, 225, 255, 0.5),
+              0 0 70px rgba(0, 140, 255, 0.35) !important;
+  /* Keep the existing entrance, then breathe the frame on top of it. */
+  animation: scaleIn 0.8s ease-out 0.3s backwards, cdFormGlow 3.4s ease-in-out infinite;
+}
+
+@keyframes cdFormGlow {
+  0%, 100% {
+    border-color: rgba(130, 235, 255, 0.75);
+    box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.3),
+                0 22px 60px rgba(0, 0, 0, 0.18),
+                0 0 22px rgba(56, 225, 255, 0.45),
+                0 0 60px rgba(0, 140, 255, 0.3);
+  }
+  50% {
+    border-color: rgba(180, 250, 255, 0.98);
+    box-shadow: inset 0 0 0 1px rgba(170, 248, 255, 0.55),
+                0 22px 60px rgba(0, 0, 0, 0.18),
+                0 0 34px rgba(56, 225, 255, 0.8),
+                0 0 86px rgba(0, 150, 255, 0.55);
+  }
+}
+
+/* Clicking any field changes the outer line colour (and holds it lit). */
+.contact-container:focus-within {
+  border-color: #4ade80 !important;
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 170, 0.55),
+              0 22px 60px rgba(0, 0, 0, 0.18),
+              0 0 34px rgba(34, 197, 94, 0.85),
+              0 0 86px rgba(16, 185, 129, 0.6) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form button .send-icon.fly-away,
+  .contact-container {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   FOOTER — rich multi-column footer
+   CTA band + brand (with an "available for work" badge) + quick links + contact
+   info + social icons + back-to-top. Local custom properties keep it
+   self-contained; class selectors out-rank the element-level `footer` rules.
+   ========================================================================== */
+.footer {
+  --ft-bg:     #050a2b;
+  --ft-bg2:    #0a1450;
+  --ft-royal:  #2347ff;
+  --ft-cyan:   #22d3ee;
+  --ft-violet: #7c5cff;
+  --ft-text:   #e9eeff;
+  --ft-muted:  #a9b4e6;
+  position: relative;
+  overflow: hidden;
+  color: var(--ft-text) !important;
+  text-align: left !important;
+  padding: 0 !important;
+  border-top: none !important;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(35, 71, 255, 0.35), transparent 40%),
+    radial-gradient(circle at 95% 100%, rgba(124, 92, 255, 0.28), transparent 40%),
+    linear-gradient(180deg, var(--ft-bg2) 0%, var(--ft-bg) 100%) !important;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Glowing top accent line */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ft-royal), var(--ft-cyan), var(--ft-violet));
+}
+
+.footer-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- CTA band ---------- */
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 60px 0 50px;
+  padding: 30px 36px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, var(--ft-royal), #1a35d0 55%, var(--ft-violet));
+  box-shadow: 0 20px 50px rgba(35, 71, 255, 0.35);
+}
+
+.footer-cta-text h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.footer-cta-text p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 660px;
+}
+
+.footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  background: #ffffff;
+  color: #1230c4;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(0, 0, 60, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(0, 0, 60, 0.42);
+}
+
+.footer-cta-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-cta-btn:hover img {
+  transform: translate(4px, -3px);
+}
+
+/* ---------- Grid ---------- */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.3fr;
+  gap: 50px;
+  padding-bottom: 50px;
+}
+
+.footer-brand h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.footer-brand-name {
+  background: linear-gradient(90deg, var(--ft-cyan), #8aa2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-brand-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--ft-royal), var(--ft-violet));
+  color: #ffffff;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(35, 71, 255, 0.5);
+}
+
+.footer-brand p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ft-muted);
+  max-width: 380px;
+  margin-bottom: 18px;
+}
+
+/* Available-for-work badge */
+.footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b8ffcf;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.footer-badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: footerPulse 1.8s ease-out infinite;
+}
+
+@keyframes footerPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ---------- Social icons ---------- */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-socials a {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-socials a img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-socials a:hover {
+  transform: translateY(-5px);
+  border-color: transparent;
+  box-shadow: 0 12px 26px rgba(35, 71, 255, 0.45);
+}
+
+.footer-socials .fs-in:hover { background: rgba(10, 102, 194, 0.9); }
+.footer-socials .fs-gh:hover { background: rgba(36, 41, 47, 0.95); }
+.footer-socials .fs-gm:hover { background: rgba(234, 67, 53, 0.9); }
+.footer-socials .fs-wa:hover { background: rgba(37, 211, 102, 0.9); }
+
+/* ---------- Columns ---------- */
+.footer-col h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+  position: relative;
+  padding-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer-col h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ft-cyan), var(--ft-royal));
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ft-muted);
+  text-decoration: none;
+  font-size: 0.93rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-links a i {
+  font-size: 0.7rem;
+  color: var(--ft-cyan);
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(6px);
+}
+
+.footer-info {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-info li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+  color: var(--ft-muted);
+  word-break: break-word;
+}
+
+.footer-info-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  padding: 6px;
+  object-fit: contain;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.footer-info a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-info a:hover {
+  color: #ffffff;
+}
+
+/* ---------- Bottom bar ---------- */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 22px 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--ft-muted);
+}
+
+.footer-bottom b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.footer-heart {
+  color: #ff4d6d;
+  margin: 0 3px;
+  animation: footerBeat 1.4s ease-in-out infinite;
+}
+
+@keyframes footerBeat {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
+}
+
+.footer-accent {
+  color: var(--ft-cyan);
+  font-weight: 600;
+}
+
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--ft-royal), var(--ft-violet));
+  box-shadow: 0 10px 25px rgba(35, 71, 255, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(35, 71, 255, 0.65);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-wrap {
+    padding: 0 20px;
+  }
+
+  .footer-cta {
+    margin: 45px 0 40px;
+    padding: 26px 22px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .footer-cta-text p {
+    margin: 0 auto;
+  }
+
+  .footer-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge-dot,
+  .footer-heart {
+    animation: none !important;
+  }
+
+  .footer-cta-btn:hover,
+  .footer-top:hover,
+  .footer-socials a:hover,
+  .footer-links a:hover {
+    transform: none !important;
+  }
+}
+
+
