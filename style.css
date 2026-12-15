@@ -3374,8 +3374,12 @@ body.dark-mode .service-card {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 25px;
-  color: #ffd700 !important;
-  border-bottom: 3px solid #000000;
+  color: #1e1b4b !important; /* Dark indigo — readable on both teal and white */
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #1e1b4b !important;
+  border-bottom: 3px solid #1e1b4b;
   display: inline-block;
   padding-bottom: 3px;
   animation: slideInRight 1s ease-out 0.7s both;
@@ -3601,14 +3605,14 @@ body.dark-mode .service-card {
   font-family: 'Poppins', sans-serif;
   font-size: 24px;
   font-weight: 600;
-  color: #800000 !important; /* Maroon */
+  color: #ffffff !important; /* White — clean, high-contrast on the teal panel */
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
-  -webkit-text-fill-color: #800000 !important; /* Maroon */
+  -webkit-text-fill-color: #ffffff !important;
   margin-bottom: 8px;
   text-align: center;
-  border-bottom: 3px solid #800000; /* Maroon underline */
+  border-bottom: 3px solid #ffffff; /* White underline */
   display: inline-block;
   padding-bottom: 3px;
 }
@@ -5819,8 +5823,12 @@ body.dark-mode .gallery-subtitle {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 25px;
-  color: #ffd700 !important;
-  border-bottom: 3px solid #000000;
+  color: #1e1b4b !important; /* Dark indigo — readable on both teal and white */
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #1e1b4b !important;
+  border-bottom: 3px solid #1e1b4b;
   display: inline-block;
   padding-bottom: 3px;
   animation: slideInRight 1s ease-out 0.7s both;
@@ -11858,11 +11866,11 @@ section[id] h2[tabindex="-1"]:focus,
 /* ---- 4. CONTACT: readable heading on the teal form panel --------------- */
 @media (max-width: 992px) {
   .contact-right .contact-form-container h2 {
-    color: #800000 !important; /* Maroon */
+    color: #ffffff !important;
     background: none !important;
     -webkit-background-clip: border-box !important;
     background-clip: border-box !important;
-    -webkit-text-fill-color: #800000 !important; /* Maroon */
+    -webkit-text-fill-color: #ffffff !important;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
