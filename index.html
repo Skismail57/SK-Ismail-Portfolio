@@ -933,6 +933,22 @@
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
 <script src="script.js?v=98" defer></script>
+<!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
+<script>
+(function(){
+  var q=(location.search.match(/[?&]off=([^&]*)/)||[])[1]; if(!q) return;
+  var o=q.split(',');
+  function has(x){return o.indexOf(x)>-1;}
+  if(has('stars')){var c=document.getElementById('galaxy-stars'); if(c) c.remove();}
+  if(has('video')){[].forEach.call(document.querySelectorAll('video'),function(v){v.remove();});}
+  if(has('webgl')){window.WebGLRenderingContext=undefined; window.WebGL2RenderingContext=undefined;}
+  if(has('icons')||has('cards')){var s=document.createElement('style');
+    s.textContent=(has('icons')?'#services .service-icon::before{display:none!important}':'')+
+                  (has('cards')?'#services .service-card{transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}':'');
+    document.head.appendChild(s);}
+  if(has('sw')&&navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});}
+})();
+</script>
 <script src="galaxy-stars.js?v=18" defer></script>
 <script src="three-d-effects.js?v=14" defer></script>
 <script type="module">
