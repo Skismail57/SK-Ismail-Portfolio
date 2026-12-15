@@ -49,7 +49,7 @@
   // MOBILE_STAR_COUNT stars and shrink each speck by MOBILE_POINT_SCALE. The pool
   // is sampled at random, so any prefix is itself a uniform subset — the pattern
   // is identical, just sparser and finer.
-  var MOBILE_STAR_COUNT = 660;   // ~40% fewer than the previous mobile pool (1100)
+  var MOBILE_STAR_COUNT = 760;   // ~15% more than 660; still small, fine specks on phones
   var MOBILE_POINT_SCALE = 0.4;  // very very small specks on phones
   var mobileView = false;     // set in resize(); small screens use fewer, smaller stars
   var starCount = STAR_COUNT; // active draw count; reduced on small screens in resize()
@@ -252,8 +252,11 @@
   var lightCanvas = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
   var FRAME_MS = lightCanvas ? 1000 / 30 : 0;
 
+  // The galaxy canvas sits behind every section, so it keeps rotating across
+  // the whole page (not just the hero) — it is only paused when the tab is
+  // hidden. Mobile still caps repaints at 30 fps via FRAME_MS.
   var heroOnScreen = true;
-  var hero = lightCanvas ? document.getElementById('home') : null;
+  var hero = null;
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
