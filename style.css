@@ -12045,16 +12045,9 @@ section[id] h2[tabindex="-1"]:focus,
    a sensible size so a tall phone section doesn't zoom it in. Desktop untouched.
    ========================================================================== */
 @media (max-width: 767px) {
-  #tech-stack .skills-cards-video video {
-    display: block !important;
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 100%;
-    height: min(100%, 900px);
-    object-fit: cover;
-  }
+  /* Phones: no decorative video (decoding it froze Android to black). */
+  #tech-stack .skills-cards-video { display: none !important; }
+  #tech-stack .skills-cards-video video { display: none !important; }
 }
 
 /* Reference-matched technical skills: glossy blue and chrome icon artwork. */
@@ -12219,4 +12212,20 @@ section[id] h2[tabindex="-1"]:focus,
   #services .service-icon {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   TECHNICAL SKILLS on phones: pre-rendered WebP icons instead of the heavy SVGs
+   (the SVGs use dozens of blur/shadow filters that blank mid-range Android).
+   Same artwork, same layout. PC keeps the SVGs.
+   ========================================================================== */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  #services .services-grid > .service-card:nth-child(1) .service-icon::before { background-image: url("public/icons/skills/ai-ml.webp"); }
+  #services .services-grid > .service-card:nth-child(2) .service-icon::before { background-image: url("public/icons/skills/web-development.webp"); }
+  #services .services-grid > .service-card:nth-child(3) .service-icon::before { background-image: url("public/icons/skills/backend-development.webp"); }
+  #services .services-grid > .service-card:nth-child(4) .service-icon::before { background-image: url("public/icons/skills/database-design.webp"); }
+  #services .services-grid > .service-card:nth-child(5) .service-icon::before { background-image: url("public/icons/skills/dbms-concept.webp"); }
+  #services .services-grid > .service-card:nth-child(6) .service-icon::before { background-image: url("public/icons/skills/data-analytics.webp"); }
+  #services .services-grid { perspective: none; }
+  #services .service-card--reference { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

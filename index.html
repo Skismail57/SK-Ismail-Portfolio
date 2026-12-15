@@ -199,8 +199,12 @@
 
 <!-- Home Section -->
 <section id="home" class="hero">
-  <!-- Galaxy / black-hole background video (merged from SpacePortfolio reference) -->
+  <!-- Galaxy / black-hole background video (merged from SpacePortfolio reference).
+       blackhole.webm is 3840x2160 (4K) — 8.3MP per frame, far beyond what a phone
+       can decode at 30fps — so small screens take a 1280x720 re-encode instead.
+       Desktops keep the original 4K clip. -->
   <video class="hero-galaxy" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source media="(max-width: 1023px)" src="videos/blackhole-sm.webm" type="video/webm" />
     <source src="videos/blackhole.webm" type="video/webm" />
   </video>
 
@@ -321,9 +325,15 @@
     </svg>
   </div>
 
-  <!-- Encryption Video Background (lazy: fetched only when scrolled near on desktop) -->
+  <!-- Encryption Video Background (lazy: fetched only when scrolled near).
+       Phone-sized screens take a 1280x720 re-encode: the original is 1920x1080,
+       which a mid-range Android decodes slowly enough to stall the scroll.
+       Desktops keep the original clip, so their look is unchanged. -->
   <div class="about-encryption" id="aboutEncryption">
-    <video class="bg-defer-video" loop muted playsinline preload="none" src="videos/encryption.webm"></video>
+    <video class="bg-defer-video" loop muted playsinline preload="none">
+      <source media="(max-width: 1023px)" src="videos/encryption-sm.webm" type="video/webm">
+      <source src="videos/encryption.webm" type="video/webm">
+    </video>
   </div>
 
   <!-- About Content (Hidden by default) -->
@@ -449,9 +459,13 @@
 
 <!-- Tech Stack Section -->
 <section id="tech-stack" class="expertise-section-wrapper">
-  <!-- Animated cards background video (lazy: fetched only when scrolled near on desktop) -->
+  <!-- Animated cards background video (lazy: fetched only when scrolled near).
+       Phones get a 1280-wide re-encode: the source was 2560x1192 and decoding
+       that full-screen mid-range Android stalls the compositor (black screen).
+       Desktops keep the original file, so their look is unchanged. -->
   <div class="skills-cards-video" aria-hidden="true">
     <video class="bg-defer-video" preload="none" playsinline loop muted>
+      <source media="(max-width: 767px)" src="videos/cards-video-sm.webm" type="video/webm">
       <source src="videos/cards-video.webm" type="video/webm">
     </video>
   </div>
@@ -919,7 +933,7 @@
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
 <script src="script.js?v=98" defer></script>
-<script src="galaxy-stars.js?v=16" defer></script>
+<script src="galaxy-stars.js?v=18" defer></script>
 <script src="three-d-effects.js?v=14" defer></script>
 <script type="module">
 /* WebGL layer (three-scenes.js pulls in ~2 MB of vendored Three.js).

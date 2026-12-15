@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Skills — Standalone Preview</title>
+
+  <!-- Self-hosted Space Grotesk (same file the site uses). Relative paths resolve
+       because this file lives in the project root next to fonts/ and public/. -->
+  <style>
+    @font-face{
+      font-family:'Space Grotesk';
+      font-style:normal;
+      font-weight:300 700;
+      font-display:swap;
+      src:url('fonts/spacegrotesk-var.woff2') format('woff2');
+    }
+    @font-face{
+      font-family:'Inter';
+      font-style:normal;
+      font-weight:100 900;
+      font-display:swap;
+      src:url('fonts/inter-var.woff2') format('woff2');
+    }
+
+    :root { --bg-dark: #030014; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 60px 0;
+    }
+
+    /* ===== Technical Skills (#services) ===== */
+    #services {
+      position: relative;
+      padding: 86px clamp(20px, 5vw, 72px);
+      background: radial-gradient(ellipse at 50% 0%, rgba(0, 93, 255, 0.16), transparent 62%), transparent;
+    }
+
+    /* --- Section header --- */
+    #services > .sec-head {
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 0 16px 36px;
+      text-align: center;
+      font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    }
+    #services > .sec-head .sec-title {
+      display: block;
+      margin: 0;
+      color: #b69cff;
+      background: none;
+      -webkit-text-fill-color: #b69cff;
+      font-family: inherit;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      text-align: center;
+      text-shadow: 0 0 24px rgba(168, 126, 255, .35);
+    }
+    #services > .sec-head .sec-title::after { display: none !important; content: none !important; }
+    #services > .sec-head .sec-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 0;
+      color: #a855f7;
+      font-family: inherit;
+      font-size: clamp(10px, 1.6vw, 12px);
+      font-weight: 600;
+      letter-spacing: .3em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    #services > .sec-head .sec-sub p {
+      flex: 0 1 auto;
+      max-width: 100%;
+      margin: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: center;
+    }
+    #services > .sec-head .sec-line {
+      display: block;
+      flex: 0 0 clamp(28px, 8vw, 56px);
+      width: clamp(28px, 8vw, 56px);
+      height: 1px;
+    }
+    #services > .sec-head .sec-line.left  { background: linear-gradient(90deg, transparent, #a855f7); }
+    #services > .sec-head .sec-line.right { background: linear-gradient(270deg, transparent, #a855f7); }
+
+    /* --- Grid --- */
+    #services .services-grid {
+      display: grid;
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1280px);
+      max-width: 1280px;
+      margin: 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      perspective: 1100px;
+    }
+
+    /* --- Card (base) --- */
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(10, 10, 30, 0.6);
+      border: 1px solid rgba(140, 80, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .3);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* --- Card (the variant this section uses) --- */
+    #services .service-card--reference {
+      min-width: 0;
+      min-height: 260px;
+      padding: 30px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(5, 20, 50, 0.82), rgba(4, 8, 26, 0.76));
+      border: 1px solid rgba(38, 151, 255, 0.38);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(190, 230, 255, .09), 0 14px 32px rgba(0, 0, 0, .24);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    #services .service-card--reference::before { display: none; }
+
+    /* --- Icon artwork --- */
+    #services .service-icon {
+      width: min(100%, 360px);
+      height: auto;
+      aspect-ratio: 3 / 2;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      color: #dff8ff;
+      transition: transform .3s ease, filter .3s ease;
+    }
+    #services .service-icon::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+    #services .services-grid > .service-card:nth-child(1) .service-icon::before { background-image: url("public/icons/skills/ai-ml.svg"); }
+    #services .services-grid > .service-card:nth-child(2) .service-icon::before { background-image: url("public/icons/skills/web-development.svg"); }
+    #services .services-grid > .service-card:nth-child(3) .service-icon::before { background-image: url("public/icons/skills/backend-development.svg"); }
+    #services .services-grid > .service-card:nth-child(4) .service-icon::before { background-image: url("public/icons/skills/database-design.svg"); }
+    #services .services-grid > .service-card:nth-child(5) .service-icon::before { background-image: url("public/icons/skills/dbms-concept.svg"); }
+    #services .services-grid > .service-card:nth-child(6) .service-icon::before { background-image: url("public/icons/skills/data-analytics.svg"); }
+
+    /* --- Text --- */
+    #services .service-card--reference h3 {
+      margin: 0 0 12px;
+      color: #f7f5ff;
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    #services .service-card--reference p {
+      max-width: 34ch;
+      margin: 0;
+      color: #a8a5ba;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    /* --- Cursor glare (driven by --mx / --my) --- */
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(168, 85, 247, 0.38),
+        rgba(6, 182, 212, 0.14) 42%,
+        transparent 66%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    /* --- Hover (desktop only) --- */
+    @media (hover: hover) and (pointer: fine) {
+      #services .service-card--reference:hover {
+        transform: translateY(-5px);
+        border-color: rgba(61, 198, 255, .78);
+        box-shadow: 0 0 0 1px rgba(54, 167, 255, .18), 0 0 30px rgba(0, 110, 255, .2),
+          inset 0 1px 0 rgba(220, 246, 255, .12);
+      }
+      #services .service-card--reference:hover .service-icon {
+        transform: translateY(-2px) scale(1.04);
+        filter: drop-shadow(0 0 9px rgba(96, 225, 255, .95))
+                drop-shadow(0 0 22px rgba(25, 112, 255, .72));
+      }
+      .service-card:hover::after { opacity: 1; }
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      #services .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    }
+    @media (max-width: 600px) {
+      #services { padding: 68px 20px; }
+      #services .services-grid { grid-template-columns: 1fr; gap: 14px; }
+      #services .service-card--reference { min-height: 0; padding: 26px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #services .service-card--reference,
+      #services .service-icon { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Technical Skills Section -->
+  <section id="services">
+    <header class="sec-head">
+      <h2 class="sec-title">Technical Skills</h2>
+      <div class="sec-sub">
+        <span class="sec-line left" aria-hidden="true"></span>
+        <p>What I Can Do For You</p>
+        <span class="sec-line right" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="services-grid">
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>AI &amp; ML</h3>
+        <p>Applying AI and machine learning techniques to analyze data, develop models, and build intelligent applications.</p>
+      </article>
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>Web Development</h3>
+        <p>Building responsive, production-ready web applications and reliable APIs with a focus on performance and usability.</p>
+      </article>
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>Backend Development</h3>
+        <p>Building server-side functionality, handling application data, and connecting APIs with databases.</p>
+      </article>
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>Database Design</h3>
+        <p>Optimal database design, normalization, optimization, and management for efficient data storage and retrieval.</p>
+      </article>
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>DBMS Concepts</h3>
+        <p>Applying database principles to organize data, manage relationships, and maintain data consistency.</p>
+      </article>
+      <article class="service-card service-card--reference">
+        <div class="service-icon" aria-hidden="true"></div>
+        <h3>Data Analysis</h3>
+        <p>Comprehensive data analysis, visualization, and reporting using Pandas, NumPy, Excel, Tableau, and matplotlib.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pointer-tracked 3D tilt + cursor glare. No-op on touch / reduced-motion. -->
+  <script>
+    (function () {
+      'use strict';
+
+      var reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      function bindTilt(el, opts) {
+        opts = opts || {};
+        var max = typeof opts.max === 'number' ? opts.max : 10;
+        var shadow = typeof opts.shadow === 'number' ? opts.shadow : 0;
+        var raf = 0, rx = 0, ry = 0;
+
+        function apply() {
+          raf = 0;
+          el.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        }
+        function onMove(e) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          ry = (px - 0.5) * 2 * max;
+          rx = -(py - 0.5) * 2 * max;
+          el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          if (shadow) {
+            el.style.setProperty('--sh-x', ((px - 0.5) * 2 * shadow).toFixed(1));
+            el.style.setProperty('--sh-y', ((py - 0.5) * 2 * shadow).toFixed(1));
+          }
+          if (!raf) raf = window.requestAnimationFrame(apply);
+        }
+        function reset() {
+          if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+          el.style.transform = '';
+        }
+
+        el.addEventListener('mousemove', onMove, { passive: true });
+        el.addEventListener('mouseleave', reset, { passive: true });
+      }
+
+      function initServiceCards() {
+        var cards = document.querySelectorAll('.services-grid .service-card');
+        for (var i = 0; i < cards.length; i++) {
+          bindTilt(cards[i], { max: 9, shadow: 18 });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initServiceCards);
+      } else {
+        initServiceCards();
+      }
+    })();
+  </script>
+</body>
+</html>

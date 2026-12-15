@@ -43,6 +43,17 @@
   var FOV = 75 * Math.PI / 180;
   var POINT_SIZE = 0.002;
 
+  // Desktop keeps the full reference pool. A phone packs the same field into a
+  // fraction of the pixels, where 1666 points read as visibly denser and larger
+  // than they do on a desktop, so small screens draw only the first
+  // MOBILE_STAR_COUNT stars and shrink each speck by MOBILE_POINT_SCALE. The pool
+  // is sampled at random, so any prefix is itself a uniform subset — the pattern
+  // is identical, just sparser and finer.
+  var MOBILE_STAR_COUNT = 400;
+  var MOBILE_POINT_SCALE = 0.6;
+  var mobileView = false;     // set in resize(); small screens use fewer, smaller stars
+  var starCount = STAR_COUNT; // active draw count; reduced on small screens in resize()
+
   // Exclusion zones for face, outfit, laptop, bottle
   var faceLeft, faceRight, faceTop, faceBottom;
   var outfitLeft, outfitRight, outfitTop, outfitBottom;
@@ -72,6 +83,12 @@
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Small screens render a thinned-out subset of the pool (see MOBILE_STAR_COUNT)
+    // and shrink each speck (see MOBILE_POINT_SCALE). W >= H (landscape/desktop)
+    // keeps the full pool at full size, so the desktop field is unchanged.
+    mobileView = W <= 1023;
+    starCount = mobileView ? MOBILE_STAR_COUNT : STAR_COUNT;
 
     // Calculate precise exclusion zone for face ONLY
     // Allow particles everywhere else including outfit, laptop, bottle
@@ -140,7 +157,7 @@
     // disjoint circles rasterises identically.
     ctx.beginPath();
 
-    for (var i = 0; i < STAR_COUNT; i++) {
+    for (var i = 0; i < starCount; i++) {
       var x0 = stars[i * 3];
       var y0 = stars[i * 3 + 1];
       var z0 = stars[i * 3 + 2];
@@ -194,8 +211,15 @@
 
       // Keep the specks small. three.js clamps gl_PointSize to a 1px minimum, so
       // mirror that at half a pixel of radius: every on-screen star paints as a
-      // tiny but present speck, and none are dropped.
-      if (radius < 0.5) radius = 0.5;
+      // tiny but present speck, and none are dropped. On a small screen the
+      // speck is scaled down and the floor drops with it, so the dust stays
+      // finer instead of clamping back to the desktop size.
+      var minRadius = 0.5;
+      if (mobileView) {
+        radius *= MOBILE_POINT_SCALE;
+        minRadius *= MOBILE_POINT_SCALE;
+      }
+      if (radius < minRadius) radius = minRadius;
 
       // moveTo first so each arc starts its own subpath instead of being joined
       // to the previous speck by a stray line.
