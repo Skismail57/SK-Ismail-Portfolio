@@ -49,8 +49,8 @@
   // MOBILE_STAR_COUNT stars and shrink each speck by MOBILE_POINT_SCALE. The pool
   // is sampled at random, so any prefix is itself a uniform subset — the pattern
   // is identical, just sparser and finer.
-  var MOBILE_STAR_COUNT = 1100;
-  var MOBILE_POINT_SCALE = 0.95;
+  var MOBILE_STAR_COUNT = 660;   // ~40% fewer than the previous mobile pool (1100)
+  var MOBILE_POINT_SCALE = 0.4;  // very very small specks on phones
   var mobileView = false;     // set in resize(); small screens use fewer, smaller stars
   var starCount = STAR_COUNT; // active draw count; reduced on small screens in resize()
 
