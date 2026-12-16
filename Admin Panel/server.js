@@ -313,7 +313,10 @@ app.post('/api/contact', async (req, res) => {
     res.json({ success: true, message: 'Message sent successfully' });
 
     sendEmail({
-      to: process.env.EMAIL_TO || 'shaikhmismail66@gmail.com',
+      // Resend's free onboarding@resend.dev sender only delivers to the account's
+      // own address, so the default must stay skportfolio57@gmail.com unless a
+      // domain is verified and EMAIL_TO is set to something else.
+      to: process.env.EMAIL_TO || 'skportfolio57@gmail.com',
       replyTo: email,
       subject: `Portfolio Contact: ${username.replace(/[\r\n]/g, ' ')}`,
       html: `
