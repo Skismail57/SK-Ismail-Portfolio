@@ -1,76 +1,37 @@
-/* ============================================================
-   PRELOADER  —  styles extracted from the original loader
-   (everything from "#preloader {" to the prefers-reduced-motion rule)
-   ============================================================ */
-#preloader {
-  position: fixed; inset: 0; z-index: 9999;
-  background: #000;                       /* pure black, measured rgb(0,0,0) */
-  overflow: hidden;
-  opacity: 1;
-  transition: opacity .45s ease;
-}
-#preloader.is-done { opacity: 0; pointer-events: none; }
+/* =====================================================================
+   preloader.css  —  S K Ismail portfolio loader
+   ===================================================================== */
+/* While the loader runs, hide the rest of the page (navbar, counters, etc.) */
+html.pl-lock{background:#000}
+html.pl-lock body > *:not(#preloader){visibility:hidden !important}
 
-/* Everything is positioned off the viewport centre so the layout matches the
-   recording (1918x820) exactly: sphere centre 46px above middle, label 238px
-   below, bar 272px below, percent 308px below. */
-#preloader .pl-stack {
-  position: absolute; left: 50%; top: 50%;
-  width: 554px; height: 0;
-  transform: translate(-50%, 0) scale(var(--pl-k, 1));
-  transform-origin: 50% 0;
-}
-#preloader canvas {
-  position: absolute; left: 50%; top: -246px;      /* 400px box, centre = -46px */
-  width: 400px; height: 400px; margin-left: -200px;
-}
-#preloader .pl-label {
-  position: absolute; left: 0; right: 0; top: 228px;
-  text-align: center;
-  font: 400 16px/20px 'Orbitron', sans-serif;
-  letter-spacing: .43em; text-indent: .43em;          /* keeps text optically centred */
-  text-transform: uppercase;
-  color: rgba(37, 99, 235, .62);                    /* ≈ rgb(18,57,149) on black */
-  white-space: nowrap;
-}
-#preloader .pl-track {
-  position: absolute; left: 0; width: 554px; top: 265px; height: 14px;
-  border-radius: 7px;
-  background: #000413;
-  border: 1px solid #090f27;
-  box-sizing: border-box;
-}
-#preloader .pl-fill {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 0%;
-  border-radius: 6px;
-  /* gradient is stretched across the *filled* part, like the original */
-  background: linear-gradient(90deg,
-    #5560ff 0%, #1a2cff 12%, #1f46ff 30%, #1f7bff 62%, #4aa6ff 82%, #7fd0ff 100%);
-  overflow: visible;
-}
-/* travelling lighter band */
-#preloader .pl-fill::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(90deg, transparent 0%, rgba(150,165,255,.55) 50%, transparent 100%);
-  background-size: 35% 100%; background-repeat: no-repeat;
-  animation: pl-shimmer 2.4s linear infinite;
-}
-/* glowing white head */
-#preloader .pl-fill::after {
-  content: ""; position: absolute; right: -2px; top: -1px; bottom: -1px; width: 7px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff 40%, #bfe6ff 100%);
-  box-shadow: 0 0 8px 2px rgba(140, 205, 255, .75);
-  animation: pl-head 1.4s ease-in-out infinite;
-}
-@keyframes pl-head { 0%,100%{width:4px;box-shadow:0 0 6px 1px rgba(140,205,255,.6)} 50%{width:10px;box-shadow:0 0 10px 3px rgba(140,205,255,.85)} }
-@keyframes pl-shimmer { from { background-position: -40% 0; } to { background-position: 140% 0; } }
-
-#preloader .pl-pct {
-  position: absolute; right: 4px; top: 298px;
-  font: 400 16px/20px 'Orbitron', sans-serif;
-  letter-spacing: .06em;
-  color: #4273d2;                                   /* ≈ rgb(66,115,210) */
-}
-@media (prefers-reduced-motion: reduce) { #preloader .pl-fill::before { animation: none; } }
+#preloader{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;opacity:1;transition:opacity .5s ease,background .8s ease}
+#preloader.is-done{opacity:0;pointer-events:none}
+#preloader.no-bg{background:transparent}
+#preloader .pl-half{position:absolute;left:0;right:0;height:50.2%;background:#000;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#preloader .pl-half.t{top:0;box-shadow:0 1px 14px 1px rgba(40,90,255,.7)}
+#preloader .pl-half.b{bottom:0;box-shadow:0 -1px 14px 1px rgba(40,90,255,.7)}
+#preloader.open .pl-half.t{transform:translateY(-101%)}
+#preloader.open .pl-half.b{transform:translateY(101%)}
+#preloader .pl-stack{position:absolute;left:50%;top:50%;width:554px;height:0;transform:translate(-50%,0) scale(var(--pl-k,1));transform-origin:50% 0}
+#preloader .pl-part{transition:opacity .3s ease}
+#preloader.leaving .pl-part,#preloader.leaving .pl-tag.show{opacity:0}
+#preloader canvas.pl-main{position:absolute;left:50%;top:-246px;width:400px;height:400px;margin-left:-200px}
+#preloader canvas.pl-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#preloader canvas.pl-sparks{position:absolute;left:-20px;top:215px;width:594px;height:120px;pointer-events:none}
+#preloader .pl-label{position:absolute;left:0;right:0;top:228px;text-align:center;font:400 16px/20px 'Orbitron',sans-serif;letter-spacing:.43em;text-indent:.43em;text-transform:uppercase;color:rgba(37,99,235,.62);white-space:nowrap}
+#preloader .pl-label .txt{position:relative}
+#preloader.cursor-on .pl-label .txt::after{content:"";position:absolute;left:calc(100% + 1px);top:3px;width:9px;height:14px;background:rgba(61,123,255,.85);animation:pl-blink 1s steps(1) infinite}
+@keyframes pl-blink{50%{opacity:0}}
+#preloader .pl-track{position:absolute;left:0;width:554px;top:265px;height:14px;border-radius:7px;background:#000413;border:1px solid #090f27}
+#preloader .pl-fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:6px;background:linear-gradient(90deg,#5560ff 0%,#1a2cff 12%,#1f46ff 30%,#1f7bff 62%,#4aa6ff 82%,#7fd0ff 100%)}
+#preloader .pl-fill::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(150,165,255,.55),transparent);background-size:35% 100%;background-repeat:no-repeat;animation:pl-shimmer 2.4s linear infinite}
+#preloader .pl-fill::after{content:"";position:absolute;right:-2px;top:-1px;bottom:-1px;width:7px;border-radius:50%;background:radial-gradient(closest-side,#fff 40%,#bfe6ff 100%);box-shadow:0 0 8px 2px rgba(140,205,255,.75);animation:pl-head 1.4s ease-in-out infinite}
+@keyframes pl-head{0%,100%{width:4px;box-shadow:0 0 6px 1px rgba(140,205,255,.6)}50%{width:10px;box-shadow:0 0 10px 3px rgba(140,205,255,.85)}}
+@keyframes pl-shimmer{from{background-position:-40% 0}to{background-position:140% 0}}
+#preloader .pl-pct{position:absolute;right:4px;top:298px;font:400 16px/20px 'Orbitron',sans-serif;letter-spacing:.06em;color:#4273d2}
+#preloader .pl-tag{position:absolute;left:0;right:0;top:350px;text-align:center;font:400 12px/16px 'Orbitron',sans-serif;letter-spacing:.4em;text-indent:.4em;color:rgba(80,130,235,.55);opacity:0;transition:opacity 1s ease}
+#preloader .pl-tag.show{opacity:1}
+#preloader .pl-skip{position:fixed;right:22px;top:22px;font:400 12px 'Orbitron',sans-serif;letter-spacing:.3em;color:rgba(80,130,235,.7);background:none;border:1px solid rgba(40,80,200,.45);border-radius:20px;padding:9px 16px;cursor:pointer;transition:.2s}
+#preloader .pl-skip:hover{color:#8db6ff;border-color:#3d7bff;box-shadow:0 0 14px rgba(60,120,255,.4)}
+@media (prefers-reduced-motion:reduce){#preloader .pl-fill::before{animation:none}}

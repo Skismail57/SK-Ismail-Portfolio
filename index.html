@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <!-- Preloader styles (see preloader.css) — loaded early so the loader paints
-       before style.css arrives. Orbitron is the font the loader uses. -->
+  <!-- Preloader lock — added before anything else so the page stays hidden until
+       the loader finishes. The 15s timeout is a safety net in case the loader
+       script never runs (so the site can't stay black). -->
+  <script>document.documentElement.classList.add('pl-lock');setTimeout(function(){document.documentElement.classList.remove('pl-lock')},15000)</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="preloader.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="preloader.css?v=3">
 
   <!-- Preconnect for faster external resource loading -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -53,7 +55,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=198">
+  <link rel="stylesheet" href="style.css?v=199">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -67,27 +69,8 @@
 </head>
 <body class="dark-mode">
 
-<!-- Preloader — animated particle-sphere loader (styles in preloader.css, logic in preloader.js) -->
-<div id="preloader" role="status" aria-live="polite" aria-label="Loading">
-  <div class="pl-stack">
-    <canvas id="pl-canvas" width="400" height="400"></canvas>
-    <div class="pl-label" id="pl-label">Initializing</div>
-    <div class="pl-track"><div class="pl-fill" id="pl-fill"></div></div>
-    <div class="pl-pct" id="pl-pct">0%</div>
-  </div>
-</div>
-
 <!-- Fixed galaxy star-field layer — SpacePortfolio reference: "fixed inset-0 z-[20] pointer-events-none" -->
 <canvas id="galaxy-stars" class="galaxy-stars" aria-hidden="true"></canvas>
-
-<!-- Loading Screen - Disabled for now -->
-<!-- <div id="loading-screen">
-  <div class="loading-content">
-    <h1 class="loading-name">S K Ismail</h1>
-    <div class="loading-spinner"></div>
-    <p class="loading-text">Loading Portfolio...</p>
-  </div>
-</div> -->
 
 <!-- Navigation -->
 <nav class="navbar">
@@ -1135,6 +1118,6 @@
   });
 })();
 </script>
-<script src="preloader.js"></script>
+<script src="preloader.js?v=3"></script>
 </body>
 </html>
