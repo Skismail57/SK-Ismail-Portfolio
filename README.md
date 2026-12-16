@@ -26,6 +26,8 @@ This README is written for anyone, technical or not. It explains what the site i
 
 ## Tech Stack
 
+This is the exact stack the portfolio is built on, end to end — the page, the API behind it, the admin panel and the way it ships.
+
 ### Frontend
 
 <table>
@@ -33,17 +35,13 @@ This README is written for anyone, technical or not. It explains what the site i
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML5" /><br>HTML5</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS3" /><br>CSS3</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" /><br>JavaScript</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br>TypeScript</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" /><br>React</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=nextjs" width="48" height="48" alt="Next.js" /><br>Next.js</td>
-  </tr>
-  <tr>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind CSS" /><br>Tailwind</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=bootstrap" width="48" height="48" alt="Bootstrap" /><br>Bootstrap</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=threejs" width="48" height="48" alt="Three.js" /><br>Three.js</td>
-    <td align="center" width="92"><img src="https://cdn.simpleicons.org/lottiefiles/00DDB3" width="42" height="42" alt="Lottie" /><br>Lottie</td>
+    <td align="center" width="92"><img src="https://cdn.simpleicons.org/lottiefiles" width="42" height="42" alt="Lottie" /><br>Lottie</td>
+    <td align="center" width="92"><img src="https://cdn.simpleicons.org/fontawesome" width="42" height="42" alt="Font Awesome" /><br>Font Awesome</td>
   </tr>
 </table>
+
+<sub>Hand-written HTML/CSS/JavaScript — no framework. Three.js drives the WebGL scenes, Lottie the isometric illustrations, AOS the scroll reveals, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a hand-written service worker keeps the site working offline.</sub>
 
 ### Backend
 
@@ -51,81 +49,48 @@ This README is written for anyone, technical or not. It explains what the site i
   <tr>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js" /><br>Node.js</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=express" width="48" height="48" alt="Express" /><br>Express</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=python" width="48" height="48" alt="Python" /><br>Python</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=django" width="48" height="48" alt="Django" /><br>Django</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=fastapi" width="48" height="48" alt="FastAPI" /><br>FastAPI</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=flask" width="48" height="48" alt="Flask" /><br>Flask</td>
   </tr>
 </table>
 
-### Databases
+<sub>Express middleware: <code>bcryptjs</code> (password hashing) · <code>express-session</code> (admin sessions) · <code>express-rate-limit</code> (brute-force protection) · <code>multer</code> (image uploads) · <code>cors</code> · <code>compression</code> · <code>body-parser</code> · <code>dotenv</code> · <code>geoip-lite</code> (anonymous visitor stats). Transactional email is sent through Resend's HTTPS API.</sub>
+
+### Database
 
 <table>
   <tr>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=mongodb" width="48" height="48" alt="MongoDB" /><br>MongoDB</td>
     <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongoose/mongoose-original.svg" width="42" height="42" alt="Mongoose" /><br>Mongoose</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=postgres" width="48" height="48" alt="PostgreSQL" /><br>PostgreSQL</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=mysql" width="48" height="48" alt="MySQL" /><br>MySQL</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=sqlite" width="48" height="48" alt="SQLite" /><br>SQLite</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=redis" width="48" height="48" alt="Redis" /><br>Redis</td>
-  </tr>
-  <tr>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=elasticsearch" width="48" height="48" alt="Elasticsearch" /><br>Elasticsearch</td>
   </tr>
 </table>
 
-### AI, ML & Data
+<sub>Mongoose models the data — projects, contact messages, gallery entries, admin users, analytics and an email log.</sub>
+
+### Build & Tooling
 
 <table>
   <tr>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="42" height="42" alt="Pandas" /><br>Pandas</td>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="42" height="42" alt="NumPy" /><br>NumPy</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=sklearn" width="48" height="48" alt="scikit-learn" /><br>scikit-learn</td>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" width="42" height="42" alt="Jupyter" /><br>Jupyter</td>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" width="42" height="42" alt="Matplotlib" /><br>Matplotlib</td>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plotly/plotly-original.svg" width="42" height="42" alt="Plotly" /><br>Plotly</td>
-  </tr>
-  <tr>
-    <td align="center" width="92"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg" width="42" height="42" alt="Streamlit" /><br>Streamlit</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=kafka" width="48" height="48" alt="Apache Kafka" /><br>Apache Kafka</td>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=npm" width="48" height="48" alt="npm" /><br>npm</td>
+    <td align="center" width="92"><img src="https://cdn.simpleicons.org/nodemon" width="42" height="42" alt="Nodemon" /><br>Nodemon</td>
+    <td align="center" width="92"><img src="https://cdn.simpleicons.org/sharp" width="42" height="42" alt="Sharp" /><br>Sharp</td>
   </tr>
 </table>
 
-### DevOps & Cloud
+<sub>npm for dependencies and scripts · Nodemon for auto-restart while developing · Sharp (local only) generates the WebP images and resized widths.</sub>
+
+### DevOps & Hosting
 
 <table>
   <tr>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" /><br>Git</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=github" width="48" height="48" alt="GitHub" /><br>GitHub</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=githubactions" width="48" height="48" alt="GitHub Actions" /><br>GitHub Actions</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" /><br>Docker</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=kubernetes" width="48" height="48" alt="Kubernetes" /><br>Kubernetes</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=aws" width="48" height="48" alt="AWS" /><br>AWS</td>
-  </tr>
-  <tr>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=linux" width="48" height="48" alt="Linux" /><br>Linux</td>
     <td align="center" width="92"><img src="https://cdn.simpleicons.org/render/46E3B7" width="42" height="42" alt="Render" /><br>Render</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=netlify" width="48" height="48" alt="Netlify" /><br>Netlify</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=vercel" width="48" height="48" alt="Vercel" /><br>Vercel</td>
   </tr>
 </table>
 
-### Languages & Tools
-
-<table>
-  <tr>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=java" width="48" height="48" alt="Java" /><br>Java</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=solidity" width="48" height="48" alt="Solidity" /><br>Solidity</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=androidstudio" width="48" height="48" alt="Android" /><br>Android</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=vscode" width="48" height="48" alt="VS Code" /><br>VS Code</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=pycharm" width="48" height="48" alt="PyCharm" /><br>PyCharm</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=eclipse" width="48" height="48" alt="Eclipse" /><br>Eclipse</td>
-  </tr>
-  <tr>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=postman" width="48" height="48" alt="Postman" /><br>Postman</td>
-    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=figma" width="48" height="48" alt="Figma" /><br>Figma</td>
-  </tr>
-</table>
+<sub>Render hosts the live site. GitHub Actions runs the syntax checks, tests and dependency audit on every push, then deploys the static build to Netlify. Vercel is kept as an alternative host.</sub>
 
 ---
 
