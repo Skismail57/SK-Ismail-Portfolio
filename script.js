@@ -8,8 +8,6 @@ document.body.classList.add('dark-mode');
 function syncMenuState(open) {
   const toggle = document.getElementById('menuToggle');
   if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  // Drives the slide-in drawer + blurred backdrop (see style.css).
-  document.body.classList.toggle('nav-open', !!open);
 }
 
 function toggleMenu(force) {
@@ -22,9 +20,6 @@ function toggleMenu(force) {
 
 (function initMobileNav() {
   const navLinks = document.getElementById('nav-links');
-  const panel = document.getElementById('navPanel');
-  const backdrop = document.getElementById('navBackdrop');
-  const closeBtn = document.getElementById('navClose');
   const menuIcon = document.getElementById('menuToggle') || document.querySelector('.menu-icon');
   if (!navLinks) return;
 
@@ -41,16 +36,11 @@ function toggleMenu(force) {
     link.addEventListener('click', function () { closeMobileMenu(false); });
   });
 
-  // Tapping the scrim — or anywhere outside the panel/button — closes the drawer.
   document.addEventListener('click', function (e) {
     if (!navLinks.classList.contains('show')) return;
-    if (panel && panel.contains(e.target)) return;
-    if (menuIcon && menuIcon.contains(e.target)) return;
+    if (navLinks.contains(e.target) || (menuIcon && menuIcon.contains(e.target))) return;
     closeMobileMenu(false);
   });
-
-  if (closeBtn) closeBtn.addEventListener('click', function () { closeMobileMenu(true); });
-  if (backdrop) backdrop.addEventListener('click', function () { closeMobileMenu(true); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeMobileMenu(true);

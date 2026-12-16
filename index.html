@@ -125,7 +125,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=191">
+  <link rel="stylesheet" href="style.css?v=193">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -171,13 +171,7 @@
       <span class="logo-text">S K Ismail</span>
     </div>
 
-    <div class="nav-box" id="navPanel">
-      <div class="nav-drawer-head">
-        <span class="nav-drawer-title">Menu</span>
-        <button type="button" class="nav-close" id="navClose" aria-label="Close navigation menu">
-          <i class="fas fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
+    <div class="nav-box">
       <ul id="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
@@ -189,11 +183,6 @@
         <li><a href="#gallery" class="nav-link">Gallery</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-      <div class="nav-drawer-social">
-        <a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/Skismail57" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="mailto:shaikhmismail66@gmail.com" class="social-icon" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-      </div>
     </div>
 
     <div class="nav-social">
@@ -207,9 +196,6 @@
     </div>
   </div>
 </nav>
-
-<!-- Mobile nav backdrop — blurred scrim behind the slide-in panel -->
-<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
 <!-- Home Section -->
 <section id="home" class="hero">
@@ -861,7 +847,7 @@
         <p>Let's be connected to find solutions in dynamic environment to solve real-time problem by working together.</p>
         <div class="contact-details">
           <p><a class="contact-detail-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bengaluru%20560070%2C%20Karnataka%2C%20India" target="_blank" rel="noopener noreferrer" aria-label="Open Bengaluru 560070 on Google Maps"><img class="contact-detail-icon" src="public/icons/social/mappin.webp" alt="Location" loading="lazy" decoding="async"></a> Bengaluru-560070</p>
-          <p><a class="contact-detail-link" href="mailto:shaikhmismail66@gmail.com" aria-label="Email shaikhmismail66@gmail.com"><img class="contact-detail-icon" src="public/icons/social/gmail.webp" alt="Email" loading="lazy" decoding="async"></a><span class="contact-detail-text">shaikhmismail66@gmail.com</span><button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="shaikhmismail66@gmail.com" aria-label="Copy email address" title="Copy email"><i class="fas fa-clipboard" aria-hidden="true"></i></button></p>
+          <p><a class="contact-detail-link" href="mailto:shaikhmismail66@gmail.com" aria-label="Email shaikhmismail66@gmail.com"><img class="contact-detail-icon" src="public/icons/social/gmail.webp" alt="Email" loading="lazy" decoding="async"></a> shaikhmismail66@gmail.com</p>
           <p><a class="contact-detail-link" href="tel:+918904851665" aria-label="Call +91 8904851665"><img class="contact-detail-icon" src="public/icons/social/call.webp" alt="Call" loading="lazy" decoding="async"></a> +91 8904851665</p>
         </div>
         <p class="connect-text">Connect with us :</p>
@@ -875,7 +861,6 @@
         <!-- Resume Section -->
         <div class="resume-section">
           <div class="resume-buttons">
-            <button type="button" class="resume-btn view-btn" id="viewResumeBtn" aria-haspopup="dialog" aria-controls="resumeModal"><i class="fas fa-eye" aria-hidden="true"></i> View resume</button>
             <a href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" class="resume-btn download-btn" aria-label="Download Resume">
               <img src="public/icons/skills/download-resume-button.svg" alt="Download Resume" width="220" height="52">
             </a>
@@ -905,10 +890,6 @@
             <textarea id="message" name="message" rows="5" required></textarea>
             <label for="message">Message</label>
           </div>
-          <label class="sim-error-toggle">
-            <input type="checkbox" id="simulateError" name="simulateError">
-            <span class="sim-error-text">Simulate a server error</span>
-          </label>
           <button type="submit"><img class="send-icon" src="public/icons/social/paper-plane.webp" alt="" loading="lazy" decoding="async"><span class="btn-label">Send Message</span></button>
         </form>
         <div id="formMessage" style="margin-top: 20px; text-align: center; min-height: 24px;"></div>
@@ -1013,60 +994,6 @@
   <i class="fas fa-arrow-up"></i>
 </a>
 
-<!-- Resume viewer modal -->
-<div class="resume-modal" id="resumeModal" aria-hidden="true">
-  <div class="resume-modal__scrim" data-resume-close></div>
-  <div class="resume-modal__panel" id="resumeModalPanel" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" tabindex="-1">
-    <div class="resume-modal__bar">
-      <span class="resume-modal__title" id="resumeModalTitle">S K Ismail — Resume</span>
-      <button type="button" class="resume-modal__close" id="resumeModalClose" aria-label="Close resume viewer"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-    </div>
-    <div class="resume-modal__body">
-      <p class="resume-modal__note"><i class="fas fa-circle-info" aria-hidden="true"></i> Sample preview — on the live site the PDF itself is shown here.</p>
-      <article class="resume-sample">
-        <header class="resume-sample__head">
-          <h3>S K Ismail</h3>
-          <p class="resume-sample__role">Full Stack Web Developer · Python Backend Developer</p>
-          <p class="resume-sample__meta">Bengaluru-560070, India · shaikhmismail66@gmail.com · +91 8904851665</p>
-        </header>
-        <section class="resume-sample__block">
-          <h4>Profile</h4>
-          <p>Full-stack developer building responsive web applications and reliable REST APIs with Django, FastAPI, Node.js and modern JavaScript — focused on performance and usability.</p>
-        </section>
-        <section class="resume-sample__block">
-          <h4>Experience</h4>
-          <ul>
-            <li><strong>AI &amp; Machine Learning Engineering Intern</strong> — Ethical Byte</li>
-            <li><strong>Sales Executive</strong> — BPO Convergence Pvt. Ltd.</li>
-          </ul>
-        </section>
-        <section class="resume-sample__block">
-          <h4>Selected Projects</h4>
-          <ul>
-            <li>AI-Powered Student Management System</li>
-            <li>Hospital &amp; Clinic Management Platform</li>
-            <li>NEXTCART AI E-Commerce Platform</li>
-          </ul>
-        </section>
-        <section class="resume-sample__block">
-          <h4>Skills</h4>
-          <p>Python, Django, FastAPI, JavaScript, React, Node.js, SQL, MongoDB, Docker, Kubernetes, AWS</p>
-        </section>
-        <section class="resume-sample__block">
-          <h4>Education</h4>
-          <p>Diploma in Computer Science &amp; Engineering (First Class) — Board of Technical Examinations, Karnataka</p>
-        </section>
-      </article>
-    </div>
-    <div class="resume-modal__foot">
-      <a class="resume-modal__download" href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf"><i class="fas fa-download" aria-hidden="true"></i> Download</a>
-    </div>
-  </div>
-</div>
-
-<!-- Toast stack — contact form + copy-email feedback -->
-<div class="toast-stack" id="toastStack" role="status" aria-live="polite" aria-atomic="true"></div>
-
 <!-- Scripts -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 <!-- Lottie (vendored, canvas renderer) + the Experience/Qualification illustration
@@ -1078,7 +1005,7 @@
 <script src="vendor/lottie.min.js" defer></script>
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=101" defer></script>
+<script src="script.js?v=102" defer></script>
 <!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
 <script>
 (function(){
@@ -1116,7 +1043,7 @@
   else setTimeout(load, 1200);
 })();
 </script>
-<script src="contact-handler.js?v=4" defer></script>
+<script src="contact-handler.js?v=5" defer></script>
 <script>
 /* About Me: on phones show only the first paragraph, rest behind "Read more" */
 (function () {
