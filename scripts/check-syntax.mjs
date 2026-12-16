@@ -17,8 +17,6 @@ const excluded = new Set([
 const roots = [
   '.',
   'Admin Panel',
-  'config',
-  'data',
   'migrations',
   'models',
   'scripts',
