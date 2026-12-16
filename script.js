@@ -8,6 +8,8 @@ document.body.classList.add('dark-mode');
 function syncMenuState(open) {
   const toggle = document.getElementById('menuToggle');
   if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  // Drives the dimmed backdrop + frosted panel visibility (see style.css).
+  document.body.classList.toggle('nav-open', !!open);
 }
 
 function toggleMenu(force) {
@@ -46,6 +48,10 @@ function toggleMenu(force) {
     if (e.key === 'Escape') closeMobileMenu(true);
   });
 
+  // Tapping the dimmed backdrop behind the panel closes the menu.
+  const overlay = document.getElementById('navOverlay');
+  if (overlay) overlay.addEventListener('click', function () { closeMobileMenu(true); });
+
   // After the toggle opens the menu, move focus into it so keyboard users can
   // tab straight through the links. (The button is a native <button>, so
   // Enter/Space already fire `click` — no extra keydown handler needed.)
@@ -59,6 +65,20 @@ function toggleMenu(force) {
       });
     });
   }
+})();
+
+// ===== Header scrolled state =====
+// Once the page moves past the hero the header gets a mostly-solid background
+// and a thin border (in place of an always-on blur) so the page can't show
+// through it. Only the class is toggled here; all the styling lives in style.css.
+(function headerScrollState() {
+  const nav = document.querySelector('.navbar');
+  if (!nav) return;
+  function update() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 })();
 
 // ===== Background-video capability gate =====
