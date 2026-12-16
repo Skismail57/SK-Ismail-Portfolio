@@ -11150,6 +11150,20 @@ section[id] h2[tabindex="-1"]:focus,
   color: #a78bfa;
 }
 
+.hero-meta__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.hero-btn-icon {
+  width: 20px;
+  height: auto;
+  display: block;
+}
+
 .hero-meta__link {
   color: #e2e8f0;
   text-decoration: none;
