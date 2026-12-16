@@ -6,17 +6,19 @@ Hi, I am **S K Ismail**, a Full Stack Web Developer and Python Backend Developer
 
 I build fast, secure web applications with Python and Django, from clean user interfaces to powerful backend APIs, and I add smart AI features when a project needs them.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Skismail57-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Skismail57)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-S%20K%20Ismail-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/s-k-ismail-b5ba942b7)
-[![Email](https://img.shields.io/badge/Email-shaikhmismail66@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shaikhmismail66@gmail.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-%2B91%2090485%201665-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/918904851665)
-
-[![Live Site](https://img.shields.io/badge/Live%20Site-sk--ismail--portfolio.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://sk-ismail-portfolio.onrender.com)
-[![Resume](https://img.shields.io/badge/Resume-Download%20PDF-B30B1E?style=for-the-badge)](resume/S_K_Ismail_Resume.pdf)
+<table>
+  <tr>
+    <td align="center" width="76"><a href="https://github.com/Skismail57" title="GitHub"><img src="public/icons/skills/Neon%20Purple%20GitHub%20Glass%20Icon.png" width="54" height="54" alt="GitHub" /></a></td>
+    <td align="center" width="76"><a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" title="LinkedIn"><img src="public/icons/skills/Glowing%20Glass%20LinkedIn%20Icon.png" width="54" height="54" alt="LinkedIn" /></a></td>
+    <td align="center" width="76"><a href="mailto:shaikhmismail66@gmail.com" title="Email"><img src="public/icons/skills/Neon%20Glass%20Gmail%20Icon.png" width="54" height="54" alt="Email" /></a></td>
+    <td align="center" width="76"><a href="https://wa.me/918904851665" title="WhatsApp"><img src="public/icons/skills/Glossy%20Neon%20WhatsApp%20Icon.png" width="54" height="54" alt="WhatsApp" /></a></td>
+    <td align="center" width="76"><a href="https://www.google.com/maps/place/Bengaluru,+India" title="Bengaluru, India"><img src="public/icons/skills/Glossy%20Neon%20Map%20Pin%20Icon.png" width="54" height="54" alt="Bengaluru, India" /></a></td>
+  </tr>
+</table>
 
 <br>
 
-**Email:** shaikhmismail66@gmail.com  •  **GitHub:** [github.com/Skismail57](https://github.com/Skismail57)  •  **LinkedIn:** [linkedin.com/in/s-k-ismail-b5ba942b7](https://www.linkedin.com/in/s-k-ismail-b5ba942b7)
+**Live Site:** [sk-ismail-portfolio.onrender.com](https://sk-ismail-portfolio.onrender.com)  •  **Resume:** [Download PDF](resume/S_K_Ismail_Resume.pdf)  •  **Email:** [shaikhmismail66@gmail.com](mailto:shaikhmismail66@gmail.com)  •  **GitHub:** [github.com/Skismail57](https://github.com/Skismail57)  •  **LinkedIn:** [linkedin.com/in/s-k-ismail-b5ba942b7](https://www.linkedin.com/in/s-k-ismail-b5ba942b7)
 
 This README is written for anyone, technical or not. It explains what the site is, what each tool does, the ideas behind the code, and what every single file is for.
 
