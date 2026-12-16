@@ -760,6 +760,13 @@ body.dark-mode .theme-toggle {
   transform: scale(1.2);
 }
 
+.nav-social .social-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
 .nav-controls {
   display: flex;
   align-items: center;
