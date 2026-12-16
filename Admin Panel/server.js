@@ -240,7 +240,7 @@ app.use('/admin', (req, res, next) => { res.set('Cache-Control', 'no-store'); ne
 // would hang and never deliver. HTTPS is not blocked.
 const EMAIL_FROM = process.env.EMAIL_FROM || 'Portfolio Admin <onboarding@resend.dev>';
 
-async function sendEmail({ to, subject, html, text }) {
+async function sendEmail({ to, subject, html, text, replyTo }) {
   if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -248,13 +248,19 @@ async function sendEmail({ to, subject, html, text }) {
       'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, html, text }),
+    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, html, text,
+                           ...(replyTo && { reply_to: replyTo }) }),
     signal: AbortSignal.timeout(15000)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.message || `Resend API error (${response.status})`);
   return data;
 }
+
+// Escape user-supplied values before they are interpolated into the
+// notification email's HTML, so a visitor cannot inject markup or links.
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Contact form endpoint
 app.post('/api/contact', async (req, res) => {
@@ -307,16 +313,16 @@ app.post('/api/contact', async (req, res) => {
     res.json({ success: true, message: 'Message sent successfully' });
 
     sendEmail({
-      to: process.env.EMAIL_TO || 'skportfolio57@gmail.com',
-      subject: `Portfolio Contact: ${username}`,
+      to: process.env.EMAIL_TO || 'shaikhmismail66@gmail.com',
+      replyTo: email,
+      subject: `Portfolio Contact: ${username.replace(/[\r\n]/g, ' ')}`,
       html: `
-          <h3>New Contact Form Submission</h3>
-          <p><strong>Name:</strong> ${username}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Message:</strong></p>
-          <p>${message}</p>
-        `
+    <h3>New Contact Form Submission</h3>
+    <p><strong>Name:</strong> ${esc(username)}</p>
+    <p><strong>Email:</strong> ${esc(email)}</p>
+    <p><strong>Phone:</strong> ${esc(phone)}</p>
+    <p><strong>Message:</strong></p>
+    <p>${esc(message).replace(/\n/g, '<br>')}</p>`
     })
       .then(() => console.log('✅ Contact notification email sent'))
       .catch(emailError => console.log('⚠️ Email sending failed (message still saved):', emailError.message));
