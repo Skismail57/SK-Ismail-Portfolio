@@ -428,101 +428,21 @@ function toggleMenu(force) {
   window.startHeroIntro = start;
 
   // Fallback: if the preloader never signals, start anyway so the hero is never
-  // left blank. start() is idempotent.
+  // left blank. The new loader (preloader.js) runs for ~8s before it dispatches
+  // 'preloader:done', so this timeout is set past that to avoid starting the
+  // intro behind the loader. start() is idempotent.
   window.addEventListener('load', function () {
-    window.setTimeout(start, 4000);
+    window.setTimeout(start, 12000);
   });
 })();
 
-// ===== Preloader Logic =====
-(function () {
-  const preloader = document.getElementById('preloader');
-  const fill = document.getElementById('preloader-fill');
-  const pctEl = document.getElementById('preloader-pct');
-  if (!preloader) return;
-
-  document.documentElement.classList.add('preloader-lock');
-
-  let progress = 0;
-  let targetProgress = 0;
-  let isDone = false;
-
-  const assets = Array.from(document.querySelectorAll('img, video'));
-  const totalAssets = assets.length;
-  let loadedAssets = 0;
-
-  function updateProgress() {
-    loadedAssets++;
-    const realProgress = Math.min(Math.round((loadedAssets / totalAssets) * 90), 90);
-    if (realProgress > targetProgress) targetProgress = realProgress;
-  }
-
-  assets.forEach(asset => {
-    if (asset.tagName === 'IMG') {
-      if (asset.complete) updateProgress();
-      else {
-        asset.addEventListener('load', updateProgress);
-        asset.addEventListener('error', updateProgress);
-      }
-    } else if (asset.tagName === 'VIDEO') {
-      if (asset.readyState >= 3) updateProgress();
-      else {
-        asset.addEventListener('loadeddata', updateProgress);
-        asset.addEventListener('error', updateProgress);
-      }
-    }
-  });
-
-  function animate() {
-    if (isDone) return;
-    if (progress < targetProgress) {
-      progress += (targetProgress - progress) * 0.1 + 0.2;
-    } else if (progress < 99) {
-      progress += 0.05;
-    }
-
-    if (fill) fill.style.width = progress + '%';
-    if (pctEl) pctEl.textContent = Math.round(progress);
-
-    requestAnimationFrame(animate);
-  }
-  animate();
-
-  function finish() {
-    if (isDone) return;
-    isDone = true;
-    progress = 100;
-    if (fill) fill.style.width = '100%';
-    if (pctEl) pctEl.textContent = '100';
-
-    setTimeout(() => {
-      preloader.classList.add('preloader--done');
-      document.documentElement.classList.remove('preloader-lock');
-      document.body.classList.remove('preloader-lock');
-      // NOTE: do NOT re-assign inline `overflow` here. `overflow:auto` on <body>
-      // turns it into a scroll container and breaks `position: sticky`
-      // (Projects stack). The stylesheet already restores scrolling on <html>.
-
-      // Start the hero flip intro now that the loader has cleared. Gating it
-      // here (rather than on DOMContentLoaded) keeps the intro from playing
-      // behind the preloader.
-      if (typeof window.startHeroIntro === 'function') {
-        window.startHeroIntro();
-      }
-
-      preloader.addEventListener('transitionend', () => {
-        preloader.style.display = 'none';
-      }, { once: true });
-    }, 400);
-  }
-
-  window.addEventListener('load', () => {
-    targetProgress = 100;
-    setTimeout(finish, 600);
-  });
-
-  setTimeout(finish, 10000); // Safety timeout
-})();
+// ===== Start the hero intro when the loader finishes =====
+// The new loader (preloader.js) dispatches 'preloader:done' after it has faded
+// out, so the hero flip intro never plays behind it. startHeroIntro() is
+// idempotent, and the hero-intro module above also has its own safety fallback.
+document.addEventListener('preloader:done', function () {
+  if (typeof window.startHeroIntro === 'function') window.startHeroIntro();
+});
 
 // ===== Experience + Qualification: pointer-tracked glow cards and 3D Lottie =====
 // Ported from the reference project (app/components/helper/glow-card.jsx and
