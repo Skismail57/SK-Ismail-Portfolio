@@ -13090,6 +13090,12 @@ body.dark-mode .contact-right {
   word-break: break-word;
 }
 
+.footer-info-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
 .footer-info-icon {
   width: 38px;
   height: 38px;
@@ -13099,6 +13105,24 @@ body.dark-mode .contact-right {
   object-fit: contain;
   background: rgba(34, 211, 238, 0.1);
   border: 1px solid rgba(34, 211, 238, 0.25);
+  animation: footerIconFloat 3s ease-in-out infinite;
+}
+
+/* Stagger the float so the three icons do not bob in unison. */
+.footer-info li:nth-child(2) .footer-info-icon { animation-delay: 0.4s; }
+.footer-info li:nth-child(3) .footer-info-icon { animation-delay: 0.8s; }
+
+@keyframes footerIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.footer-info-link:hover .footer-info-icon,
+.footer-info-link:focus-visible .footer-info-icon {
+  animation: none;
+  transform: translateY(-5px) scale(1.1);
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.55);
 }
 
 .footer-info a {
@@ -13212,14 +13236,16 @@ body.dark-mode .contact-right {
 
 @media (prefers-reduced-motion: reduce) {
   .footer-badge-dot,
-  .footer-heart {
+  .footer-heart,
+  .footer-info-icon {
     animation: none !important;
   }
 
   .footer-cta-btn:hover,
   .footer-top:hover,
   .footer-socials a:hover,
-  .footer-links a:hover {
+  .footer-links a:hover,
+  .footer-info-link:hover .footer-info-icon {
     transform: none !important;
   }
 }
