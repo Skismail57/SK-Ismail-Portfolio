@@ -18,7 +18,7 @@ I build fast, secure web applications with Python and Django, from clean user in
 
 <br>
 
-**Live Site:** [sk-ismail-portfolio.onrender.com](https://sk-ismail-portfolio.onrender.com)  •  **Resume:** [Download PDF](resume/S_K_Ismail_Resume.pdf)  •  **Email:** [shaikhmismail66@gmail.com](mailto:shaikhmismail66@gmail.com)  •  **GitHub:** [github.com/Skismail57](https://github.com/Skismail57)  •  **LinkedIn:** [linkedin.com/in/s-k-ismail-b5ba942b7](https://www.linkedin.com/in/s-k-ismail-b5ba942b7)
+**Live Site:** [sk-ismail-portfolio.onrender.com](https://sk-ismail-portfolio.onrender.com)
 
 This README is written for anyone, technical or not. It explains what the site is, what each tool does, the ideas behind the code, and what every single file is for.
 
