@@ -979,9 +979,12 @@ body.dark-mode .theme-toggle {
   letter-spacing: 0.06em;
   color: #fff !important;
   margin: 0 0 12px 0;
-  opacity: 0;
 }
 
+/* NOTE: no `background-clip: text` gradient here any more. The name is split
+   into per-letter spans that flip in individually, and a single gradient on the
+   parent cannot follow letters that animate on their own — each letter gets its
+   own colour in JS instead (see startHeroIntro in script.js). */
 .hero-text-container .hero-name {
   font-family: 'Poppins', sans-serif !important;
   font-size: clamp(2.9rem, 6vw, 4.5rem) !important;
@@ -990,11 +993,6 @@ body.dark-mode .theme-toggle {
   letter-spacing: -0.02em;
   color: #fff;
   margin: 0 0 18px 0;
-  background: linear-gradient(90deg, #a855f7, #06b6d4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0;
 }
 
 .hero-text-container .hero-role {
@@ -1004,7 +1002,6 @@ body.dark-mode .theme-toggle {
   line-height: 1.35;
   color: #e2e8f0 !important;
   margin: 0 0 22px 0;
-  opacity: 0;
 }
 
 /* Typed role text (matches reference video: crimson, semi-bold, soft shadow) */
@@ -1022,33 +1019,10 @@ body.dark-mode .theme-toggle {
   color: #a9b4c9;
   margin: 0 0 36px 0;
   max-width: 560px;
-  opacity: 0;
 }
 
-.hero-text-container .btn--primary {
-  opacity: 0;
-}
-
-/* Animation triggers when .animate class is added */
-.hero-text-container.animate .hero-greeting {
-  animation: fadeInUp 1s ease-out 0.3s forwards;
-}
-
-.hero-text-container.animate .hero-name {
-  animation: fadeInUp 1s ease-out 0.5s forwards;
-}
-
-.hero-text-container.animate .hero-role {
-  animation: fadeInUp 1s ease-out 0.7s forwards;
-}
-
-.hero-text-container.animate .hero-description {
-  animation: fadeInUp 1s ease-out 0.9s forwards;
-}
-
-.hero-text-container.animate .btn--primary {
-  animation: fadeInUp 1s ease-out 1.1s forwards;
-}
+/* Entrance for the hero is driven per letter/word by the flip intro
+   (see .ch / .dw below) instead of whole-element fadeInUp rules. */
 
 .hero-description {
   font-family: 'Poppins', sans-serif;
@@ -1058,8 +1032,6 @@ body.dark-mode .theme-toggle {
   color: #9ca3af;
   margin: 0 0 30px 0;
   max-width: 500px;
-  opacity: 0;
-  animation: fadeInUp 1s ease-out 0.9s both;
 }
 
 .role-text {
@@ -1075,10 +1047,9 @@ body.dark-mode .theme-toggle {
   animation: slideInLeft 1s ease-out 1.8s both;
 }
 
-/* Remove role text animation since we changed the structure */
-.hero-role {
-  animation: fadeInUp 0.8s ease-out 0.7s both;
-}
+/* The role line's entrance is handled by the flip intro (the "And I am a"
+   prefix letters flip, the typed role itself is not split), so the whole-element
+   fadeInUp that used to sit here would fight the per-letter animation. */
 
 @keyframes fadeInUp {
   0% {
@@ -1099,6 +1070,92 @@ body.dark-mode .theme-toggle {
   100% {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+/* ===== HERO FLIP INTRO (ported from the flip-hero demo) =====
+   Each letter is its own <span> (.ch) wrapped in a non-breaking word <span> (.w)
+   so a word can never break mid-way. Only opacity/transform animate, so the
+   intro stays on the compositor. JS builds the spans and, once the intro has
+   settled, clears the animation to release the GPU layers. The preloader starts
+   the intro only after it has finished (see .startHeroIntro in script.js). */
+.hero-text-container .hero-greeting,
+.hero-text-container .hero-name,
+.hero-text-container .hero-role-prefix {
+  perspective: 600px;
+}
+
+/* The prefix is an inline span by default and perspective only takes effect on
+   a block-level (atomic inline) box, so promote it to inline-block. */
+.hero-text-container .hero-role-prefix {
+  display: inline-block;
+}
+
+.hero-greeting .w,
+.hero-name .w,
+.hero-role-prefix .w {
+  display: inline-block;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+}
+
+.hero-greeting .ch,
+.hero-name .ch,
+.hero-role-prefix .ch {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: heroFlip 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 38ms);
+}
+
+@keyframes heroFlip {
+  from {
+    opacity: 0;
+    transform: rotateX(-90deg) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Paragraph fades in word by word, starting around 1.1s */
+.hero-text-container .hero-description .dw {
+  display: inline-block;
+  opacity: 0;
+  animation: heroFade 0.6s ease forwards;
+  animation-delay: calc(1.1s + var(--j) * 28ms);
+}
+
+/* Buttons fade in last, around 2s */
+.hero-text-container .hero-buttons {
+  opacity: 0;
+  animation: heroFade 0.7s ease forwards;
+  animation-delay: 2s;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* No motion: show every line immediately, no flip, no per-word fade. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-greeting .ch,
+  .hero-name .ch,
+  .hero-role-prefix .ch,
+  .hero-description .dw,
+  .hero-text-container .hero-buttons {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
   }
 }
 

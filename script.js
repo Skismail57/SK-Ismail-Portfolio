@@ -328,6 +328,112 @@ function toggleMenu(force) {
   }
 })();
 
+// ===== Hero Flip Intro (ported from the flip-hero demo) =====
+// The greeting, the name and the "And I am a" line are split into per-letter
+// spans that flip in on the X axis; the paragraph fades in word by word and the
+// buttons come last. The spans are built here (not in the markup) so the hero
+// text stays plain and readable when JS is off. The intro is started by the
+// preloader once it has finished, so nothing animates behind the loader.
+(function () {
+  var hero = document.querySelector('.hero-text-container');
+  if (!hero) return;
+
+  var letterIndex = 0;
+  var started = false;
+
+  // Split a line into .w (word, never breaks) > .ch (letter) spans.
+  function splitLetters(el) {
+    if (!el || el.dataset.split === '1') return;
+    el.dataset.split = '1';
+    var text = el.textContent.trim();
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    var words = text.split(' ');
+    words.forEach(function (word, k) {
+      var w = document.createElement('span');
+      w.className = 'w';
+      w.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < word.length; i++) {
+        var s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = word.charAt(i);
+        s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', letterIndex++);
+        w.appendChild(s);
+      }
+      el.appendChild(w);
+      if (k < words.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+        letterIndex++; // a space still takes a beat in the stagger
+      }
+    });
+  }
+
+  // Split the paragraph into per-word spans for the word-by-word fade.
+  function splitWords(el) {
+    if (!el || el.dataset.split === '1') return;
+    el.dataset.split = '1';
+    var words = el.textContent.trim().split(' ');
+    el.textContent = '';
+    words.forEach(function (word, j) {
+      var s = document.createElement('span');
+      s.className = 'dw';
+      s.style.setProperty('--j', j);
+      s.textContent = word;
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  // Colour the name letter by letter — one gradient over the whole name stops
+  // lining up once its letters animate independently.
+  function tintName() {
+    var letters = document.querySelectorAll('.hero-text-container .hero-name .ch');
+    var from = [168, 85, 247]; // #a855f7
+    var to = [34, 211, 238];   // #22d3ee
+    for (var i = 0; i < letters.length; i++) {
+      var t = letters.length > 1 ? i / (letters.length - 1) : 0;
+      var rgb = from.map(function (v, k) {
+        return Math.round(v + (to[k] - v) * t);
+      });
+      letters[i].style.color = 'rgb(' + rgb.join(',') + ')';
+    }
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+
+    letterIndex = 0;
+    splitLetters(hero.querySelector('.hero-greeting'));
+    splitLetters(hero.querySelector('.hero-name'));
+    splitLetters(hero.querySelector('.hero-role-prefix'));
+    splitWords(hero.querySelector('.hero-description'));
+    tintName();
+
+    // Typing starts about 1.5s after the intro begins (the demo's timing).
+    setupTypingEffect('#home .animated-role', roles, 120, 80, 1500, 1500);
+
+    // Once the flip has settled (~3.5s) drop the animation and pin the final
+    // state so the compositor layers are released.
+    window.setTimeout(function () {
+      hero.querySelectorAll('.ch, .dw, .hero-buttons').forEach(function (el) {
+        el.style.animation = 'none';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }, 3500);
+  }
+
+  window.startHeroIntro = start;
+
+  // Fallback: if the preloader never signals, start anyway so the hero is never
+  // left blank. start() is idempotent.
+  window.addEventListener('load', function () {
+    window.setTimeout(start, 4000);
+  });
+})();
+
 // ===== Preloader Logic =====
 (function () {
   const preloader = document.getElementById('preloader');
@@ -397,10 +503,11 @@ function toggleMenu(force) {
       // turns it into a scroll container and breaks `position: sticky`
       // (Projects stack). The stylesheet already restores scrolling on <html>.
 
-      // Trigger hero animations by adding class
-      const heroContainer = document.querySelector('.hero-text-container');
-      if (heroContainer) {
-        heroContainer.classList.add('animate');
+      // Start the hero flip intro now that the loader has cleared. Gating it
+      // here (rather than on DOMContentLoaded) keeps the intro from playing
+      // behind the preloader.
+      if (typeof window.startHeroIntro === 'function') {
+        window.startHeroIntro();
       }
 
       preloader.addEventListener('transitionend', () => {
@@ -1090,7 +1197,8 @@ function initGallery() {
 
 // ===== Main Initialization =====
 document.addEventListener('DOMContentLoaded', () => {
-  setupTypingEffect("#home .animated-role", roles, 120, 80, 1500, 900);
+  // The home role typing effect is started by the hero flip intro
+  // (window.startHeroIntro) so it waits for the preloader and the flip.
 
   const aboutObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
