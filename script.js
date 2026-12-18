@@ -1281,7 +1281,7 @@ window.addEventListener('load', function() {
   };
   const T = (name, short) => ({ name, short });
 
-  /* Demo clips shown as a "Watch Demo" button on a project card. Keyed by repo
+  /* Demo clips shown as an "App Walkthrough" button on a project card. Keyed by repo
      name so the button still appears when the list is served by the backend,
      which does not carry a demo field for every project. */
   const DEMO_VIDEOS = {
@@ -1497,7 +1497,7 @@ window.addEventListener('load', function() {
               </div>
               <div class="actions">
                 ${live ? `<a class="btn btn-primary" href="${esc(live)}" target="_blank" rel="noopener noreferrer" data-project="${esc(p.id || p.slug || p.title)}">View Project ${ICON_EXT}</a>` : ''}
-                ${demo ? `<button type="button" class="btn btn-primary" data-demo="${esc(demo)}" data-demo-title="${esc(p.title)}">Watch Demo ${ICON_PLAY}</button>` : ''}
+                ${demo ? `<button type="button" class="btn btn-primary" data-demo="${esc(demo)}" data-demo-title="${esc(p.title)}">App Walkthrough ${ICON_PLAY}</button>` : ''}
                 <a class="btn btn-ghost" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">${ICON_GH} GitHub</a>
               </div>
             </div>
