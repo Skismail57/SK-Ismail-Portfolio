@@ -182,7 +182,7 @@ for (const p of portraits) await build(p, PORTRAIT_WIDTHS, PHOTO);
 
 console.log(`\nInline images (${inlinePngs.length}):`);
 for (const f of inlinePngs) {
-  await buildSibling(f, f.endsWith('bg.png') ? BACKDROP_ENCODERS : CERT_ENCODERS, INLINE_MAX);
+  await buildSibling(f, /(^|\/)(bg|bg-hero)\.png$/.test(f) ? BACKDROP_ENCODERS : CERT_ENCODERS, INLINE_MAX);
 }
 
 const pct = (1 - totals.smallest / totals.source) * 100;

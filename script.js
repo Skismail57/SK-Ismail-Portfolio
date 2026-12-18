@@ -82,18 +82,64 @@ function toggleMenu(force) {
 })();
 
 // ===== Background-video capability gate =====
-// Decoding a full-screen background video mid-scroll froze weaker Android phones
-// to a black screen, so the Tech-Stack cards video is shown only on devices with
-// enough headroom: >=4 GB RAM and >=6 CPU cores. The ?video=on / ?video=off query
-// flag forces the decision for testing. CSS hides #tech-stack .skills-cards-video
-// on phones unless <html> carries .video-capable.
-(function backgroundVideoGate() {
+// Decoding a full-viewport background video is the most expensive thing this page
+// asks of the GPU: the hero clip is 4K (3840x2160) and the Tech-Stack clip is
+// 2560px wide, both decoded and composited every frame. On a machine with
+// integrated graphics that saturates the GPU and drags the whole page down to
+// single-digit fps — measured 9.9 fps mid-page with video vs 41.2 fps with it gone.
+//
+// So every decorative background video (hero, About, Tech-Stack) is shown only on
+// devices with clear headroom. All of the following must hold, and a signal that
+// is missing never counts as "capable":
+//   - a multi-core CPU (>=4 cores);
+//   - the GPU is hardware-accelerated (only software/fallback renderers, which
+//     have no video decode hardware at all, are rejected — integrated GPUs such
+//     as Intel UHD/HD are allowed through so the backgrounds show on typical
+//     laptops);
+//   - no Data-Saver, no slow connection, no prefers-reduced-motion.
+// The ?video=on / ?video=off query flag forces the decision for testing.
+// CSS hides the clips unless <html> carries .video-capable.
+var videoCapable = (function backgroundVideoGate() {
   const flag = (location.search.match(/[?&]video=([^&]*)/) || [])[1];
-  let capable;
-  if (flag === 'on') capable = true;
-  else if (flag === 'off') capable = false;
-  else capable = navigator.deviceMemory >= 4 && navigator.hardwareConcurrency >= 6;
+  if (flag === 'on' || flag === 'off') {
+    const forced = flag === 'on';
+    document.documentElement.classList.toggle('video-capable', forced);
+    return forced;
+  }
+
+  // Low-power GPU probe. Reads the WebGL renderer string (the only reliable way
+  // to spot integrated graphics — core count and RAM do not distinguish them) and
+  // frees the throwaway context immediately so it cannot count against the page.
+  // Unknown/undetectable GPUs are NOT punished: the numeric gate still applies.
+  function weakGPU() {
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return true; // no hardware WebGL at all
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      if (!renderer) return false; // could not read it — don't punish
+      // Only software/fallback renderers are rejected: they cannot decode video
+      // in hardware at all. Integrated GPUs (incl. Intel UHD/HD) are allowed.
+      return /swiftshader|basic render|llvmpipe|software/i.test(renderer);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+  const cores = navigator.hardwareConcurrency || 0;
+  const saveData = conn.saveData === true;
+  const slowNetwork = /(^|-)2g$/.test(conn.effectiveType || '');
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const headroom = !saveData && !slowNetwork && !reduceMotion && cores >= 4;
+  const capable = headroom && !weakGPU();
+
   document.documentElement.classList.toggle('video-capable', capable);
+  return capable;
 })();
 
 // ===== Lazy background videos =====
@@ -108,6 +154,16 @@ function toggleMenu(force) {
 (function lazyBackgroundVideos() {
   const videos = Array.prototype.slice.call(document.querySelectorAll('.bg-defer-video'));
   if (!videos.length) return;
+
+  // Weak device: decorative clips are never fetched or decoded at all. Their
+  // <source> elements are removed so the browser has nothing to start on, and
+  // the observers below are never created.
+  if (!videoCapable) {
+    videos.forEach(function (video) {
+      video.querySelectorAll('source').forEach(function (source) { source.remove(); });
+    });
+    return;
+  }
 
   // Touch devices take the conservative path: their decode does not begin until
   // the scroll gesture has settled (see below).
@@ -197,12 +253,33 @@ function toggleMenu(force) {
 // ===== Hero video keeps its cost only while the hero is on screen =====
 // blackhole.webm is a 4K clip. Left playing it forces a full-viewport 4K video
 // layer for the whole page, which is what makes everything below the fold crawl
-// on phones. It is only ever seen inside the hero, so pause it once the hero
-// scrolls away and resume on the way back.
+// on weaker machines. It is only ever seen inside the hero, so:
+//   - on a device that fails the capability gate it is never fetched or played
+//     at all (its <source> elements are dropped, so nothing can start a download);
+//   - on a capable device it plays only while the hero is on screen.
 (function heroVideoVisibility() {
   const hero = document.getElementById('home');
   const video = hero && hero.querySelector('video.hero-galaxy');
-  if (!hero || !video || !('IntersectionObserver' in window)) return;
+  if (!hero || !video) return;
+
+  if (!videoCapable) {
+    video.removeAttribute('autoplay');
+    video.querySelectorAll('source').forEach(function (source) { source.remove(); });
+    try { video.load(); } catch (e) { /* ignore */ }
+    video.style.display = 'none';
+    return;
+  }
+
+  // Capable device: fetch the clip now and play it (the hero video markup ships
+  // with preload="none" and no autoplay, so this is the first thing that starts
+  // the download — nothing is fetched on a device that fails the gate).
+  video.preload = 'auto';
+
+  if (!('IntersectionObserver' in window)) {
+    const played = video.play();
+    if (played && played.catch) played.catch(function () { /* autoplay may be blocked */ });
+    return;
+  }
 
   new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {

@@ -1991,6 +1991,14 @@ nav .logo i {
   transform: rotate(180deg);
   z-index: 1; /* above the ambient glows, below the portrait + text */
   pointer-events: none;
+  /* The clip is panned up (top: -335px), so its box ends part-way down the hero
+     and the clip's slightly-lifted black leaves a faint horizontal step where
+     the box stops. Fading the box out over its last stretch dissolves that step
+     into the page colour. The element is rotated 180deg, so the mask is written
+     bottom-up: transparent at the local top (the on-screen bottom edge) → opaque
+     just above it. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
 }
 
 /* ----- Hero: background image (right side decorative element) -----
@@ -2000,9 +2008,13 @@ nav .logo i {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 55%; /* Professional size */
-  max-width: 850px; /* Professional max-width */
-  height: auto;
+  /* Constrain by viewport height so the (portrait) artwork always fits the
+     screen without overflowing; width follows the image's aspect ratio. Sized
+     as a bold right-hand accent — tall enough to carry the frame, but still
+     clear of the hero copy on the left. */
+  width: auto;
+  height: min(86vh, 830px);
+  max-width: 55vw;
   z-index: 50; /* above the galaxy stars (z-index: 20) */
   pointer-events: none;
   opacity: 0.7; /* Slightly increased for better visibility */
@@ -2011,8 +2023,10 @@ nav .logo i {
 }
 
 .hero-bg-image img {
-  width: 100%;
-  height: auto;
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
   object-fit: contain;
   object-position: right center;
 }
@@ -2163,6 +2177,7 @@ nav .logo i {
   .hero-bg-image {
     width: 50%; /* Professional size */
     max-width: 600px; /* Professional max-width */
+    height: auto;
     opacity: 0.6;
   }
 }
@@ -3197,6 +3212,18 @@ body.dark-mode .service-card {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Background-video capability gate (set in script.js).
+   All decorative background clips — the 4K hero black hole, the About encryption
+   loop and the Tech-Stack cards loop — stay hidden unless <html> carries
+   `.video-capable`, which the capability gate adds only on devices with clear
+   GPU/CPU headroom. This applies at every width (the earlier rule only covered
+   phones), and also before/without JS, so a weak machine never renders a video
+   layer at all. */
+html:not(.video-capable) .hero-galaxy,
+html:not(.video-capable) .bg-defer-video {
+    display: none !important;
 }
 
 /* ===== CONTACT SECTION - MODERN ANIMATED DESIGN ===== */
@@ -8351,6 +8378,7 @@ img {
     transform: none !important;
     width: 100% !important;
     max-width: 560px !important;
+    height: auto !important;
     margin: 32px auto 0 !important;
     opacity: 1 !important;
     mix-blend-mode: normal !important;
@@ -11281,9 +11309,17 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 .hero-availability {
+  /* Centred on the desk in the hero portrait (the right-hand artwork). The
+     portrait is right-anchored with height = min(86vh, 830px) and a 1280:1920
+     aspect, so its box is derived purely from vh — the badge can therefore be
+     placed in vh units and stay locked to the tabletop as the viewport scales.
+     TOP lands on the wooden surface (~53% down the portrait), RIGHT on the
+     portrait's horizontal centre; the translate() then centres the badge on that
+     point whatever its own width happens to be. */
   position: absolute;
-  right: clamp(28px, 8vw, 120px);
-  bottom: clamp(76px, 10vh, 104px);
+  top: calc((100vh - min(86vh, 830px)) / 2 + min(86vh, 830px) * 0.53);
+  right: calc(min(86vh, 830px) * 0.3333);
+  transform: translate(50%, -50%);
   z-index: 51;
   display: inline-flex;
   align-items: center;
@@ -11304,7 +11340,8 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 .hero-availability:hover {
-  transform: translateY(-2px);
+  /* Keep the badge centred on the desk (translate 50% x) while lifting it 2px. */
+  transform: translate(50%, calc(-50% - 2px));
   border-color: rgba(74, 222, 128, 0.68);
   background: rgba(5, 32, 25, 0.96);
 }
@@ -11407,10 +11444,12 @@ section[id] h2[tabindex="-1"]:focus,
 
   .hero-availability {
     position: relative;
-    order: 3;
+    top: auto;
     right: auto;
-    bottom: auto;
     z-index: 51;
+    /* Stacked layout: the desktop translate() that centres the badge on the
+       portrait's desk no longer applies. */
+    transform: none;
     margin: 24px auto 0;
     max-width: 100%;
   }
@@ -11780,7 +11819,7 @@ section[id] h2[tabindex="-1"]:focus,
     left: auto !important;
     transform: none !important;
     width: 100% !important;
-    height: auto;
+    height: auto !important;
     margin: 32px auto 0 !important;
     opacity: 1 !important;
     mix-blend-mode: normal !important;
@@ -11798,9 +11837,12 @@ section[id] h2[tabindex="-1"]:focus,
 
   .hero-availability {
     position: relative;
+    top: auto;
     right: auto;
     bottom: auto;
     order: 3;
+    /* Stacked layout: drop the desktop centring translate. */
+    transform: none;
     margin: 24px auto 0;
   }
 
@@ -13365,6 +13407,61 @@ body.dark-mode .contact-right {
   .footer-links a:hover,
   .footer-info-link:hover .footer-info-icon {
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   HERO ARTWORK — one portfolio, two photos
+   The <picture> in index.html picks the file by viewport width; nothing here
+   is scripted.
+     <= 1023px  images/bg-hero.*       the whole photo, desk and legs included
+     >= 1024px  images/hero-desktop.*  upper-body crop, pinned to the
+                                       bottom-right corner so the place where
+                                       the desk was cut off falls off-screen
+   --------------------------------------------------------------------------
+   The base `.hero-bg-image` rule centres the old portrait with a
+   translateY(-50%) and a screen blend, so the desktop rules below carry
+   `#home` to out-specify it — and must reset that translate, or the artwork
+   floats half its own height above the corner instead of sitting in it.
+   `--u` is one pixel of the 1672x941 reference canvas, so every offset below
+   scales the composition as a single piece.
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero#home .hero-bg-image {
+    --u: min(100vh / 941, 100vw / 1672);
+    top: auto;
+    right: calc(var(--u) * 9.9);
+    bottom: calc(var(--u) * 40);
+    transform: none;
+    width: auto;
+    max-width: none;
+    height: calc(var(--u) * 842);
+    aspect-ratio: 1528 / 1252;
+  }
+
+  /* The crop stops mid-desk, so the left end of the tabletop is faded out
+     rather than left to end on a hard vertical edge. */
+  .hero#home .hero-bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%);
+    mask-image: linear-gradient(to right, transparent, #000 7%);
+  }
+
+  /* Keep the cue, the status badge and the percentage ring off the photo:
+     the cue moves left of the artwork, the badge drops onto the tabletop in
+     the corner (as in the reference), and the fixed ring lifts above it. */
+  .hero#home .hero-scroll-cue { left: 38% !important; }
+
+  .hero#home > .hero-availability {
+    top: auto;
+    bottom: calc(min(100vh / 941, 100vw / 1672) * 16);
+  }
+
+  body .progress-circle {
+    bottom: calc(min(100vh / 941, 100vw / 1672) * 420) !important;
   }
 }
 

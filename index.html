@@ -55,7 +55,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=199">
+  <link rel="stylesheet" href="style.css?v=204">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -115,15 +115,29 @@
   <!-- Galaxy / black-hole background video (merged from SpacePortfolio reference).
        blackhole.webm is 3840x2160 (4K) — 8.3MP per frame, far beyond what a phone
        can decode at 30fps — so small screens take a 1280x720 re-encode instead.
-       Desktops keep the original 4K clip. -->
-  <video class="hero-galaxy" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+       Desktops keep the original 4K clip.
+       Decoding a 4K full-viewport layer is the single heaviest thing on the page,
+       so this clip is NOT downloaded up front: it ships with preload="none" and
+       no autoplay, and script.js starts it only on devices that pass the
+       background-video capability gate (weaker devices never fetch it at all). -->
+  <video class="hero-galaxy" muted loop playsinline preload="none" aria-hidden="true">
     <source media="(max-width: 1023px)" src="videos/blackhole-sm.webm" type="video/webm" />
     <source src="videos/blackhole.webm" type="video/webm" />
   </video>
 
-  <!-- Background Image (right side decorative element) -->
+  <!-- Hero artwork: one portfolio, two photos, picked by the browser from the
+       viewport width — no JavaScript and no second page involved.
+         >= 1024px → the upper-body crop, pinned to the bottom-right corner so
+                     the point where the desk was cut off falls off-screen.
+         <  1024px → the whole photo, desk and legs included. -->
   <div class="hero-bg-image">
-    <picture><source type="image/webp" srcset="images/bg.webp"><img src="images/bg.png" alt="Background decoration" loading="lazy" decoding="async" width="1024" height="1024"></picture>
+    <picture>
+      <source media="(min-width: 1024px)" type="image/webp" srcset="images/hero-desktop.webp" width="1528" height="1252">
+      <source media="(min-width: 1024px)" srcset="images/hero-desktop.png" width="1528" height="1252">
+      <source type="image/webp" srcset="images/bg-hero.webp">
+      <img src="images/bg-hero.png" alt="S K Ismail working at a desk"
+           fetchpriority="high" decoding="async" width="1664" height="2496">
+    </picture>
   </div>
 
   <!-- Hero Text Content -->
@@ -158,6 +172,10 @@
     </div>
   </div>
 
+  <!-- Availability status chip. A direct child of the hero (not of the text
+       column) so the same markup serves both layouts: absolutely anchored to
+       the hero's top-right on desktop, and re-ordered into the stacked
+       text → image → chip → cue flow by the <=1023px rules. -->
   <a class="hero-availability" href="#contact" aria-label="Open to full-time roles. Contact me">
     <span class="hero-availability__dot" aria-hidden="true"></span>
     <span>Open to full-time roles</span>
@@ -927,7 +945,7 @@
 <script src="vendor/lottie.min.js" defer></script>
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=104" defer></script>
+<script src="script.js?v=105" defer></script>
 <!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
 <script>
 (function(){
@@ -944,7 +962,7 @@
   if(has('sw')&&navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});}
 })();
 </script>
-<script src="galaxy-stars.js?v=23" defer></script>
+<script src="galaxy-stars.js?v=34" defer></script>
 <script src="three-d-effects.js?v=15" defer></script>
 <script type="module">
 /* WebGL layer (three-scenes.js pulls in ~2 MB of vendored Three.js).
