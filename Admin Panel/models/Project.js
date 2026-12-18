@@ -7,6 +7,7 @@ const projectSchema = new mongoose.Schema({
   repo: { type: String, trim: true, default: '' },
   image: { type: String, trim: true, default: '' },
   live: { type: String, trim: true, default: '' },
+  demo: { type: String, trim: true, default: '' },
   tools: { type: [mongoose.Schema.Types.Mixed], default: [] },
   category: { type: String, trim: true, default: 'Web Development' },
   desc: { type: String, trim: true, default: '' },

@@ -1281,6 +1281,13 @@ window.addEventListener('load', function() {
   };
   const T = (name, short) => ({ name, short });
 
+  /* Demo clips shown as a "Watch Demo" button on a project card. Keyed by repo
+     name so the button still appears when the list is served by the backend,
+     which does not carry a demo field for every project. */
+  const DEMO_VIDEOS = {
+    "WeatherApp-Android-FastAPI": "https://raw.githubusercontent.com/Skismail57/WeatherApp-Android-FastAPI/main/App%20Screenshots/APP%20WORKING%20VIDEO.gif"
+  };
+
   const projects = [
     {
       title: "UPI Fraud Detection Using Machine Learning",
@@ -1378,6 +1385,7 @@ window.addEventListener('load', function() {
       repo: "WeatherApp-Android-FastAPI",
       image: "images/WeatherApp-Android-FastAPI.png",
       live: "",
+      demo: DEMO_VIDEOS["WeatherApp-Android-FastAPI"],
       tools: ["java","android","python","fastapi","open-meteo"],
       category: "Mobile Apps",
       desc: "A modern Android weather application built with Java, FastAPI, and Open-Meteo, providing real-time weather, hourly forecasts, 7-day forecasts, historical weather data, city search, and location-based weather updates."
@@ -1391,6 +1399,7 @@ window.addEventListener('load', function() {
 
   const ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   const ICON_GH = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>';
 
   /* Filename slug for the WebP variants written by `npm run optimize-images`.
      Must stay identical to `slug()` in scripts/optimize-images.mjs. */
@@ -1460,6 +1469,7 @@ window.addEventListener('load', function() {
     stack.innerHTML = filtered.map((p, i) => {
       const gh = `https://github.com/${GITHUB_USER}/${p.repo}`;
       const live = p.live;
+      const demo = p.demo || DEMO_VIDEOS[p.repo] || "";
       return `
       <div class="card-wrap" style="--i:${i}">
         <article class="card">
@@ -1487,6 +1497,7 @@ window.addEventListener('load', function() {
               </div>
               <div class="actions">
                 ${live ? `<a class="btn btn-primary" href="${esc(live)}" target="_blank" rel="noopener noreferrer" data-project="${esc(p.id || p.slug || p.title)}">View Project ${ICON_EXT}</a>` : ''}
+                ${demo ? `<button type="button" class="btn btn-primary" data-demo="${esc(demo)}" data-demo-title="${esc(p.title)}">Watch Demo ${ICON_PLAY}</button>` : ''}
                 <a class="btn btn-ghost" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">${ICON_GH} GitHub</a>
               </div>
             </div>
@@ -1568,6 +1579,7 @@ window.addEventListener('load', function() {
           repo: p.repo || "",
           image: p.image || "",
           live: p.live || "",
+          demo: p.demo || "",
           tools: Array.isArray(p.tools) ? p.tools : [],
           category: p.category || "Web Development",
           desc: p.desc || ""
@@ -1688,5 +1700,52 @@ window.addEventListener('load', function() {
   if (toTop) {
     addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 400), { passive: true });
     toTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---- Project demo video modal ------------------------------------------
+     The clip is fetched only when a visitor opens it, so a card carrying a
+     demo never pays for the video on page load. Closing drops the `src` again
+     to stop the transfer and release the decoder. */
+  const demoModal = document.getElementById("demoModal");
+  const demoMedia = document.getElementById("demoModalMedia");
+  const demoTitle = document.getElementById("demoModalTitle");
+  const demoExternal = document.getElementById("demoModalExternal");
+  const demoClose = document.getElementById("demoModalClose");
+
+  const openDemo = (url, title) => {
+    if (!demoModal || !url) return;
+    if (demoTitle) demoTitle.textContent = title || "Project Demo";
+    if (demoExternal) demoExternal.href = url;
+    if (demoMedia) {
+      demoModal.classList.remove("is-ready", "is-error");
+      demoMedia.alt = (title ? title + " demo" : "Project demo");
+      demoMedia.src = url;
+    }
+    demoModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    if (demoClose) demoClose.focus();
+  };
+
+  const closeDemo = () => {
+    if (!demoModal || !demoModal.classList.contains("active")) return;
+    demoModal.classList.remove("active", "is-ready", "is-error");
+    if (demoMedia) demoMedia.removeAttribute("src");
+    document.body.style.overflow = "";
+  };
+
+  if (demoModal) {
+    if (demoMedia) {
+      demoMedia.addEventListener("load", () => demoModal.classList.add("is-ready"));
+      demoMedia.addEventListener("error", () => demoModal.classList.add("is-error"));
+    }
+    if (demoClose) demoClose.addEventListener("click", closeDemo);
+    demoModal.addEventListener("click", e => { if (e.target === demoModal) closeDemo(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDemo(); });
+    document.addEventListener("click", e => {
+      const btn = e.target.closest("[data-demo]");
+      if (!btn) return;
+      e.preventDefault();
+      openDemo(btn.getAttribute("data-demo"), btn.getAttribute("data-demo-title"));
+    });
   }
 });

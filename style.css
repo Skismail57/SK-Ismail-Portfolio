@@ -9930,6 +9930,163 @@ section[id] h2[tabindex="-1"]:focus,
   outline-offset: 3px;
 }
 
+/* ===== PROJECT DEMO VIDEO MODAL ===== */
+.demo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+  background: rgba(6, 6, 16, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.demo-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.demo-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 100%);
+  max-height: 100%;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(38, 24, 74, 0.96), rgba(16, 12, 34, 0.98));
+  border: 1px solid rgba(183, 148, 255, 0.42);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-modal.active .demo-modal-content { transform: none; }
+
+.demo-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 12px;
+}
+
+.demo-modal-title {
+  font: 600 0.95rem "Space Grotesk", Inter, system-ui, sans-serif;
+  color: #fff;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-modal-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+
+.demo-modal-external {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  color: #d9c8ff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border: 1px solid rgba(183, 148, 255, 0.4);
+  transition: all 250ms ease;
+}
+
+.demo-modal-external:hover {
+  color: #fff;
+  background: rgba(124, 77, 255, 0.22);
+  border-color: rgba(183, 148, 255, 0.7);
+}
+
+.demo-modal-close {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 148, 255, 0.4);
+  background: rgba(124, 77, 255, 0.18);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 260ms ease;
+}
+
+.demo-modal-close:hover {
+  background: rgba(124, 77, 255, 0.34);
+  transform: rotate(90deg);
+}
+
+.demo-modal-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #05050d;
+}
+
+.demo-modal-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.demo-modal.is-ready .demo-modal-stage img { opacity: 1; }
+
+.demo-modal-spinner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(183, 148, 255, 0.25);
+  border-top-color: #b794ff;
+  animation: demo-spin 800ms linear infinite;
+}
+
+.demo-modal.is-ready .demo-modal-spinner,
+.demo-modal.is-error .demo-modal-spinner { display: none; }
+
+.demo-modal.is-error .demo-modal-stage::after {
+  content: "Demo video could not be loaded. Use “Open in new tab”.";
+  padding: 24px;
+  text-align: center;
+  font: 500 0.85rem Inter, system-ui, sans-serif;
+  color: #d9c8ff;
+  line-height: 1.5;
+}
+
+@keyframes demo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .demo-modal-content { width: 100%; padding: 12px; border-radius: 16px; }
+  .demo-modal-stage img { max-height: 68vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-modal,
+  .demo-modal-content { transition: none; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1023px) {
   #projects {

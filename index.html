@@ -55,7 +55,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=204">
+  <link rel="stylesheet" href="style.css?v=205">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -761,6 +761,23 @@
       </div>
     </div>
   </div>
+
+  <!-- Project Demo Video Modal -->
+  <div id="demoModal" class="demo-modal" role="dialog" aria-modal="true" aria-label="Project demo video">
+    <div class="demo-modal-content">
+      <div class="demo-modal-head">
+        <span class="demo-modal-title" id="demoModalTitle">Project Demo</span>
+        <div class="demo-modal-tools">
+          <a class="demo-modal-external" id="demoModalExternal" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open demo video in a new tab" title="Open in new tab"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <button class="demo-modal-close" id="demoModalClose" type="button" aria-label="Close demo video"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <div class="demo-modal-stage">
+        <div class="demo-modal-spinner" aria-hidden="true"></div>
+        <img id="demoModalMedia" src="" alt="Project demo" />
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Contact Section -->
@@ -945,7 +962,7 @@
 <script src="vendor/lottie.min.js" defer></script>
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=105" defer></script>
+<script src="script.js?v=106" defer></script>
 <!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
 <script>
 (function(){
