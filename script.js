@@ -1221,6 +1221,7 @@ window.addEventListener('load', function() {
       cls: "PortfolioWebsite",
       repo: "SK-Ismail-Portfolio",
       image: "images/portfolio cover image.png",
+      coverRatio: "1918 / 826",
       live: "https://sk-ismail-portfolio.onrender.com/",
       tools: ["html5","css3","javascript","nodejs","express","mongodb","githubactions"],
       category: "Web Development",
@@ -1416,7 +1417,7 @@ window.addEventListener('load', function() {
           </header>
           <div class="card-body">
             <div class="media">
-              <figure class="cover">
+              <figure class="cover"${p.coverRatio ? ` style="aspect-ratio:${esc(p.coverRatio)}"` : ''}>
                 ${cover(p)}
               </figure>
               <div class="tech-stack">
