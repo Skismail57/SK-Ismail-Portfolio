@@ -9456,9 +9456,11 @@ section[id] h2[tabindex="-1"]:focus,
   flex-direction: column;
   min-width: 0;
   width: 100%;
-  /* Reference card is `max-w-2xl` (672px). Our card also carries a 16:9
-     cover, so we widen it enough to give the screenshot room to stay legible. */
-  max-width: 980px;
+  /* Compact card: 880px is the narrowest width at which the description still
+     wraps into few enough lines to keep the card short. Narrower than this and
+     the code column squeezes the paragraph into more lines, making the card
+     taller than it is wide — the opposite of the compact panel we want. */
+  max-width: 880px;
   margin: 0 auto;
 }
 
@@ -9582,7 +9584,10 @@ section[id] h2[tabindex="-1"]:focus,
 /* ---------- body: cover image + code ---------- */
 #projects .card-body {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important;
+  /* Equal columns: the cover screenshots are landscape-to-ultra-wide, so the
+     media column needs the same share as the description to fill without a
+     dark band and to give the code panel a comfortable line length. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   /* the single row takes the whole remaining card height, and `minmax(0, 1fr)`
      lets it shrink so the code panel — not the buttons — gives way when a card
      has less room than its content would like */
@@ -9609,17 +9614,19 @@ section[id] h2[tabindex="-1"]:focus,
   min-height: 0;
 }
 
-/* The cover keeps a true 16:9 box (matches the source screenshots, so nothing is
-   cropped) and takes its WIDTH from the column while its HEIGHT follows the
-   aspect ratio. Giving it a definite height here (as before) made the width
-   derive from the height and overflow the column, sliding under the code panel. */
+/* The cover takes its WIDTH from the column while its HEIGHT follows the
+   aspect ratio. `16 / 9` is only the fallback for cards without a per-card
+   ratio; a card with a cropped master (e.g. the 1783×826 portfolio cover) sets
+   its own `aspect-ratio` inline, so nothing is cropped and no dark band shows.
+   Giving it a definite height here (as before) made the width derive from the
+   height and overflow the column, sliding under the code panel. */
 #projects .cover {
   position: relative;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  /* `--cover-w` is the widest a 16:9 box can be without eating the room the
-     buttons need; JS keeps it at 100% whenever the card has space to spare */
+  /* `--cover-w` is `100%` whenever the card has room; JS narrows it only when a
+     short card cannot fit the cover at full width. */
   max-width: var(--cover-w);
   align-self: center;
   border-radius: 12px;

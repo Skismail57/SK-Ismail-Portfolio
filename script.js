@@ -1221,7 +1221,7 @@ window.addEventListener('load', function() {
       cls: "PortfolioWebsite",
       repo: "SK-Ismail-Portfolio",
       image: "images/portfolio cover image.png",
-      coverRatio: "1918 / 826",
+      coverRatio: "1783 / 826",
       live: "https://sk-ismail-portfolio.onrender.com/",
       tools: ["html5","css3","javascript","nodejs","express","mongodb","githubactions"],
       category: "Web Development",
@@ -1588,7 +1588,12 @@ window.addEventListener('load', function() {
 
       // Natural, unclamped sizes — these must be read before any shared height is
       // applied, otherwise the second measurement would describe the clamped card.
+      // The cover's own width/height at rest give its true aspect ratio (the
+      // cropped portfolio master is 1783×826, not 16:9), so the width cap below
+      // can be derived from the real ratio instead of a hard-coded 16/9.
+      const coverNaturalW = cover.offsetWidth;
       const coverNaturalH = cover.offsetHeight;
+      const coverRatio = coverNaturalH > 0 ? coverNaturalW / coverNaturalH : 16 / 9;
       const codeNaturalH = code.scrollHeight;
 
       const chrome = headerH + padV + mediaExtra + (stacked ? gap : 0) + actionsBlock;
@@ -1625,7 +1630,12 @@ window.addEventListener('load', function() {
         const rowH = cardH - headerH - padV - mediaExtra;
         coverH = Math.min(coverNaturalH, Math.max(COVER_FLOOR, rowH));
       }
-      projectsSection.style.setProperty("--cover-w", Math.max(160, Math.floor(coverH * 16 / 9)) + "px");
+      /* When the card has room, let the cover fill its whole column (`100%`) so a
+         wide screenshot never leaves a dark band beside it. Only when the shared
+         height is shorter than the cover's natural height do we cap the width —
+         and that cap uses the cover's real ratio, not a hard-coded 16:9. */
+      projectsSection.style.setProperty("--cover-w",
+        coverH < coverNaturalH ? Math.max(160, Math.floor(coverH * coverRatio)) + "px" : "100%");
     };
     fitStickyCards();
     window.addEventListener("resize", fitStickyCards);
