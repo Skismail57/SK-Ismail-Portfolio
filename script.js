@@ -81,72 +81,13 @@ function toggleMenu(force) {
   window.addEventListener('scroll', update, { passive: true });
 })();
 
-// ===== Background-video capability gate =====
-// Decoding a full-viewport background video is the most expensive thing this page
-// asks of the GPU: the hero clip is 4K (3840x2160) and the Tech-Stack clip is
-// 2560px wide, both decoded and composited every frame. On a machine with
-// integrated graphics that saturates the GPU and drags the whole page down to
-// single-digit fps — measured 9.9 fps mid-page with video vs 41.2 fps with it gone.
-//
-// So every decorative background video (hero, About, Tech-Stack) is shown only on
-// devices with clear headroom. All of the following must hold, and a signal that
-// is missing never counts as "capable":
-//   - a multi-core CPU (>=2 cores);
-//   - the GPU is hardware-accelerated (only software/fallback renderers, which
-//     have no video decode hardware at all, are rejected — integrated GPUs such
-//     as Intel UHD/HD are allowed through so the backgrounds show on typical
-//     laptops);
-//   - no Data-Saver and no slow connection.
-// prefers-reduced-motion is deliberately NOT part of the gate: a muted, looped
-// background is not the kind of motion that setting exists to suppress, and
-// treating it as "incapable" silently blanked the hero on machines that merely
-// had the OS animation setting off.
-// The ?video=on / ?video=off query flag forces the decision for testing.
-// CSS hides the clips unless <html> carries .video-capable.
-var videoCapable = (function backgroundVideoGate() {
-  const flag = (location.search.match(/[?&]video=([^&]*)/) || [])[1];
-  if (flag === 'on' || flag === 'off') {
-    const forced = flag === 'on';
-    document.documentElement.classList.toggle('video-capable', forced);
-    return forced;
-  }
-
-  // Low-power GPU probe. Reads the WebGL renderer string (the only reliable way
-  // to spot integrated graphics — core count and RAM do not distinguish them) and
-  // frees the throwaway context immediately so it cannot count against the page.
-  // Unknown/undetectable GPUs are NOT punished: the numeric gate still applies.
-  function weakGPU() {
-    try {
-      const canvas = document.createElement('canvas');
-      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-      if (!gl) return true; // no hardware WebGL at all
-      const ext = gl.getExtension('WEBGL_debug_renderer_info');
-      const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
-      const lose = gl.getExtension('WEBGL_lose_context');
-      if (lose) lose.loseContext();
-      if (!renderer) return false; // could not read it — don't punish
-      // Only software/fallback renderers are rejected: they cannot decode video
-      // in hardware at all. Integrated GPUs (incl. Intel UHD/HD) are allowed.
-      return /swiftshader|basic render|llvmpipe|software/i.test(renderer);
-    } catch (e) {
-      return false;
-    }
-  }
-
-  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
-  const cores = navigator.hardwareConcurrency || 0;
-  const saveData = conn.saveData === true;
-  const slowNetwork = /(^|-)2g$/.test(conn.effectiveType || '');
-
-  // 2 cores clears every phone the site supports: the mobile re-encode is 720p
-  // and the 4K master is only ever selected at >=1024px wide, i.e. desktop-class
-  // hardware. Devices that report nothing still fail, as before.
-  const headroom = !saveData && !slowNetwork && cores >= 2;
-  const capable = headroom && !weakGPU();
-
-  document.documentElement.classList.toggle('video-capable', capable);
-  return capable;
-})();
+// ===== Decorative background videos are always shown =====
+// The hero, About and Tech-Stack clips used to sit behind a capability gate that
+// hid them on devices with no GPU headroom, because decoding a full-viewport clip
+// could drag integrated graphics to single-digit fps. They are now shown on every
+// device by choice. The cost stays bounded without hiding them: each clip has a
+// 1280-wide phone re-encode, is fetched lazily and is played only while its
+// section is on screen (see lazyBackgroundVideos below).
 
 // ===== Lazy background videos =====
 // The About (encryption) and Tech-Stack (cards) background videos are decorative.
@@ -160,16 +101,6 @@ var videoCapable = (function backgroundVideoGate() {
 (function lazyBackgroundVideos() {
   const videos = Array.prototype.slice.call(document.querySelectorAll('.bg-defer-video'));
   if (!videos.length) return;
-
-  // Weak device: decorative clips are never fetched or decoded at all. Their
-  // <source> elements are removed so the browser has nothing to start on, and
-  // the observers below are never created.
-  if (!videoCapable) {
-    videos.forEach(function (video) {
-      video.querySelectorAll('source').forEach(function (source) { source.remove(); });
-    });
-    return;
-  }
 
   // Touch devices take the conservative path: their decode does not begin until
   // the scroll gesture has settled (see below).
@@ -261,11 +192,6 @@ var videoCapable = (function backgroundVideoGate() {
 // layer for the whole page, which is what makes everything below the fold crawl
 // on weaker machines. It is only ever seen inside the hero, so it is fetched on
 // arrival and paused whenever the hero scrolls out of view.
-//
-// The hero is deliberately NOT behind the capability gate. It was always-on
-// before the hero rework, it is only 757 KB, and gating it blanked the hero on
-// machines whose WebGL reports a software renderer even though they play the
-// clip fine. The heavier About and Tech-Stack loops stay gated.
 (function heroVideoVisibility() {
   const hero = document.getElementById('home');
   const video = hero && hero.querySelector('video.hero-galaxy');

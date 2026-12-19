@@ -3214,18 +3214,6 @@ body.dark-mode .service-card {
     object-fit: cover;
 }
 
-/* Background-video capability gate (set in script.js).
-   The About encryption loop and the Tech-Stack cards loop stay hidden unless
-   <html> carries `.video-capable`, which the capability gate adds only on devices
-   with clear GPU/CPU headroom (the cards loop measured 9.9 fps mid-page versus
-   41.2 fps with it gone, on integrated graphics).
-   The hero black hole is deliberately NOT listed here: it was always-on before
-   the hero rework and is only 757 KB, so it renders on every device — a software
-   WebGL renderer says nothing about a machine's ability to decode the clip. */
-html:not(.video-capable) .bg-defer-video {
-    display: none !important;
-}
-
 /* ===== CONTACT SECTION - MODERN ANIMATED DESIGN ===== */
 .contact-section {
   background: linear-gradient(135deg, rgba(26, 10, 46, 0.9) 0%, rgba(45, 27, 78, 0.9) 100%);
@@ -8779,16 +8767,6 @@ img {
     padding-left: 8px;
     padding-right: 8px;
   }
-
-  /* Mobile performance: drop the decorative About background video, and the
-     Tech-Stack cards video only on phones that fail the capability gate.
-     The hero black-hole video is kept (it is part of the hero design).
-     Phones that pass the gate get `html.video-capable` (set in script.js), so
-     the Tech-Stack video is restored there instead of being blanket-hidden. */
-  .about-encryption video,
-  html:not(.video-capable) .skills-cards-video video {
-    display: none !important;
-  }
 }
 
 /* =====================================================
@@ -12370,23 +12348,6 @@ section[id] h2[tabindex="-1"]:focus,
   #projects .chip { width: 44px; height: 44px; }
   #projects .chip img { width: 26px; height: 26px; }
   #projects .actions { flex-direction: row; }
-}
-
-/* ==========================================================================
-   TECH STACK — background video on phones
-   An older "mobile performance" rule hid it below 768px. This shows it again.
-   The video is centred behind the icons (like the globe on desktop) and kept at
-   a sensible size so a tall phone section doesn't zoom it in. Desktop untouched.
-   ========================================================================== */
-@media (max-width: 767px) {
-  /* Phones: the decorative cards video is shown only on capable devices.
-     script.js adds .video-capable to <html> when the device reports >=2 CPU
-     cores, a hardware-accelerated GPU and no Data-Saver / 2G link (or the URL
-     asks for ?video=on). Weaker phones keep the old behaviour — no video —
-     because decoding it full-screen froze Android to a black screen during
-     scroll. */
-  html:not(.video-capable) #tech-stack .skills-cards-video { display: none !important; }
-  html:not(.video-capable) #tech-stack .skills-cards-video video { display: none !important; }
 }
 
 /* ==========================================================================
