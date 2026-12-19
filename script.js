@@ -259,26 +259,20 @@ var videoCapable = (function backgroundVideoGate() {
 // ===== Hero video keeps its cost only while the hero is on screen =====
 // blackhole.webm is a 4K clip. Left playing it forces a full-viewport 4K video
 // layer for the whole page, which is what makes everything below the fold crawl
-// on weaker machines. It is only ever seen inside the hero, so:
-//   - on a device that fails the capability gate it is never fetched or played
-//     at all (its <source> elements are dropped, so nothing can start a download);
-//   - on a capable device it plays only while the hero is on screen.
+// on weaker machines. It is only ever seen inside the hero, so it is fetched on
+// arrival and paused whenever the hero scrolls out of view.
+//
+// The hero is deliberately NOT behind the capability gate. It was always-on
+// before the hero rework, it is only 757 KB, and gating it blanked the hero on
+// machines whose WebGL reports a software renderer even though they play the
+// clip fine. The heavier About and Tech-Stack loops stay gated.
 (function heroVideoVisibility() {
   const hero = document.getElementById('home');
   const video = hero && hero.querySelector('video.hero-galaxy');
   if (!hero || !video) return;
 
-  if (!videoCapable) {
-    video.removeAttribute('autoplay');
-    video.querySelectorAll('source').forEach(function (source) { source.remove(); });
-    try { video.load(); } catch (e) { /* ignore */ }
-    video.style.display = 'none';
-    return;
-  }
-
-  // Capable device: fetch the clip now and play it (the hero video markup ships
-  // with preload="none" and no autoplay, so this is the first thing that starts
-  // the download — nothing is fetched on a device that fails the gate).
+  // The markup ships with preload="none" and no autoplay, so this is what starts
+  // the download and the first play.
   video.preload = 'auto';
 
   if (!('IntersectionObserver' in window)) {

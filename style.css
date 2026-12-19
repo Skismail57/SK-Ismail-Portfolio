@@ -3215,13 +3215,13 @@ body.dark-mode .service-card {
 }
 
 /* Background-video capability gate (set in script.js).
-   All decorative background clips — the 4K hero black hole, the About encryption
-   loop and the Tech-Stack cards loop — stay hidden unless <html> carries
-   `.video-capable`, which the capability gate adds only on devices with clear
-   GPU/CPU headroom. This applies at every width (the earlier rule only covered
-   phones), and also before/without JS, so a weak machine never renders a video
-   layer at all. */
-html:not(.video-capable) .hero-galaxy,
+   The About encryption loop and the Tech-Stack cards loop stay hidden unless
+   <html> carries `.video-capable`, which the capability gate adds only on devices
+   with clear GPU/CPU headroom (the cards loop measured 9.9 fps mid-page versus
+   41.2 fps with it gone, on integrated graphics).
+   The hero black hole is deliberately NOT listed here: it was always-on before
+   the hero rework and is only 757 KB, so it renders on every device — a software
+   WebGL renderer says nothing about a machine's ability to decode the clip. */
 html:not(.video-capable) .bg-defer-video {
     display: none !important;
 }
