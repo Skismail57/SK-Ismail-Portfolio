@@ -91,12 +91,16 @@ function toggleMenu(force) {
 // So every decorative background video (hero, About, Tech-Stack) is shown only on
 // devices with clear headroom. All of the following must hold, and a signal that
 // is missing never counts as "capable":
-//   - a multi-core CPU (>=4 cores);
+//   - a multi-core CPU (>=2 cores);
 //   - the GPU is hardware-accelerated (only software/fallback renderers, which
 //     have no video decode hardware at all, are rejected — integrated GPUs such
 //     as Intel UHD/HD are allowed through so the backgrounds show on typical
 //     laptops);
-//   - no Data-Saver, no slow connection, no prefers-reduced-motion.
+//   - no Data-Saver and no slow connection.
+// prefers-reduced-motion is deliberately NOT part of the gate: a muted, looped
+// background is not the kind of motion that setting exists to suppress, and
+// treating it as "incapable" silently blanked the hero on machines that merely
+// had the OS animation setting off.
 // The ?video=on / ?video=off query flag forces the decision for testing.
 // CSS hides the clips unless <html> carries .video-capable.
 var videoCapable = (function backgroundVideoGate() {
@@ -133,9 +137,11 @@ var videoCapable = (function backgroundVideoGate() {
   const cores = navigator.hardwareConcurrency || 0;
   const saveData = conn.saveData === true;
   const slowNetwork = /(^|-)2g$/.test(conn.effectiveType || '');
-  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const headroom = !saveData && !slowNetwork && !reduceMotion && cores >= 4;
+  // 2 cores clears every phone the site supports: the mobile re-encode is 720p
+  // and the 4K master is only ever selected at >=1024px wide, i.e. desktop-class
+  // hardware. Devices that report nothing still fail, as before.
+  const headroom = !saveData && !slowNetwork && cores >= 2;
   const capable = headroom && !weakGPU();
 
   document.documentElement.classList.toggle('video-capable', capable);

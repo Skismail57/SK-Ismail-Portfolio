@@ -12380,10 +12380,11 @@ section[id] h2[tabindex="-1"]:focus,
    ========================================================================== */
 @media (max-width: 767px) {
   /* Phones: the decorative cards video is shown only on capable devices.
-     script.js adds .video-capable to <html> when the device reports >=4 GB RAM
-     and >=6 CPU cores (or the URL asks for ?video=on). Weaker phones keep the
-     old behaviour — no video — because decoding it full-screen froze Android
-     to a black screen during scroll. */
+     script.js adds .video-capable to <html> when the device reports >=2 CPU
+     cores, a hardware-accelerated GPU and no Data-Saver / 2G link (or the URL
+     asks for ?video=on). Weaker phones keep the old behaviour — no video —
+     because decoding it full-screen froze Android to a black screen during
+     scroll. */
   html:not(.video-capable) #tech-stack .skills-cards-video { display: none !important; }
   html:not(.video-capable) #tech-stack .skills-cards-video video { display: none !important; }
 }
