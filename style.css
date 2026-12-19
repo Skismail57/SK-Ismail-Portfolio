@@ -10078,20 +10078,6 @@ section[id] h2[tabindex="-1"]:focus,
   }
 }
 
-/* Below this width a side-by-side split leaves the description column too
-   narrow (the text would span well over a dozen lines), so stack the cover
-   above a full-width info panel instead. */
-@media (max-width: 1120px) {
-  #projects .card-body {
-    grid-template-columns: 1fr;
-    /* cover row on top, then the info panel takes — and can give back — the rest */
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 20px;
-    align-items: stretch;
-  }
-  #projects .cover { max-width: min(var(--cover-w), 640px); }
-}
-
 @media (max-width: 800px) {
   #projects {
     --header-h: 50px;
@@ -12128,14 +12114,6 @@ section[id] h2[tabindex="-1"]:focus,
   .about-text p { text-align: left !important; }
 }
 
-/* ---- 3. PROJECTS: stack cover above description, natural height -------- */
-@media (max-width: 1120px) {
-  #projects .card-body {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto minmax(0, 1fr) !important;
-    gap: 20px;
-  }
-}
 @media (max-width: 800px) {
   #projects .card-wrap {
     position: static !important;
@@ -12232,12 +12210,16 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 /* ==========================================================================
-   PROJECTS — phone & tablet STICKY STACK (same scroll animation as desktop).
-   Desktop (>1023px) is untouched.
+   PROJECTS — phone STICKY STACK (same scroll animation as desktop).
+   The full side-by-side IDE card (cover left, code right) is the reference
+   layout and stays in place down to 900px, so every laptop window — including
+   a 960px half-screen snap and the 1024–1120px range — shows the compact card
+   instead of a tall cover-over-code block. Only below 900px does the single
+   description column get too narrow, so only then swap in this stacked card.
    ========================================================================== */
 #projects .chip.chip-more { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
   #projects { --hh: 34px; --top0: 72px; }
 
   /* each card pins a little lower than the previous one, so earlier cards
@@ -12347,8 +12329,8 @@ section[id] h2[tabindex="-1"]:focus,
   #projects .chip img { width: 22px; height: 22px; }
 }
 
-/* wider tablets: a little more breathing room */
-@media (min-width: 640px) and (max-width: 1023px) {
+/* wider tablets: a little more breathing room (stacked card lives ≤900px) */
+@media (min-width: 640px) and (max-width: 900px) {
   #projects .card-body { padding: 14px 20px 20px !important; }
   #projects .chip { width: 44px; height: 44px; }
   #projects .chip img { width: 26px; height: 26px; }
