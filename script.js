@@ -1196,7 +1196,8 @@ window.addEventListener('load', function() {
     jupyter: "Jupyter Notebook", matplotlib: "Matplotlib", react: "React", nextjs: "Next.js",
     nodejs: "Node.js", express: "Express.js", mongodb: "MongoDB", jwt: "JWT", django: "Django",
     postgresql: "PostgreSQL", celery: "Celery", solidity: "Solidity", ethereum: "Ethereum",
-    web3js: "Web3.js", html5: "HTML5", css3: "CSS3", sqlite: "SQLite", docker: "Docker",
+    web3js: "Web3.js", html5: "HTML5", css3: "CSS3", javascript: "JavaScript",
+    sqlite: "SQLite", docker: "Docker",
     java: "Java", spring: "Spring Boot", typescript: "TypeScript", tailwindcss: "Tailwind CSS",
     mysql: "MySQL", redis: "Redis", elasticsearch: "Elasticsearch", kubernetes: "Kubernetes",
     aws: "AWS", fastapi: "FastAPI", streamlit: "Streamlit", plotly: "Plotly",
@@ -1215,6 +1216,16 @@ window.addEventListener('load', function() {
   };
 
   const projects = [
+    {
+      title: "Developer Portfolio – S K Ismail",
+      cls: "PortfolioWebsite",
+      repo: "SK-Ismail-Portfolio",
+      image: "images/portfolio cover image.png",
+      live: "https://sk-ismail-portfolio.onrender.com/",
+      tools: ["html5","css3","javascript","nodejs","express","mongodb","githubactions"],
+      category: "Web Development",
+      desc: "A production-grade personal portfolio built from scratch with vanilla HTML5, CSS3 and JavaScript on the front end and a Node.js/Express API backed by MongoDB. It pairs a WebGL star-field, scroll-driven reveals and a flowing hero with a secure admin panel for live content management, a certificate gallery with lightbox, and a validated contact pipeline. Engineered for speed, accessibility and pixel-perfect responsiveness from 320px to 2560px."
+    },
     {
       title: "UPI Fraud Detection Using Machine Learning",
       cls: "UPIFraudDetector",
