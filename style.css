@@ -12389,6 +12389,77 @@ section[id] h2[tabindex="-1"]:focus,
   html:not(.video-capable) #tech-stack .skills-cards-video video { display: none !important; }
 }
 
+/* ==========================================================================
+   TECH STACK — icon grid below the desktop breakpoint
+   --------------------------------------------------------------------------
+   The desktop layout is a fixed "pyramid": 90px tiles with a per-row max-width
+   so each row steps in. That only fits from ~1024px up. Narrower than that the
+   rows wrap raggedly — the 9-icon row splits 7 + 2, rows end on a lone orphaned
+   icon, and the pyramid shape collapses (measured at 320-430px and 820-900px).
+   Below 1024px we therefore swap the five rows for one fluid grid where every
+   tile is the same size. The column counts are exact divisors of the 35 icons
+   (5 x 7 and 7 x 5) so every line is completely full at every width — no
+   orphans, nothing ragged. Desktop (>=1024px) is untouched.
+   ========================================================================== */
+@media (max-width: 479px) {
+  .skills-grid-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(9px, 2.6vw, 13px);
+    padding: 8px 4px;
+  }
+
+  .skill-icon-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-width: 62px;
+    margin: 0 auto;
+  }
+
+  .skill-icon-box img {
+    width: 66%;
+    height: 66%;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 1023px) {
+  .skills-grid-container {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 18px);
+    max-width: 660px;
+    padding: 10px 4px;
+  }
+
+  .skill-icon-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-width: 76px;
+    margin: 0 auto;
+  }
+
+  .skill-icon-box img {
+    width: 66%;
+    height: 66%;
+  }
+}
+
+/* display:contents removes the row boxes entirely, so their tiles join the
+   single grid above. Set on the :nth-child selectors too so the desktop
+   per-row max-width caps (and their !important mobile override) can't apply. */
+@media (max-width: 1023px) {
+  .skills-row,
+  .skills-row:nth-child(1),
+  .skills-row:nth-child(2),
+  .skills-row:nth-child(3),
+  .skills-row:nth-child(4),
+  .skills-row:nth-child(5) {
+    display: contents;
+  }
+}
+
 /* Reference-matched technical skills: glossy blue and chrome icon artwork. */
 #services {
   padding: 86px clamp(20px, 5vw, 72px);
