@@ -26,6 +26,7 @@
     "nodemailer": "^10.6.3"
   },
   "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
     "nodemon": "^3.0.1",
     "sharp": "^0.35.5"
   },
@@ -39,5 +40,17 @@
     "express"
   ],
   "author": "S K Ismail",
-  "license": "MIT"
+  "license": "MIT",
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skismail57/SK-Ismail-Portfolio.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Skismail57/SK-Ismail-Portfolio/issues"
+  },
+  "homepage": "https://github.com/Skismail57/SK-Ismail-Portfolio#readme"
 }
