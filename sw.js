@@ -10,7 +10,7 @@
    It never touches the API, the admin panel or cross-origin requests, and it never changes
    how redirects work (the original request is passed straight to fetch). */
 
-const CACHE = 'sk-ismail-v2';                 // bump when the unplugged files change
+const CACHE = 'sk-ismail-v3';                 // bump when the unplugged files change
 const OFFLINE_URL = '/index.html';            // cached portfolio home (offline copy)
 
 const UNPLUGGED_DIR = '/unplugged/';          // folder that holds index.html, style.css, script.js, fonts/

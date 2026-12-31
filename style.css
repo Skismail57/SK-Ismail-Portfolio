@@ -40,7 +40,10 @@ picture { display: contents; }
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  /* Above the hero black-hole video (.hero-galaxy is z-index: 1) so the stars
+     keep turning OVER the black hole, exactly like the reference
+     (video z-[-20] < StarsCanvas z-[-10]). Below the section/nav content. */
+  z-index: 2;
   display: block;
   pointer-events: none;
 }
@@ -1023,20 +1026,14 @@ body.dark-mode .theme-toggle {
   }
 }
 
-/* ===== HERO FLIP INTRO (ported from the flip-hero demo) =====
+/* ===== HERO SLIDE INTRO (reference: slideInFromLeft) =====
    Each letter is its own <span> (.ch) wrapped in a non-breaking word <span> (.w)
-   so a word can never break mid-way. Only opacity/transform animate, so the
-   intro stays on the compositor. JS builds the spans and, once the intro has
-   settled, clears the animation to release the GPU layers. The preloader starts
-   the intro only after it has finished (see .startHeroIntro in script.js). */
-.hero-text-container .hero-greeting,
-.hero-text-container .hero-name,
-.hero-text-container .hero-role-prefix {
-  perspective: 600px;
-}
-
-/* The prefix is an inline span by default and perspective only takes effect on
-   a block-level (atomic inline) box, so promote it to inline-block. */
+   so a word can never break mid-way. Every letter starts a little to the LEFT
+   and slides right into place; the per-letter stagger (--i) makes the line read
+   left → right, matching the reference's slideInFromLeft. Only opacity/transform
+   animate, so the intro stays on the compositor. JS builds the spans and, once
+   the intro has settled, clears the animation to release the GPU layers. The
+   preloader starts the intro only after it has finished (.startHeroIntro). */
 .hero-text-container .hero-role-prefix {
   display: inline-block;
 }
@@ -1046,7 +1043,6 @@ body.dark-mode .theme-toggle {
 .hero-role-prefix .w {
   display: inline-block;
   white-space: nowrap;
-  transform-style: preserve-3d;
 }
 
 .hero-greeting .ch,
@@ -1054,15 +1050,14 @@ body.dark-mode .theme-toggle {
 .hero-role-prefix .ch {
   display: inline-block;
   opacity: 0;
-  transform-origin: 50% 100%;
-  animation: heroFlip 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: heroSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: calc(var(--i) * 38ms);
 }
 
-@keyframes heroFlip {
+@keyframes heroSlideIn {
   from {
     opacity: 0;
-    transform: rotateX(-90deg) translateY(20px);
+    transform: translateX(-46px);
   }
   to {
     opacity: 1;
@@ -1070,25 +1065,25 @@ body.dark-mode .theme-toggle {
   }
 }
 
-/* Paragraph fades in word by word, starting around 1.1s */
+/* Paragraph slides in word by word from the left, starting around 1.1s */
 .hero-text-container .hero-description .dw {
   display: inline-block;
   opacity: 0;
-  animation: heroFade 0.6s ease forwards;
+  animation: heroFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: calc(1.1s + var(--j) * 28ms);
 }
 
-/* Buttons fade in last, around 2s */
+/* Buttons slide in last, around 2s */
 .hero-text-container .hero-buttons {
   opacity: 0;
-  animation: heroFade 0.7s ease forwards;
+  animation: heroFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: 2s;
 }
 
 @keyframes heroFade {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(-34px);
   }
   to {
     opacity: 1;
@@ -1096,13 +1091,14 @@ body.dark-mode .theme-toggle {
   }
 }
 
-/* No motion: show every line immediately, no flip, no per-word fade. */
+/* No motion: show every line immediately, no slide, no per-word fade. */
 @media (prefers-reduced-motion: reduce) {
   .hero-greeting .ch,
   .hero-name .ch,
   .hero-role-prefix .ch,
   .hero-description .dw,
-  .hero-text-container .hero-buttons {
+  .hero-text-container .hero-buttons,
+  .hero-bg-image img {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
@@ -1294,7 +1290,7 @@ body:not(.dark-mode) .hero {
   position: relative;
   /* Keep the hero OUT of the lifted (z-index: 21) section stacking context so the
      black-hole video (z-index: 1) stays UNDER the star-field and the stars keep
-     rotating over the black hole — exactly like the reference (video z-[1] < stars z-[20]).
+     rotating over the black hole — exactly like the reference (video z-[1] < stars z-[2]).
      Any hero copy would need its own z-index >= 21 (see .hero-container below). */
   z-index: auto;
   overflow: hidden;
@@ -1331,7 +1327,7 @@ body:not(.dark-mode) .hero {
 /* Two-column container */
 .hero-container {
   position: relative;
-  z-index: 21; /* above the fixed galaxy star-field (z-index: 20) */
+  z-index: 21; /* above the fixed galaxy star-field (z-index: 2) */
   width: 100%;
   max-width: 100%;
   display: flex;
@@ -2029,6 +2025,31 @@ nav .logo i {
   max-width: 100%;
   object-fit: contain;
   object-position: right center;
+}
+
+/* ----- Hero: background image entrance (reference slideInFromRight) -----
+   The artwork slides in from the RIGHT once the loader hands the page over
+   (body.site-in), so the hero image enters after the copy, exactly like the
+   reference. While the loader owns the screen (html.pl-lock) it is held back off
+   the right edge; with JS off there is no pl-lock, so it simply shows. */
+html.pl-lock .hero-bg-image img {
+  opacity: 0;
+  transform: translateX(170px);
+}
+
+body.site-in .hero-bg-image img {
+  animation: heroImgIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@keyframes heroImgIn {
+  from {
+    opacity: 0;
+    transform: translateX(170px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* About encryption lock removed to avoid conflict with the perfected version at the end of file */
@@ -3212,6 +3233,14 @@ body.dark-mode .service-card {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* The Technical Skills section (#services) reuses the same decorative video, but
+   drops it one level (z-index 0) so its section header (z-index 2) and card grid
+   (z-index 1) are always painted above it, regardless of source order. Scoped to
+   #services so the Tech-Stack card background is left exactly as it was. */
+#services > .skills-cards-video {
+    z-index: 0;
 }
 
 /* ===== CONTACT SECTION - MODERN ANIMATED DESIGN ===== */

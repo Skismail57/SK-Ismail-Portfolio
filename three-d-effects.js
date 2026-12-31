@@ -110,8 +110,14 @@
       bindTilt(el, { max: 14, scale: 1.02 });
     }
 
-    el.addEventListener('animationend', enable, { once: true });
-    window.setTimeout(enable, 2600); // safety net if the event is missed
+    // Arm only after the loader has gone: a timer started at page load fires
+    // while the loader is still up and cancels the slide-in before it is seen.
+    function arm() {
+      el.addEventListener('animationend', enable, { once: true });
+      window.setTimeout(enable, 2000); // safety net if the event is missed
+    }
+    if (document.body.classList.contains('site-in')) arm();
+    else document.addEventListener('preloader:done', arm, { once: true });
   }
 
   /* ---------------------------------------------------------
