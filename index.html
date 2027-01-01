@@ -477,14 +477,18 @@
        screen — the same treatment the Tech-Stack cards video gets; see
        lazyBackgroundVideos in script.js.
 
-       Spacecraft.mp4 is already web-ready: 1280x720, 30 fps, no audio track and
-       a faststart box layout (moov before mdat), so it starts as soon as it is
-       loaded and one file serves every device. The clip stays dark throughout —
-       a deep purple/blue nebula with a drifting craft — so the six cards remain
-       legible at the 30% opacity the layer renders at. No re-encode required. -->
+       Universe.mp4 was re-encoded to VP9 WebM so the section stays light and
+       lag-free: desktops get a 1280x720 clip (~130 KB) and phones an 854x480
+       re-encode (~50 KB) — about a 92% cut versus the 1.67 MB source, with no
+       visible change at the 30% opacity this layer renders at. The original MP4
+       is kept as a fallback for browsers without VP9. There is no audio track,
+       and the clip stays dark throughout — a drifting purple/blue nebula — so
+       the six cards remain legible. -->
   <div class="skills-cards-video" aria-hidden="true">
     <video class="bg-defer-video" preload="none" playsinline loop muted>
-      <source src="videos/Spacecraft.mp4" type="video/mp4">
+      <source media="(max-width: 767px)" src="videos/universe-sm.webm" type="video/webm">
+      <source src="videos/universe.webm" type="video/webm">
+      <source src="videos/Universe.mp4" type="video/mp4">
     </video>
   </div>
 
