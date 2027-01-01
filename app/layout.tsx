@@ -270,15 +270,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             byte-for-byte the original implementation. script.js owns reveals,
             gallery, tooltips, the projects renderer and the shared scroll
             handler; three-d-effects.js owns the 3D tilt/glow layer;
-            contact-handler.js owns the form; preloader.js hands the page over
-            last (its `preloader:done` event is what starts the hero typing). */}
+            preloader.js hands the page over last (its `preloader:done` event is
+            what starts the hero typing). The contact form is a client component
+            (components/ContactSection.tsx) and no longer needs a /public script. */}
         <Script id="script" src="/script.js?v=117" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
         <Script id="three-d-effects" src="/three-d-effects.js?v=16" strategy="afterInteractive" />
         <Script id="three-scenes-idle-loader" strategy="afterInteractive">
           {THREE_SCENES_IDLE_LOADER}
         </Script>
-        <Script id="contact-handler" src="/contact-handler.js?v=5" strategy="afterInteractive" />
         <Script id="about-read-more" strategy="afterInteractive">
           {ABOUT_READ_MORE}
         </Script>

@@ -14,8 +14,8 @@ import FooterSection from '../components/FooterSection';
 // Qualification → Projects → Gallery → Contact → footer, then the two global
 // floating widgets (scroll-progress ring and back-to-top arrow). Every section
 // is a markup-only port; the galaxy layer lives in app/layout.tsx and the
-// behaviour scripts (script.js, three-d-effects.js, contact-handler.js) are
-// loaded from /public.
+// behaviour scripts (script.js, three-d-effects.js) are loaded from /public.
+// ContactSection is the one client component: it owns the contact form.
 export default function Page() {
   return (
     <>

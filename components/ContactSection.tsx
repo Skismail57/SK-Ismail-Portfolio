@@ -1,14 +1,101 @@
+'use client';
+
 /**
- * ContactSection — markup-only port of index.html:797–861.
+ * ContactSection — port of index.html:797–861.
  *
- * The form (validation, JSON POST to /api/contact and inline feedback) is wired
- * by contact-handler.js (loaded from /public), which looks up #contactForm /
- * #formMessage / button[type="submit"] / .btn-label / .send-icon — all kept
- * verbatim below. Image paths are rebased from the original `public/…` /
- * `images/…` literals to root-absolute URLs because Next serves /public at /.
+ * Markup is byte-for-byte identical (image paths rebased from `public/…` /
+ * `images/…` to root-absolute URLs because Next serves /public at /). The form
+ * behaviour is ported from contact-handler.js into handleSubmit below:
+ * client-side validation, JSON POST to /api/contact, the SENDING…/Send Message
+ * label swap, the paper-plane "fly away" gesture, window.__contactBurst() and
+ * the colour-coded inline feedback with a 5 s auto-clear.
  */
 
+import { useRef } from 'react';
+
 export default function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const messageRef = useRef<HTMLDivElement>(null);
+  const submitBtnRef = useRef<HTMLButtonElement>(null);
+  const submitLabelRef = useRef<HTMLSpanElement>(null);
+  const planeIconRef = useRef<HTMLImageElement>(null);
+
+  function setInline(text: string, color: string) {
+    const el = messageRef.current;
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = color || '';
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get('username') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    // Client-side validation. The form is `noValidate` so the message is ours,
+    // not the browser's default bubble.
+    const missing: string[] = [];
+    if (!name) missing.push('name');
+    if (!email) missing.push('email');
+    if (!message) missing.push('message');
+    if (missing.length) {
+      setInline('Please fill in your ' + missing.join(', ') + '.', '#ffd166');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setInline('Please enter a valid email address.', '#ffd166');
+      return;
+    }
+
+    const submitBtn = submitBtnRef.current;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabelRef.current) submitLabelRef.current.textContent = 'SENDING...';
+    setInline('Sending message…', '#bfe9ff');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: name, email, phone, message }),
+      });
+
+      const result = await response.json();
+
+      if (result && result.success) {
+        setInline('✓ Message sent! Thank you for contacting me.', '#34e2c4');
+        formRef.current?.reset();
+
+        // Fly the paper plane away as a "sent" gesture.
+        const planeIcon = planeIconRef.current;
+        if (planeIcon) {
+          planeIcon.classList.remove('fly-away');
+          void planeIcon.offsetWidth; // restart the animation if re-sent
+          planeIcon.classList.add('fly-away');
+          setTimeout(() => planeIcon.classList.remove('fly-away'), 1250);
+        }
+
+        // Release the 3D message particles from the send button.
+        const burst = (window as unknown as { __contactBurst?: () => void }).__contactBurst;
+        if (typeof burst === 'function') burst();
+
+        setTimeout(() => setInline('', ''), 5000);
+      } else {
+        const msg = (result && (result.message || result.error)) || 'Please try again.';
+        setInline('✗ ' + msg, '#ff8080');
+      }
+    } catch (error) {
+      setInline('✗ Error sending message. Please try again later.', '#ff8080');
+      console.error('Contact form error:', error);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabelRef.current) submitLabelRef.current.textContent = 'Send Message';
+    }
+  }
+
   return (
     <section id="contact" className="contact-section">
       <div className="contact-container">
@@ -74,7 +161,7 @@ export default function ContactSection() {
               <img className="heading-icon" src="/icons/social/headphone.webp" alt="" loading="lazy" decoding="async" />
               Contact us
             </h2>
-            <form className="contact-form" id="contactForm" noValidate>
+            <form className="contact-form" id="contactForm" ref={formRef} onSubmit={handleSubmit} noValidate>
               <div className="input-group">
                 <input type="text" id="username" name="username" required />
                 <label htmlFor="username">Username</label>
@@ -91,12 +178,12 @@ export default function ContactSection() {
                 <textarea id="message" name="message" rows={5} required></textarea>
                 <label htmlFor="message">Message</label>
               </div>
-              <button type="submit">
-                <img className="send-icon" src="/icons/social/paper-plane.webp" alt="" loading="lazy" decoding="async" />
-                <span className="btn-label">Send Message</span>
+              <button type="submit" ref={submitBtnRef}>
+                <img className="send-icon" ref={planeIconRef} src="/icons/social/paper-plane.webp" alt="" loading="lazy" decoding="async" />
+                <span className="btn-label" ref={submitLabelRef}>Send Message</span>
               </button>
             </form>
-            <div id="formMessage" style={{ marginTop: 20, textAlign: 'center', minHeight: 24 }}></div>
+            <div id="formMessage" ref={messageRef} style={{ marginTop: 20, textAlign: 'center', minHeight: 24 }}></div>
           </div>
         </div>
       </div>
