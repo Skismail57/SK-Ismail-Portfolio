@@ -16,7 +16,6 @@
   <!-- Preconnect for faster external resource loading -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://unpkg.com">
 
   <!-- SEO Meta Tags -->
   <title>S K Ismail | Full Stack Web Developer | Python Backend Developer</title>
@@ -55,7 +54,7 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=212">
+  <link rel="stylesheet" href="style.css?v=213">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
@@ -63,9 +62,6 @@
 
   <!-- Devicon for realistic tech icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-  <!-- AOS (Animate On Scroll) -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body class="dark-mode">
 
@@ -477,18 +473,17 @@
        screen — the same treatment the Tech-Stack cards video gets; see
        lazyBackgroundVideos in script.js.
 
-       Universe.mp4 was re-encoded to VP9 WebM so the section stays light and
-       lag-free: desktops get a 1280x720 clip (~130 KB) and phones an 854x480
-       re-encode (~50 KB) — about a 92% cut versus the 1.67 MB source, with no
-       visible change at the 30% opacity this layer renders at. The original MP4
-       is kept as a fallback for browsers without VP9. There is no audio track,
-       and the clip stays dark throughout — a drifting purple/blue nebula — so
+       "Earth Lights City" arrived as a 4K/30 fps clip (3840x2160, ~69 MB), far
+       too heavy to decode full-screen without lag. It was re-encoded to VP9
+       WebM, no audio: desktops get a 1280x720 clip and phones an 854x480
+       re-encode, so one file no longer serves (or stalls) every device. At the
+       30% opacity this layer renders at the two look the same as the source,
+       and the clip stays dark — glittering city lights on night-side Earth — so
        the six cards remain legible. -->
   <div class="skills-cards-video" aria-hidden="true">
     <video class="bg-defer-video" preload="none" playsinline loop muted>
-      <source media="(max-width: 767px)" src="videos/universe-sm.webm" type="video/webm">
-      <source src="videos/universe.webm" type="video/webm">
-      <source src="videos/Universe.mp4" type="video/mp4">
+      <source media="(max-width: 767px)" src="videos/earth-lights-sm.webm" type="video/webm">
+      <source src="videos/earth-lights.webm" type="video/webm">
     </video>
   </div>
 
@@ -975,7 +970,6 @@
 </a>
 
 <!-- Scripts -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 <!-- Lottie (vendored, canvas renderer) + the Experience/Qualification illustration
      data ("code" and "study"). All local so both sections keep working offline and
      over file://. The canvas build is used instead of the SVG build: the SVG
@@ -985,7 +979,7 @@
 <script src="vendor/lottie.min.js" defer></script>
 <script src="assets/lottie/study.js" defer></script>
 <script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=112" defer></script>
+<script src="script.js?v=113" defer></script>
 <!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
 <script>
 (function(){

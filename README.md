@@ -43,7 +43,7 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
   </tr>
 </table>
 
-<sub>Hand-written HTML/CSS/JavaScript — no framework. Three.js drives the WebGL scenes, Lottie the isometric illustrations, AOS the scroll reveals, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a hand-written service worker keeps the site working offline.</sub>
+<sub>Hand-written HTML/CSS/JavaScript — no framework. Three.js drives the WebGL scenes, Lottie the isometric illustrations, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a hand-written service worker keeps the site working offline.</sub>
 
 ### Backend
 
@@ -150,7 +150,6 @@ Fill in `.env` before starting. The admin account is only created when `DEFAULT_
 | HTML / CSS / JavaScript | The site itself. No framework — the whole page is hand-written, which keeps it small and makes the look entirely mine. |
 | Three.js | Draws the 3D WebGL layer: the galaxy star-field, the animated lock in the About section and the glowing card effects, all rendered by the graphics card. |
 | Lottie | Plays the small isometric illustrations next to Experience and Qualification. |
-| AOS | Fades blocks in as you scroll down the page. |
 | Font Awesome | The line icons used in buttons and headings. |
 | Node.js 24 | Runs the server-side code. |
 | Express 4 | The web server. It answers requests: give me the page, save this message, list my projects. |

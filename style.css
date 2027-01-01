@@ -11147,6 +11147,30 @@ section[id] h2[tabindex="-1"]:focus,
   display: flex;
 }
 
+/* ---------- Staggered entrance for the right-hand card columns ----------
+   The Experience and Qualification columns reveal one card after another as
+   each column scrolls into view. script.js tags the column with `.q-stagger`
+   (and, once it is on screen, `.q-stagger-in`); the hidden state below is
+   scoped to that class, so with JavaScript off — or for a visitor who asked for
+   reduced motion — the cards simply render as normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .q-list.q-stagger > .glow-container {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+    transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .q-list.q-stagger > .glow-container:nth-child(1) { transition-delay: 0.05s; }
+  .q-list.q-stagger > .glow-container:nth-child(2) { transition-delay: 0.17s; }
+  .q-list.q-stagger > .glow-container:nth-child(3) { transition-delay: 0.29s; }
+  .q-list.q-stagger > .glow-container:nth-child(4) { transition-delay: 0.41s; }
+  .q-list.q-stagger > .glow-container:nth-child(5) { transition-delay: 0.53s; }
+  .q-list.q-stagger.q-stagger-in > .glow-container {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ============================================================
    Reference "glow card" (app/css/card.scss)
    ============================================================ */

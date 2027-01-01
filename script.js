@@ -605,6 +605,43 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: [0, 0.05, 0.1, 0.15], rootMargin: '0px 0px -40px 0px' });
 
+// ===== Staggered card reveal (Experience and Qualification) =====
+// The right-hand card columns reveal one card after another as each column
+// scrolls into view. The hidden state lives in style.css under `.q-stagger`,
+// which is only added here — so with JavaScript off, or when the visitor asked
+// for reduced motion, the cards simply render as normal.
+(function staggerCardColumns() {
+  const lists = document.querySelectorAll('#experience .q-list, #qualification .q-list');
+  if (!lists.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  const pending = Array.prototype.slice.call(lists);
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('q-stagger-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  pending.forEach(function (list) {
+    list.classList.add('q-stagger');
+    observer.observe(list);
+  });
+
+  // Safety net: if the observer never fires (file:// quirks), reveal any column
+  // that is actually on screen so the cards can never stay hidden.
+  window.setTimeout(function () {
+    pending.forEach(function (list) {
+      if (list.classList.contains('q-stagger-in')) return;
+      const rect = list.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) list.classList.add('q-stagger-in');
+    });
+  }, 3000);
+})();
+
 // Projects section removed from here and moved to the end of file to ensure rendering.
 
 
