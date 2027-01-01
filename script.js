@@ -642,6 +642,44 @@ const revealObserver = new IntersectionObserver((entries) => {
   }, 3000);
 })();
 
+// ===== Staggered entrance for the technology skill icons (Tech Stack) =====
+// The icon grid eases its icons in one after another the first time it comes
+// into view (or straight away on load, when it is already on screen). The
+// hidden state lives in style.css under `.skills-stagger`, which is only added
+// here — so with JavaScript off, or when the visitor asked for reduced motion,
+// the icons simply render as normal.
+(function staggerSkillIcons() {
+  const grids = document.querySelectorAll('#tech-stack .skills-grid-container');
+  if (!grids.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  const pending = Array.prototype.slice.call(grids);
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('skills-stagger-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  pending.forEach(function (grid) {
+    grid.classList.add('skills-stagger');
+    observer.observe(grid);
+  });
+
+  // Safety net: if the observer never fires (file:// quirks), reveal any grid
+  // that is actually on screen so the icons can never stay hidden.
+  window.setTimeout(function () {
+    pending.forEach(function (grid) {
+      if (grid.classList.contains('skills-stagger-in')) return;
+      const rect = grid.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) grid.classList.add('skills-stagger-in');
+    });
+  }, 3000);
+})();
+
 // Projects section removed from here and moved to the end of file to ensure rendering.
 
 
@@ -1079,7 +1117,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSection = document.getElementById('about');
   if (aboutSection) aboutObserver.observe(aboutSection);
 
-  const animatable = document.querySelectorAll('section, .skill-card, .gallery-item, .skill-icon-box');
+  // Skill icons are driven by their own staggered entrance (staggerSkillIcons),
+  // so they are not part of the generic reveal set below.
+  const animatable = document.querySelectorAll('section, .skill-card, .gallery-item');
   animatable.forEach(el => revealObserver.observe(el));
 
   // Safety fallback for all reveals (especially for file:// protocol)

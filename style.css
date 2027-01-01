@@ -7740,8 +7740,12 @@ section.visible {
     transform: translateY(0) !important;
 }
 
-/* Individual card reveals */
-.skill-card, .project-box, .expertise-card, .gallery-item, .skill-icon-box {
+/* Individual card reveals.
+   The technology skill icons (.skill-icon-box) are intentionally left out here:
+   they get their own staggered, one-after-another entrance further down (see
+   "Staggered entrance for the technology skill icons"), so they must not be
+   hidden/revealed by the generic per-card rule as well. */
+.skill-card, .project-box, .expertise-card, .gallery-item {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
@@ -7749,7 +7753,7 @@ section.visible {
 }
 
 .skill-card.revealed, .project-box.revealed, .expertise-card.revealed,
-.gallery-item.revealed, .skill-icon-box.revealed {
+.gallery-item.revealed {
     opacity: 1 !important;
     transform: translateY(0) !important;
 }
@@ -11169,6 +11173,53 @@ section[id] h2[tabindex="-1"]:focus,
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Staggered entrance for the technology skill icons ----------
+   The Tech Stack grid eases its icons in one after another — each row sweeping
+   in left to right, a beat after the row above it — the first time the grid
+   comes into view (and straight away on load when it is already on screen).
+   script.js tags the grid with `.skills-stagger` (and, once it is on screen,
+   `.skills-stagger-in`); the hidden state below is scoped to those classes, so
+   with JavaScript off — or for a visitor who asked for reduced motion — the
+   icons simply render as normal.
+
+   The entrance is a one-shot keyframe animation with `backwards` fill: the
+   icons hold their hidden start frame through the delay, and once it finishes
+   the animation lets go entirely, so it never lingers on the `transform` and
+   the icon's hover lift keeps working exactly as before. */
+@keyframes skillIconIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-grid-container.skills-stagger .skill-icon-box {
+    opacity: 0;
+  }
+
+  .skills-grid-container.skills-stagger.skills-stagger-in .skill-icon-box {
+    opacity: 1;
+    animation: skillIconIn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  /* The row index rides on a custom property so it still applies once the
+     mobile layout flattens the rows with `display: contents`. */
+  .skills-grid-container.skills-stagger .skills-row:nth-child(1) { --row-step: 0s; }
+  .skills-grid-container.skills-stagger .skills-row:nth-child(2) { --row-step: 0.06s; }
+  .skills-grid-container.skills-stagger .skills-row:nth-child(3) { --row-step: 0.12s; }
+  .skills-grid-container.skills-stagger .skills-row:nth-child(4) { --row-step: 0.18s; }
+  .skills-grid-container.skills-stagger .skills-row:nth-child(5) { --row-step: 0.24s; }
+
+  .skills-grid-container.skills-stagger .skill-icon-box { animation-delay: var(--row-step, 0s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(2) { animation-delay: calc(var(--row-step, 0s) + 0.045s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(3) { animation-delay: calc(var(--row-step, 0s) + 0.09s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(4) { animation-delay: calc(var(--row-step, 0s) + 0.135s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(5) { animation-delay: calc(var(--row-step, 0s) + 0.18s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(6) { animation-delay: calc(var(--row-step, 0s) + 0.225s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(7) { animation-delay: calc(var(--row-step, 0s) + 0.27s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(8) { animation-delay: calc(var(--row-step, 0s) + 0.315s); }
+  .skills-grid-container.skills-stagger .skill-icon-box:nth-child(9) { animation-delay: calc(var(--row-step, 0s) + 0.36s); }
 }
 
 /* ============================================================
