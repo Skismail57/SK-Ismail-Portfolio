@@ -275,7 +275,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             the contact form are client components (components/ProjectsSection.tsx,
             GallerySection.tsx, TechStackSection.tsx, ContactSection.tsx) and no
             longer need a /public script. */}
-        <Script id="script" src="/script.js?v=120" strategy="afterInteractive" />
+        <Script id="script" src="/script.js?v=121" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
         <Script id="three-d-effects" src="/three-d-effects.js?v=16" strategy="afterInteractive" />
         <Script id="three-scenes-idle-loader" strategy="afterInteractive">

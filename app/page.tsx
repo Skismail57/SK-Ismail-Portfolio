@@ -8,6 +8,7 @@ import ProjectsSection from '../components/ProjectsSection';
 import GallerySection from '../components/GallerySection';
 import ContactSection from '../components/ContactSection';
 import FooterSection from '../components/FooterSection';
+import BackgroundVideos from '../components/BackgroundVideos';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -17,7 +18,8 @@ import FooterSection from '../components/FooterSection';
 // behaviour scripts (script.js, three-d-effects.js) are loaded from /public.
 // ProjectsSection, GallerySection, TechStackSection and ContactSection are the
 // client components: they own the projects renderer, the gallery, the tech-icon
-// entrance/tooltips and the contact form.
+// entrance/tooltips and the contact form. BackgroundVideos owns the deferred
+// background clips and the hero clip for the whole page.
 export default function Page() {
   return (
     <>
@@ -29,7 +31,7 @@ export default function Page() {
             beyond what a phone can decode at 30fps, so small screens take the
             1280x720 re-encode instead. It ships with preload="none" and no
             autoplay because a 4K full-viewport layer is the single heaviest thing
-            on the page; HeroEffects starts it once the hero is on screen. */}
+            on the page; BackgroundVideos starts it once the hero is on screen. */}
         <video className="hero-galaxy" muted loop playsInline preload="none" aria-hidden="true">
           <source media="(max-width: 1023px)" src="/videos/blackhole-sm.webm" type="video/webm" />
           <source src="/videos/blackhole.webm" type="video/webm" />
@@ -184,6 +186,11 @@ export default function Page() {
       <a href="#home" className="home-arrow" id="homeArrow" aria-label="Back to Top">
         <i className="fas fa-arrow-up"></i>
       </a>
+
+      {/* Page-wide behaviour: fetches and plays the deferred background clips
+          (About / Technical Skills / Tech-Stack) and the hero clip. Renders
+          nothing of its own. */}
+      <BackgroundVideos />
     </>
   );
 }
