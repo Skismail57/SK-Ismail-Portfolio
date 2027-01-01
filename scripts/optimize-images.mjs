@@ -85,10 +85,26 @@ const CERT_ENCODERS = [
 /** The backdrop is a smooth gradient: lossy is transparent here and much smaller. */
 const BACKDROP_ENCODERS = [{ quality: 90, effort: 6 }];
 
+// Footer / social / contact icons. These are ~1254 px masters painted into a
+// 26-38 px slot (48 px box, 1.1x on hover), so 256 px still oversamples a 3x
+// display by better than 2x — the resize is invisible, the transfer is not.
+// Near-lossless because the artwork is a soft alpha glow, where lossy DCT
+// ringing shows up as blotches around the halo.
+const ICON_MAX = 256;
+const ICON_ENCODERS = [{ nearLossless: true, quality: 60, effort: 6 }];
+
+// Large icon PNGs referenced straight from index.html.
+const iconPngs = [
+  ...new Set(
+    [...htmlSrc.matchAll(/<img[^>]+src="(public\/icons\/skills\/[^"]+\.png)"/g)].map((m) => m[1])
+  )
+];
+
 let written = 0;
 let skipped = 0;
 const totals = { source: 0, smallest: 0 };
 const inlineTotals = { source: 0, out: 0 };
+const iconTotals = { source: 0, out: 0 };
 
 async function build(rel, widths, encode) {
   const src = join(root, rel);
@@ -132,7 +148,7 @@ function score(n) {
 }
 
 /** Write a same-name `.webp` sibling for a single PNG referenced from index.html. */
-async function buildSibling(rel, encoders, maxWidth) {
+async function buildSibling(rel, encoders, maxWidth, totals) {
   const src = join(root, rel);
   if (!existsSync(src)) {
     console.log(`  ! MISSING  ${rel}`);
@@ -146,8 +162,8 @@ async function buildSibling(rel, encoders, maxWidth) {
 
   if (!force && existsSync(out) && statSync(out).mtimeMs >= stat.mtimeMs) {
     const size = statSync(out).size;
-    inlineTotals.source += stat.size;
-    inlineTotals.out += size;
+    totals.source += stat.size;
+    totals.out += size;
     skipped++;
     console.log(`  ${basename(rel)}  ${score(size / 1024)} KB  (current)`);
     return;
@@ -160,17 +176,17 @@ async function buildSibling(rel, encoders, maxWidth) {
     if (!best || buf.length < best.length) best = buf;
   }
 
-  inlineTotals.source += stat.size;
+  totals.source += stat.size;
   // A WebP that is not smaller than the source PNG is a regression, not an
   // optimisation — drop it and let the plain PNG keep serving that asset.
   if (best.length < stat.size) {
     writeFileSync(out, best);
-    inlineTotals.out += best.length;
+    totals.out += best.length;
     written++;
     console.log(`  ${basename(rel)}  ${score(stat.size / 1024)} KB -> ${score(best.length / 1024)} KB  (${width}px)`);
   } else {
     if (existsSync(out)) rmSync(out);
-    inlineTotals.out += stat.size;
+    totals.out += stat.size;
     console.log(`  ${basename(rel)}  ${score(stat.size / 1024)} KB  (PNG kept — WebP not smaller)`);
   }
 }
@@ -182,15 +198,21 @@ for (const p of portraits) await build(p, PORTRAIT_WIDTHS, PHOTO);
 
 console.log(`\nInline images (${inlinePngs.length}):`);
 for (const f of inlinePngs) {
-  await buildSibling(f, /(^|\/)(bg|bg-hero)\.png$/.test(f) ? BACKDROP_ENCODERS : CERT_ENCODERS, INLINE_MAX);
+  await buildSibling(f, /(^|\/)(bg|bg-hero)\.png$/.test(f) ? BACKDROP_ENCODERS : CERT_ENCODERS, INLINE_MAX, inlineTotals);
 }
+
+console.log(`\nIcons (${iconPngs.length}):`);
+for (const f of iconPngs) await buildSibling(f, ICON_ENCODERS, ICON_MAX, iconTotals);
 
 const pct = (1 - totals.smallest / totals.source) * 100;
 const inlinePct = inlineTotals.source ? (1 - inlineTotals.out / inlineTotals.source) * 100 : 0;
+const iconPct = iconTotals.source ? (1 - iconTotals.out / iconTotals.source) * 100 : 0;
 console.log(
   `\n${written} written, ${skipped} already current.\n` +
     `Narrow-slot payload: ${score(totals.source / 1048576)} MB of masters -> ` +
     `${score(totals.smallest / 1048576)} MB of 640w WebP (-${pct.toFixed(0)}%).\n` +
     `Inline payload: ${score(inlineTotals.source / 1048576)} MB of PNG -> ` +
-    `${score(inlineTotals.out / 1048576)} MB of WebP (-${inlinePct.toFixed(0)}%).`
+    `${score(inlineTotals.out / 1048576)} MB of WebP (-${inlinePct.toFixed(0)}%).\n` +
+    `Icon payload: ${score(iconTotals.source / 1048576)} MB of PNG -> ` +
+    `${score(iconTotals.out / 1048576)} MB of WebP (-${iconPct.toFixed(0)}%).`
 );

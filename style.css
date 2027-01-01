@@ -9763,9 +9763,11 @@ section[id] h2[tabindex="-1"]:focus,
   color: #ffffff;
   font-style: normal;
   font-family: "Poppins", "Inter", system-ui, sans-serif;
-  font-size: 1rem;
+  /* Bigger, more readable description without touching the shared card height —
+     the card is cover-driven, so a taller paragraph just scrolls in the panel. */
+  font-size: 1.15rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
   letter-spacing: 0;
   padding-left: 0 !important;
   text-align: left;

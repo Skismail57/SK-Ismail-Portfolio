@@ -404,11 +404,41 @@ document.addEventListener('preloader:done', function () {
   }
 
   /* ---- 2. Lottie illustrations (reference animation-lottie.jsx) ----
-     `data-lottie` names the global that holds that section's animation. */
+     `data-lottie` names the global that holds that section's animation. The
+     library plus the two illustration documents add up to ~830 KB, so they are
+     no longer part of the initial download: they are injected the first time one
+     of these sections approaches the viewport, then each animation is built the
+     same way as before. */
   var LOTTIE_SOURCES = {
     study: 'STUDY_LOTTIE',
     experience: 'EXPERIENCE_LOTTIE'
   };
+
+  /* The vendored canvas build first, then its two documents. `async = false`
+     makes dynamically inserted scripts run in insertion order, so the library is
+     always ready before the data files are read. A failed file still resolves,
+     so one missing illustration can never wedge the other. */
+  var LOTTIE_ASSETS = [
+    'vendor/lottie.min.js',
+    'assets/lottie/study.js',
+    'assets/lottie/experience.js'
+  ];
+  var lottieLoading = null;
+
+  function loadLottie() {
+    if (lottieLoading) return lottieLoading;
+    lottieLoading = Promise.all(LOTTIE_ASSETS.map(function (src) {
+      return new Promise(function (resolve) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = false;
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+    }));
+    return lottieLoading;
+  }
 
   Array.prototype.slice
     .call(document.querySelectorAll('.q-lottie[data-lottie]'))
@@ -416,8 +446,7 @@ document.addEventListener('preloader:done', function () {
       if (node.dataset.lottieReady) return;
 
       var globalName = LOTTIE_SOURCES[node.getAttribute('data-lottie')];
-      var animationData = globalName && window[globalName];
-      if (!window.lottie || !animationData) return;
+      if (!globalName) return;
 
       // The illustrations are drawn to a canvas rather than as SVG. The SVG
       // renderer builds each one as a large DOM subtree (the Qualification one
@@ -428,6 +457,8 @@ document.addEventListener('preloader:done', function () {
       // then keep it in sync with visibility.
       function build() {
         if (node.dataset.lottieReady) return;
+        var animationData = window[globalName];
+        if (!window.lottie || !animationData) return;
         node.dataset.lottieReady = '1';
         node.lottieAnimation = window.lottie.loadAnimation({
           container: node,
@@ -443,12 +474,16 @@ document.addEventListener('preloader:done', function () {
         });
       }
 
-      if (!('IntersectionObserver' in window)) { build(); return; }
+      function start() {
+        loadLottie().then(build);
+      }
+
+      if (!('IntersectionObserver' in window)) { start(); return; }
 
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            build();
+            start();
             if (!reduce && node.lottieAnimation) node.lottieAnimation.play();
           } else if (!reduce && node.lottieAnimation) {
             node.lottieAnimation.pause();
@@ -1611,13 +1646,26 @@ window.addEventListener('load', function() {
         ? COVER_FLOOR + CODE_FLOOR
         : Math.max(COVER_FLOOR, CODE_FLOOR)));
 
+      /* The shared height is driven by the COVER column, never by the length of
+         the description. A longer paragraph — or a bigger description font — can
+         therefore never inflate the stack: it simply scrolls inside the code
+         panel. So measure the height each card's media column needs and take the
+         tallest of those. (2px = the card's top gradient line, `.card::before`.) */
       let tallest = 0;
-      cards.forEach((card) => { tallest = Math.max(tallest, card.offsetHeight); });
+      cards.forEach((card) => {
+        if (stacked) { tallest = Math.max(tallest, card.offsetHeight); return; }
+        const cCover = card.querySelector(".cover");
+        const cTech = card.querySelector(".tech-stack");
+        const cMedia = card.querySelector(".media");
+        const cGap = cMedia ? (parseFloat(getComputedStyle(cMedia).rowGap) || 0) : 0;
+        const cMediaCol = (cCover ? cCover.offsetHeight : 0) + cGap + (cTech ? cTech.offsetHeight : 0);
+        tallest = Math.max(tallest, headerH + padV + cMediaCol + 2);
+      });
 
-      /* Height follows the reference exactly: the card has NO height cap, so it
-         is always tall enough to show the whole description (nothing is clipped
-         or forced into a scroll). We clamp only to the viewport, which is a
-         safety net for very short screens — a pinned card must still fit. */
+      /* The shared height is cover-driven, so a long description keeps the card
+         at the same size and scrolls inside its code panel instead of pushing the
+         card taller. We still clamp to the viewport, a safety net for very short
+         screens — a pinned card must always fit. */
       const cap = window.innerHeight - AIR * 2;
       const cardH = Math.max(minH, Math.min(tallest, cap));
       projectsSection.style.setProperty("--card-h", cardH + "px");

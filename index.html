@@ -15,7 +15,6 @@
 
   <!-- Preconnect for faster external resource loading -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <!-- SEO Meta Tags -->
   <title>S K Ismail | Full Stack Web Developer | Python Backend Developer</title>
@@ -54,14 +53,11 @@
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=214">
+  <link rel="stylesheet" href="style.css?v=215">
   <link rel="stylesheet" href="gallery.css?v=40">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- Devicon for realistic tech icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 <body class="dark-mode">
 
@@ -888,10 +884,10 @@
         <p>Thank you for visiting my personal portfolio. Let's connect to find solutions in a dynamic environment and solve real-time problems by working together.</p>
         <span class="footer-badge"><span class="footer-badge-dot"></span> Available for work</span>
         <div class="footer-socials">
-          <a class="fs-in" href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><img src="public/icons/skills/Glowing Glass LinkedIn Icon.png" alt="LinkedIn" loading="lazy" decoding="async"></a>
-          <a class="fs-gh" href="https://github.com/Skismail57" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><img src="public/icons/skills/Neon Purple GitHub Glass Icon.png" alt="GitHub" loading="lazy" decoding="async"></a>
+          <a class="fs-in" href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><picture><source type="image/webp" srcset="public/icons/skills/Glowing%20Glass%20LinkedIn%20Icon.webp"><img src="public/icons/skills/Glowing Glass LinkedIn Icon.png" alt="LinkedIn" loading="lazy" decoding="async"></picture></a>
+          <a class="fs-gh" href="https://github.com/Skismail57" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><picture><source type="image/webp" srcset="public/icons/skills/Neon%20Purple%20GitHub%20Glass%20Icon.webp"><img src="public/icons/skills/Neon Purple GitHub Glass Icon.png" alt="GitHub" loading="lazy" decoding="async"></picture></a>
           <a class="fs-gm" href="mailto:shaikhmismail66@gmail.com" aria-label="Send email"><img src="public/icons/social/gmail.webp" alt="Gmail" loading="lazy" decoding="async"></a>
-          <a class="fs-wa" href="https://wa.me/918904851665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="public/icons/skills/Glossy Neon WhatsApp Icon.png" alt="WhatsApp" loading="lazy" decoding="async"></a>
+          <a class="fs-wa" href="https://wa.me/918904851665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><picture><source type="image/webp" srcset="public/icons/skills/Glossy%20Neon%20WhatsApp%20Icon.webp"><img src="public/icons/skills/Glossy Neon WhatsApp Icon.png" alt="WhatsApp" loading="lazy" decoding="async"></picture></a>
         </div>
       </div>
 
@@ -917,7 +913,7 @@
         <ul class="footer-info">
           <li>
             <a class="footer-info-link" href="tel:+918904851665" aria-label="Call +91 8904851665">
-              <img class="footer-info-icon" src="public/icons/skills/Glowing Blue Call Icon.png" alt="" loading="lazy" decoding="async">
+              <picture><source type="image/webp" srcset="public/icons/skills/Glowing%20Blue%20Call%20Icon.webp"><img class="footer-info-icon" src="public/icons/skills/Glowing Blue Call Icon.png" alt="" loading="lazy" decoding="async"></picture>
             </a>
             <a href="tel:+918904851665">+91 8904851665</a>
           </li>
@@ -929,7 +925,7 @@
           </li>
           <li>
             <a class="footer-info-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bengaluru%20560070%2C%20Karnataka%2C%20India" target="_blank" rel="noopener noreferrer" aria-label="Open Bengaluru 560070 on Google Maps">
-              <img class="footer-info-icon" src="public/icons/skills/Glossy Neon Map Pin Icon.png" alt="" loading="lazy" decoding="async">
+              <picture><source type="image/webp" srcset="public/icons/skills/Glossy%20Neon%20Map%20Pin%20Icon.webp"><img class="footer-info-icon" src="public/icons/skills/Glossy Neon Map Pin Icon.png" alt="" loading="lazy" decoding="async"></picture>
             </a>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=Bengaluru%20560070%2C%20Karnataka%2C%20India" target="_blank" rel="noopener noreferrer">Bengaluru, India - 560070</a>
           </li>
@@ -970,32 +966,18 @@
 </a>
 
 <!-- Scripts -->
-<!-- Lottie (vendored, canvas renderer) + the Experience/Qualification illustration
-     data ("code" and "study"). All local so both sections keep working offline and
-     over file://. The canvas build is used instead of the SVG build: the SVG
+<!-- Only script.js loads up front; everything heavy waits until it is needed:
+       - the Lottie library + the Experience/Qualification illustrations
+         (~830 KB) are fetched on demand the first time either section nears the
+         viewport (see the lazy Lottie loader in script.js);
+       - the WebGL lock scene (three-scenes.js + vendored Three.js, ~2 MB) is
+         imported once the browser is idle.
+     Everything is local, so both sections keep working offline and over file://.
+     The canvas build of Lottie is used rather than the SVG build: the SVG
      renderer turns each illustration into a >1000-node DOM subtree and rewrites
      its attributes every frame, which is what stalls a phone. Canvas draws the
      same artwork (verified pixel-for-pixel) to a single element. -->
-<script src="vendor/lottie.min.js" defer></script>
-<script src="assets/lottie/study.js" defer></script>
-<script src="assets/lottie/experience.js" defer></script>
-<script src="script.js?v=115" defer></script>
-<!-- TEMPORARY DIAGNOSTIC: does nothing unless URL has ?off=... -->
-<script>
-(function(){
-  var q=(location.search.match(/[?&]off=([^&]*)/)||[])[1]; if(!q) return;
-  var o=q.split(',');
-  function has(x){return o.indexOf(x)>-1;}
-  if(has('stars')){var c=document.getElementById('galaxy-stars'); if(c) c.remove();}
-  if(has('video')){[].forEach.call(document.querySelectorAll('video'),function(v){v.remove();});}
-  if(has('webgl')){window.WebGLRenderingContext=undefined; window.WebGL2RenderingContext=undefined;}
-  if(has('icons')||has('cards')){var s=document.createElement('style');
-    s.textContent=(has('icons')?'#services .service-icon::before{display:none!important}':'')+
-                  (has('cards')?'#services .service-card{transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}':'');
-    document.head.appendChild(s);}
-  if(has('sw')&&navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});}
-})();
-</script>
+<script src="script.js?v=116" defer></script>
 <script src="galaxy-stars.js?v=37" defer></script>
 <script src="three-d-effects.js?v=16" defer></script>
 <script type="module">

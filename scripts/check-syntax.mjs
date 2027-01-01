@@ -1,6 +1,6 @@
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,6 +14,15 @@ const excluded = new Set([
   '404 Unplugged',
   'Animated Login Lamp'
 ]);
+
+// `node --check` parses a .js file as CommonJS unless the nearest package.json
+// declares "type": "module" — which this repo cannot do, because the whole
+// Admin Panel/ backend is CommonJS. three-scenes.js is only ever loaded by the
+// browser as a module (the <script type="module"> in index.html imports it),
+// so it is checked with the ESM goal instead: its source is fed to --check over
+// stdin, which is the one form of `--check` that honours --input-type.
+const ESM_FILES = new Set(['three-scenes.js']);
+
 const roots = [
   '.',
   'Admin Panel',
@@ -50,8 +59,13 @@ for (const sourceRoot of roots) {
 const uniqueFiles = [...new Set(files)].sort();
 const failures = [];
 for (const file of uniqueFiles) {
+  const asModule = ESM_FILES.has(relative(root, file));
   try {
-    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+    execFileSync(
+      process.execPath,
+      asModule ? ['--input-type=module', '--check', '-'] : ['--check', file],
+      { stdio: 'pipe', input: asModule ? await readFile(file) : undefined }
+    );
   } catch (error) {
     failures.push(`${file}\n${error.stderr?.toString() || error.stdout?.toString() || error.message}`);
   }
