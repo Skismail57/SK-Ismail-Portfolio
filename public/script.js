@@ -619,43 +619,8 @@ const revealObserver = new IntersectionObserver((entries) => {
   }, 3000);
 })();
 
-// ===== Staggered entrance for the technology skill icons (Tech Stack) =====
-// The icon grid eases its icons in one after another the first time it comes
-// into view (or straight away on load, when it is already on screen). The
-// hidden state lives in style.css under `.skills-stagger`, which is only added
-// here — so with JavaScript off, or when the visitor asked for reduced motion,
-// the icons simply render as normal.
-(function staggerSkillIcons() {
-  const grids = document.querySelectorAll('#tech-stack .skills-grid-container');
-  if (!grids.length) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-
-  const pending = Array.prototype.slice.call(grids);
-
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('skills-stagger-in');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-  pending.forEach(function (grid) {
-    grid.classList.add('skills-stagger');
-    observer.observe(grid);
-  });
-
-  // Safety net: if the observer never fires (file:// quirks), reveal any grid
-  // that is actually on screen so the icons can never stay hidden.
-  window.setTimeout(function () {
-    pending.forEach(function (grid) {
-      if (grid.classList.contains('skills-stagger-in')) return;
-      const rect = grid.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) grid.classList.add('skills-stagger-in');
-    });
-  }, 3000);
-})();
+// The Tech-Stack icon entrance (staggerSkillIcons) was removed from here and
+// now lives in components/TechStackSection.tsx.
 
 // The projects renderer was removed from here and now lives in
 // components/ProjectsSection.tsx.
@@ -677,8 +642,9 @@ function initMain() {
   const aboutSection = document.getElementById('about');
   if (aboutSection) aboutObserver.observe(aboutSection);
 
-  // Skill icons are driven by their own staggered entrance (staggerSkillIcons),
-  // so they are not part of the generic reveal set below.
+  // The Tech-Stack icons are driven by their own staggered entrance
+  // (components/TechStackSection.tsx), so they are not part of the generic
+  // reveal set below.
   const animatable = document.querySelectorAll('section, .skill-card, .gallery-item');
   animatable.forEach(el => revealObserver.observe(el));
 
@@ -690,33 +656,6 @@ function initMain() {
       }
     });
   }, 3000);
-
-  // Skill Icon Tooltip Toggle
-  const skillIconBoxes = document.querySelectorAll('.skill-icon-box');
-  console.log('Skill icon boxes found:', skillIconBoxes.length);
-
-  skillIconBoxes.forEach(box => {
-    box.addEventListener('click', (e) => {
-      e.stopPropagation();
-      console.log('Icon clicked:', box.getAttribute('title'));
-      // Remove show-tooltip from all other boxes
-      skillIconBoxes.forEach(otherBox => {
-        if (otherBox !== box) {
-          otherBox.classList.remove('show-tooltip');
-        }
-      });
-      // Toggle show-tooltip on clicked box
-      box.classList.toggle('show-tooltip');
-      console.log('Tooltip classes:', box.classList);
-    });
-  });
-
-  // Hide tooltip when clicking outside
-  document.addEventListener('click', () => {
-    skillIconBoxes.forEach(box => {
-      box.classList.remove('show-tooltip');
-    });
-  });
 }
 
 // The Next.js build loads script.js after hydration, when DOMContentLoaded has

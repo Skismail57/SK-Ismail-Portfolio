@@ -1,8 +1,19 @@
-// Tech Stack section — markup only, copied 1:1 from index.html:386-463.
-//
-// The background clip is a `.bg-defer-video` (lazily fetched and played only
-// while on screen) and the icon grid is the target of the staggered entrance,
-// both driven by script.js through the classes below.
+'use client';
+
+/**
+ * TechStackSection — markup of index.html:386-463 plus the behaviour that used
+ * to live in script.js: the staggered entrance of the technology icons
+ * (staggerSkillIcons) and the tap/click tooltips on `.skill-icon-box`.
+ *
+ * The `.bg-defer-video` background clip is still driven by script.js
+ * (lazyBackgroundVideos), which owns every deferred background video on the page.
+ *
+ * Markup is byte-for-byte identical to the original — every class, title and
+ * attribute is kept, only the grid container gained a ref.
+ */
+
+import { useEffect, useRef } from 'react';
+
 const ROWS: { title: string; icon: string }[][] = [
   [
     { title: 'HTML 5', icon: '/icons/html5-original.svg' },
@@ -52,6 +63,77 @@ const ROWS: { title: string; icon: string }[][] = [
 ];
 
 export default function TechStackSection() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+
+    /* ---- Staggered entrance for the technology icons ---------------------
+       The grid eases its icons in one after another the first time it comes
+       into view (or straight away on load, when it is already on screen). The
+       hidden state lives in style.css under `.skills-stagger`, which is only
+       added here — so with JavaScript off, or when the visitor asked for
+       reduced motion, the icons simply render as normal. */
+    let staggerTimer = 0;
+    let staggerObserver: IntersectionObserver | null = null;
+
+    const reduceMotion = !!window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (grid && !reduceMotion && 'IntersectionObserver' in window) {
+      grid.classList.add('skills-stagger');
+
+      staggerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('skills-stagger-in');
+          staggerObserver?.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+      staggerObserver.observe(grid);
+
+      // Safety net: if the observer never fires (file:// quirks), reveal the grid
+      // when it is actually on screen so the icons can never stay hidden.
+      staggerTimer = window.setTimeout(() => {
+        if (grid.classList.contains('skills-stagger-in')) return;
+        const rect = grid.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) grid.classList.add('skills-stagger-in');
+      }, 3000);
+    }
+
+    /* ---- Skill icon tooltips -------------------------------------------
+       Tapping an icon shows its tooltip and hides every other one; a click
+       anywhere else hides them all. */
+    const boxes = Array.from(document.querySelectorAll<HTMLElement>('.skill-icon-box'));
+
+    const handlers = boxes.map((box) => {
+      const onClick = (e: Event) => {
+        e.stopPropagation();
+        boxes.forEach((other) => {
+          if (other !== box) other.classList.remove('show-tooltip');
+        });
+        box.classList.toggle('show-tooltip');
+      };
+      box.addEventListener('click', onClick);
+      return [box, onClick] as const;
+    });
+
+    const hideTooltips = () => boxes.forEach((box) => box.classList.remove('show-tooltip'));
+    document.addEventListener('click', hideTooltips);
+
+    return () => {
+      window.clearTimeout(staggerTimer);
+      staggerObserver?.disconnect();
+      handlers.forEach(([box, onClick]) => box.removeEventListener('click', onClick));
+      document.removeEventListener('click', hideTooltips);
+
+      // Back to the initial state: no icons hidden, no tooltip left open.
+      if (grid) grid.classList.remove('skills-stagger', 'skills-stagger-in');
+      hideTooltips();
+    };
+  }, []);
+
   return (
     <section id="tech-stack" className="expertise-section-wrapper">
       {/* Animated cards background video (lazy: fetched only when scrolled near).
@@ -76,7 +158,7 @@ export default function TechStackSection() {
         </header>
 
         {/* Tech Icons (preserved from original Skills section) */}
-        <div className="skills-grid-container" style={{ marginBottom: 30 }}>
+        <div className="skills-grid-container" ref={gridRef} style={{ marginBottom: 30 }}>
           {/* Row 1 — Web & Frontend */}
           {ROWS.map((row, rowIndex) => (
             <div className="skills-row" key={rowIndex}>
