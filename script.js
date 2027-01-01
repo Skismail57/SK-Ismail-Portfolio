@@ -618,11 +618,34 @@ const revealObserver = new IntersectionObserver((entries) => {
 
   const pending = Array.prototype.slice.call(lists);
 
+  // The cards live inside a section that starts out `visibility: hidden` (the
+  // section-level reveal in style.css). If the column animated before that
+  // reveal landed, the whole one-after-another entrance would play behind an
+  // invisible container and the visitor would only ever see the cards already
+  // in place. So the stagger is held back until the section is actually shown.
+  function play(list) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { list.classList.add('q-stagger-in'); });
+    });
+  }
+
+  function whenSectionShown(list, run) {
+    const section = list.closest('section');
+    const shown = function (el) {
+      return !el || el.classList.contains('revealed') || el.classList.contains('visible');
+    };
+    if (shown(section)) { run(); return; }
+    const watcher = new MutationObserver(function () {
+      if (shown(section)) { watcher.disconnect(); run(); }
+    });
+    watcher.observe(section, { attributes: true, attributeFilter: ['class'] });
+  }
+
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('q-stagger-in');
       observer.unobserve(entry.target);
+      whenSectionShown(entry.target, function () { play(entry.target); });
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
@@ -637,7 +660,9 @@ const revealObserver = new IntersectionObserver((entries) => {
     pending.forEach(function (list) {
       if (list.classList.contains('q-stagger-in')) return;
       const rect = list.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) list.classList.add('q-stagger-in');
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        whenSectionShown(list, function () { play(list); });
+      }
     });
   }, 3000);
 })();
