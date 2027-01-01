@@ -8,6 +8,12 @@ yarn-error.log*
 /build
 /dist
 
+# Next.js build artifacts
+/.next
+/out
+next-env.d.ts
+*.tsbuildinfo
+
 # Environment variables
 .env
 .env.local
@@ -43,6 +49,10 @@ pids
 # Temporary files
 *.tmp
 *.temp
+
+# Scratch output that is never part of the published site
+.trae-html-share-packages/
+.screenshots/
 
 # Local backups — contains database dumps with user records, contact
 # submissions and visitor logs. Must never be published.

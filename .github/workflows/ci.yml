@@ -37,6 +37,9 @@ jobs:
         continue-on-error: true
         run: npm audit --omit=dev
 
+      # The site is now the Next.js static export, so the published directory is
+      # out/ (produced by `next build`) rather than the repository root. `out/`
+      # is gitignored, so the build has to happen here before the deploy.
       - name: Deploy portfolio to Netlify
         if: github.event_name == 'push' && contains(fromJSON('["main", "master"]'), github.ref_name)
         env:
@@ -47,4 +50,5 @@ jobs:
             echo "::notice::Netlify deploy skipped; configure NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID repository secrets to enable it."
             exit 0
           fi
-          npx --yes netlify-cli deploy --prod --dir . --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
+          npm run next:build
+          npx --yes netlify-cli deploy --prod --dir out --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"

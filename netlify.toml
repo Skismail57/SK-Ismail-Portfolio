@@ -1,9 +1,9 @@
 [build]
-  publish = "."
-  
+  command = "npm run next:build"
+  publish = "out"
+
 [build.environment]
   NODE_VERSION = "24"
-  NPM_FLAGS = "--omit=dev"
 
 [[headers]]
   for = "/*"

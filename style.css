@@ -2,14 +2,14 @@
    Font files live in ./fonts (latin subset only) so the page never waits on a
    third-party font CDN. Weights are limited to the ones the design actually
    uses; variable fonts cover a whole range with a single file. */
-@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/poppins-400.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/poppins-500.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/poppins-600.woff2') format('woff2')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/poppins-700.woff2') format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-var.woff2') format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/spacegrotesk-var.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('fonts/jetbrainsmono-var.woff2') format('woff2')}
-@font-face{font-family:'Cedarville Cursive';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cedarvillecursive-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/poppins-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/poppins-500.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-var.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/spacegrotesk-var.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('/fonts/jetbrainsmono-var.woff2') format('woff2')}
+@font-face{font-family:'Cedarville Cursive';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/cedarvillecursive-400.woff2') format('woff2')}
 
 /* ===== RESPONSIVE IMAGE FORMAT WRAPPERS =====
    Photographic assets are offered as WebP through a <picture> element, keeping
@@ -12590,27 +12590,27 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 #services .services-grid > .service-card:nth-child(1) .service-icon::before {
-  background-image: url("public/icons/skills/ai-ml.svg");
+  background-image: url("/icons/skills/ai-ml.svg");
 }
 
 #services .services-grid > .service-card:nth-child(2) .service-icon::before {
-  background-image: url("public/icons/skills/web-development.svg");
+  background-image: url("/icons/skills/web-development.svg");
 }
 
 #services .services-grid > .service-card:nth-child(3) .service-icon::before {
-  background-image: url("public/icons/skills/backend-development.svg");
+  background-image: url("/icons/skills/backend-development.svg");
 }
 
 #services .services-grid > .service-card:nth-child(4) .service-icon::before {
-  background-image: url("public/icons/skills/database-design.svg");
+  background-image: url("/icons/skills/database-design.svg");
 }
 
 #services .services-grid > .service-card:nth-child(5) .service-icon::before {
-  background-image: url("public/icons/skills/dbms-concept.svg");
+  background-image: url("/icons/skills/dbms-concept.svg");
 }
 
 #services .services-grid > .service-card:nth-child(6) .service-icon::before {
-  background-image: url("public/icons/skills/data-analytics.svg");
+  background-image: url("/icons/skills/data-analytics.svg");
 }
 
 #services .service-card--reference h3 {
@@ -12684,12 +12684,12 @@ section[id] h2[tabindex="-1"]:focus,
    Same artwork, same layout. PC keeps the SVGs.
    ========================================================================== */
 @media (hover: none), (pointer: coarse), (max-width: 900px) {
-  #services .services-grid > .service-card:nth-child(1) .service-icon::before { background-image: url("public/icons/skills/ai-ml.webp"); }
-  #services .services-grid > .service-card:nth-child(2) .service-icon::before { background-image: url("public/icons/skills/web-development.webp"); }
-  #services .services-grid > .service-card:nth-child(3) .service-icon::before { background-image: url("public/icons/skills/backend-development.webp"); }
-  #services .services-grid > .service-card:nth-child(4) .service-icon::before { background-image: url("public/icons/skills/database-design.webp"); }
-  #services .services-grid > .service-card:nth-child(5) .service-icon::before { background-image: url("public/icons/skills/dbms-concept.webp"); }
-  #services .services-grid > .service-card:nth-child(6) .service-icon::before { background-image: url("public/icons/skills/data-analytics.webp"); }
+  #services .services-grid > .service-card:nth-child(1) .service-icon::before { background-image: url("/icons/skills/ai-ml.webp"); }
+  #services .services-grid > .service-card:nth-child(2) .service-icon::before { background-image: url("/icons/skills/web-development.webp"); }
+  #services .services-grid > .service-card:nth-child(3) .service-icon::before { background-image: url("/icons/skills/backend-development.webp"); }
+  #services .services-grid > .service-card:nth-child(4) .service-icon::before { background-image: url("/icons/skills/database-design.webp"); }
+  #services .services-grid > .service-card:nth-child(5) .service-icon::before { background-image: url("/icons/skills/dbms-concept.webp"); }
+  #services .services-grid > .service-card:nth-child(6) .service-icon::before { background-image: url("/icons/skills/data-analytics.webp"); }
   #services .services-grid { perspective: none; }
   #services .service-card--reference { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

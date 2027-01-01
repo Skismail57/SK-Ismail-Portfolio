@@ -9,7 +9,7 @@
         el.style.color = color || '';
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function initContactForm() {
         const form = document.getElementById('contactForm');
         const messageDiv = document.getElementById('formMessage');
         const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
@@ -82,5 +82,14 @@
                 if (submitLabel) submitLabel.textContent = 'Send Message';
             }
         });
-    });
+    }
+
+    // The Next.js build loads this file after hydration, by which point
+    // DOMContentLoaded has already fired — so run the init immediately in that
+    // case and keep the original deferred-script behaviour otherwise.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+        initContactForm();
+    }
 })();

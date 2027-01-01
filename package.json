@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node \"Admin Panel/server.js\"",
     "dev": "nodemon \"Admin Panel/server.js\"",
+    "next:dev": "next dev",
+    "next:build": "next build",
     "check": "node scripts/check-syntax.mjs",
     "test": "node --test",
     "optimize-images": "node scripts/optimize-images.mjs"
@@ -26,9 +28,16 @@
     "nodemailer": "^10.6.3"
   },
   "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "ffmpeg-static": "^5.3.0",
+    "next": "^16.5.3",
     "nodemon": "^3.0.1",
-    "sharp": "^0.35.5"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.6.0"
   },
   "engines": {
     "node": ">=24"
@@ -48,7 +57,7 @@
     "type": "git",
     "url": "git+https://github.com/Skismail57/SK-Ismail-Portfolio.git"
   },
-  "type": "commonjs",
+  "private": true,
   "bugs": {
     "url": "https://github.com/Skismail57/SK-Ismail-Portfolio/issues"
   },

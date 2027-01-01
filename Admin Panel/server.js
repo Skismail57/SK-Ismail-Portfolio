@@ -174,9 +174,12 @@ app.use(async (req, res, next) => {
 });
 
 // ---- Static hosting ---------------------------------------------------------
-// This server is the single backend: it serves the portfolio (one folder up)
-// at "/" and the admin console (this folder) at /admin.
+// This server is the single backend: it serves the Next.js static export (the
+// `out/` folder produced by `next build`) at "/" and the admin console (this
+// folder) at /admin. The repository root also holds non-Next assets that must
+// stay reachable, so it keeps its own mount for /unplugged.
 const SITE_ROOT = path.join(__dirname, '..');
+const SITE_PUBLIC = path.join(SITE_ROOT, 'out');
 // Never expose server-side files, source or backups through the static mounts.
 app.use((req, res, next) => {
   const p = decodeURIComponent(req.path || '');
@@ -199,9 +202,13 @@ function setStaticCache(res, filePath) {
   }
 }
 
-// Portfolio site: index.html for "/", plus its css/js/images/videos.
-app.get('/', (req, res) => res.sendFile(path.join(SITE_ROOT, 'index.html')));
-app.use(express.static(SITE_ROOT, { index: false, setHeaders: setStaticCache }));
+// Portfolio site: the Next.js static export — index.html for "/", plus its
+// css/js/images/videos (_next/, images/, icons/, videos/, …).
+app.get('/', (req, res) => res.sendFile(path.join(SITE_PUBLIC, 'index.html')));
+app.use(express.static(SITE_PUBLIC, { index: false, setHeaders: setStaticCache }));
+// Offline / 404 "unplugged" page: lives at the repository root (outside out/,
+// so it survives every rebuild) and is also what sw.js falls back to offline.
+app.use('/unplugged', express.static(path.join(SITE_ROOT, 'unplugged'), { setHeaders: setStaticCache }));
 // Admin console files that live in this folder (self-contained dashboard, uploads).
 app.use(express.static(__dirname, { setHeaders: setStaticCache }));
 // Admin self-hosted fonts (kept under /admin-assets so they never collide with

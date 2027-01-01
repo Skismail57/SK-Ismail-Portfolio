@@ -342,8 +342,13 @@ function toggleMenu(force) {
     setupTypingEffect('#home .animated-role', roles, 120, 80, 1500, 1300);
   }
   window.startHeroIntro = start;
-  // Fallback if the loader never signals.
-  window.addEventListener('load', function () { window.setTimeout(start, 12000); });
+  // Fallback if the loader never signals. Under the Next.js build the load
+  // event has already fired, so the timer is armed straight away in that case.
+  if (document.readyState === 'complete') {
+    window.setTimeout(start, 12000);
+  } else {
+    window.addEventListener('load', function () { window.setTimeout(start, 12000); });
+  }
 })();
 
 // ===== Start the hero intro when the loader finishes =====
@@ -1161,7 +1166,7 @@ function initGallery() {
 }
 
 // ===== Main Initialization =====
-document.addEventListener('DOMContentLoaded', () => {
+function initMain() {
   // The home role typing effect is started by the hero flip intro
   // (window.startHeroIntro) so it waits for the preloader and the flip.
 
@@ -1219,7 +1224,16 @@ document.addEventListener('DOMContentLoaded', () => {
       box.classList.remove('show-tooltip');
     });
   });
-});
+}
+
+// The Next.js build loads script.js after hydration, when DOMContentLoaded has
+// already fired, so run the init straight away in that case; keep the listener
+// for the original deferred-script path.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMain);
+} else {
+  initMain();
+}
 
 // ===== Smooth Scrolling =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1231,7 +1245,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ===== PROJECTS RENDERER (MOVED TO BOTTOM FOR GUARANTEED EXECUTION) =====
-window.addEventListener('load', function() {
+function initProjects() {
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const GITHUB_USER = "Skismail57";
 
@@ -1753,4 +1767,13 @@ window.addEventListener('load', function() {
       openDemo(btn.getAttribute("data-demo"), btn.getAttribute("data-demo-title"));
     });
   }
-});
+}
+
+// Same lifecycle note as initMain: under the Next.js build the window 'load'
+// event has already fired by the time this file executes, so run immediately in
+// that case and keep the listener for the original deferred-script path.
+if (document.readyState === 'complete') {
+  initProjects();
+} else {
+  window.addEventListener('load', initProjects);
+}
