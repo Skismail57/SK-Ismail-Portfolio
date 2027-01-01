@@ -3610,13 +3610,13 @@ body.dark-mode .service-card {
   border: 2px solid transparent;
 }
 
-.download-btn {
+.view-btn {
   background: #1ABC9C;
   color: #FFFFFF;
   border-color: #1ABC9C;
 }
 
-.download-btn:hover {
+.view-btn:hover {
   background: #149084;
   border-color: #149084;
   color: #ffffff !important;
@@ -3624,7 +3624,7 @@ body.dark-mode .service-card {
   box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
 }
 
-.download-btn:active {
+.view-btn:active {
   color: #ffffff !important;
 }
 
@@ -6059,13 +6059,13 @@ body.dark-mode .gallery-subtitle {
   border: 2px solid transparent;
 }
 
-.download-btn {
+.view-btn {
   background: #1ABC9C;
   color: #FFFFFF;
   border-color: #1ABC9C;
 }
 
-.download-btn:hover {
+.view-btn:hover {
   background: #149084;
   border-color: #149084;
   color: #ffffff !important;
@@ -6073,7 +6073,7 @@ body.dark-mode .gallery-subtitle {
   box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
 }
 
-.download-btn:active {
+.view-btn:active {
   color: #ffffff !important;
 }
 
@@ -12730,7 +12730,7 @@ section[id] h2[tabindex="-1"]:focus,
    The wrapper is only a stage: the artwork already paints the pill, so the
    wrapper keeps no chrome and just hosts a looping sheen, a pulsing aura and
    a gentle float. */
-.resume-btn.download-btn {
+.resume-btn.view-btn {
   position: relative;
   display: inline-flex;
   background: none !important;
@@ -12744,7 +12744,7 @@ section[id] h2[tabindex="-1"]:focus,
 
 /* Highlight that travels the pill on a loop; `overflow: hidden` above clips
    it to the rounded shape. */
-.resume-btn.download-btn::before {
+.resume-btn.view-btn::before {
   content: "";
   position: absolute;
   top: -10%;
@@ -12761,7 +12761,7 @@ section[id] h2[tabindex="-1"]:focus,
   z-index: 2;
 }
 
-.resume-btn.download-btn img {
+.resume-btn.view-btn img {
   display: block;
   width: 220px;
   height: 52px;
@@ -12773,21 +12773,21 @@ section[id] h2[tabindex="-1"]:focus,
 /* `!important` on the hover transform is deliberate: the idle float
    animation runs on this same element and would otherwise out-rank a plain
    declaration (animations beat normal author rules in the cascade). */
-.resume-btn.download-btn:hover,
-.resume-btn.download-btn:focus-visible {
+.resume-btn.view-btn:hover,
+.resume-btn.view-btn:focus-visible {
   background: none !important;
   box-shadow: none !important;
   transform: translateY(-4px) scale(1.04) !important;
   outline: none;
 }
 
-.resume-btn.download-btn:hover img,
-.resume-btn.download-btn:focus-visible img {
+.resume-btn.view-btn:hover img,
+.resume-btn.view-btn:focus-visible img {
   transform: scale(1.05);
   filter: drop-shadow(0 12px 24px rgba(139, 92, 246, 0.65));
 }
 
-.resume-btn.download-btn:active {
+.resume-btn.view-btn:active {
   transform: translateY(-1px) scale(0.99) !important;
 }
 
@@ -12809,13 +12809,13 @@ section[id] h2[tabindex="-1"]:focus,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .resume-btn.download-btn,
-  .resume-btn.download-btn::before {
+  .resume-btn.view-btn,
+  .resume-btn.view-btn::before {
     animation: none !important;
   }
 
-  .resume-btn.download-btn:hover,
-  .resume-btn.download-btn:hover img {
+  .resume-btn.view-btn:hover,
+  .resume-btn.view-btn:hover img {
     transform: none !important;
   }
 }

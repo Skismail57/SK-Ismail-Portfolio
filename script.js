@@ -1259,7 +1259,7 @@ window.addEventListener('load', function() {
      the 1280w variant, i.e. never below 1 device pixel per CSS pixel. */
   const cover = p => {
     const s = slug(p.image);
-    return `<img src="${esc(p.image)}" srcset="images/${s}-640.webp?v=2 640w, images/${s}-1280.webp?v=2 1280w" sizes="640px" alt="${esc(p.title)} cover" width="1672" height="941" loading="lazy" decoding="async">`;
+    return `<img src="${esc(p.image)}" srcset="images/${s}-640.webp?v=3 640w, images/${s}-1280.webp?v=3 1280w" sizes="640px" alt="${esc(p.title)} cover" width="1672" height="941" loading="lazy" decoding="async">`;
   };
 
   const stack = document.getElementById("stack");
