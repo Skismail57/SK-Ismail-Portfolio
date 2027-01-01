@@ -288,7 +288,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="rum-beacon" strategy="afterInteractive">
           {RUM_BEACON}
         </Script>
-        <Script id="preloader" src="/preloader.js?v=3" strategy="afterInteractive" />
+        <Script id="preloader-script" src="/preloader.js?v=3" strategy="afterInteractive" />
         {process.env.NODE_ENV === 'production' ? (
           <Script id="service-worker" strategy="afterInteractive">
             {SERVICE_WORKER_REGISTRATION}
