@@ -21,6 +21,10 @@ import Gallery3DEffects from '../components/Gallery3DEffects';
 import ProjectCoverEffects from '../components/ProjectCoverEffects';
 import ContactAvatarTilt from '../components/ContactAvatarTilt';
 import ContactParticles from '../components/ContactParticles';
+import AboutReadMore from '../components/AboutReadMore';
+import ProjectsChips from '../components/ProjectsChips';
+import RumBeacon from '../components/RumBeacon';
+import ServiceWorkerRegistration from '../components/ServiceWorkerRegistration';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -41,7 +45,10 @@ import ContactParticles from '../components/ContactParticles';
 // skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel;
 // ProjectCoverEffects owns the Projects cover parallax; ContactAvatarTilt owns
 // the Contact avatar tilt; ContactParticles owns the Contact message-particle
-// burst (window.__contactBurst).
+// burst (window.__contactBurst); AboutReadMore owns the phone "Read more"
+// toggle; ProjectsChips owns the "+N" chip and sticky-stack fit; RumBeacon owns
+// the /api/rum Core Web Vitals beacon; ServiceWorkerRegistration registers
+// /sw.js in production.
 export default function Page() {
   return (
     <>
@@ -268,6 +275,22 @@ export default function Page() {
           submit. Publishes window.__contactBurst, which ContactSection calls.
           Renders nothing of its own. */}
       <ContactParticles />
+
+      {/* About behaviour: clamps the copy and wires the phone "Read more"
+          toggle. Renders nothing of its own. */}
+      <AboutReadMore />
+
+      {/* Projects behaviour: the "+N" technology chip and the sticky-stack
+          height fit for phones/tablets. Renders nothing of its own. */}
+      <ProjectsChips />
+
+      {/* Page-wide behaviour: the Core Web Vitals beacon to /api/rum. Renders
+          nothing of its own. */}
+      <RumBeacon />
+
+      {/* Registers /sw.js on load in production builds only, matching the
+          original conditional. Renders nothing of its own. */}
+      {process.env.NODE_ENV === 'production' ? <ServiceWorkerRegistration /> : null}
     </>
   );
 }
