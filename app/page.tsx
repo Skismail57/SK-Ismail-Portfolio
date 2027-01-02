@@ -19,6 +19,7 @@ import SmoothScroll from '../components/SmoothScroll';
 import TiltEffects from '../components/TiltEffects';
 import Gallery3DEffects from '../components/Gallery3DEffects';
 import ProjectCoverEffects from '../components/ProjectCoverEffects';
+import ContactAvatarTilt from '../components/ContactAvatarTilt';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -36,7 +37,8 @@ import ProjectCoverEffects from '../components/ProjectCoverEffects';
 // active-section highlight; RevealObserver owns the reveal animations;
 // SmoothScroll owns in-page smooth scrolling; TiltEffects owns the hero-name and
 // skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel;
-// ProjectCoverEffects owns the Projects cover parallax.
+// ProjectCoverEffects owns the Projects cover parallax; ContactAvatarTilt owns
+// the Contact avatar tilt.
 export default function Page() {
   return (
     <>
@@ -252,6 +254,12 @@ export default function Page() {
           cover, delegated from #stack so it survives the search/filter
           re-renders. Renders nothing of its own. */}
       <ProjectCoverEffects />
+
+      {/* Contact behaviour: tilts the holographic avatar towards the cursor
+          across the left column. Only writes --av-rx/--av-ry; the section's
+          3D state class (.contact-3d-on) stays owned by three-scenes.js.
+          Renders nothing of its own. */}
+      <ContactAvatarTilt />
     </>
   );
 }

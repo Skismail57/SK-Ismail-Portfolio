@@ -1,27 +1,27 @@
 /**
  * three-d-effects.js — shared 3D interaction layer for the portfolio.
  *
- * Pure vanilla, no dependencies. The effects left here write custom properties
- * that style.css reads (for example the gallery coverflow's `--cf-*` and the
- * contact avatar's `--av-*`) plus rAF-gated transforms, so they never have to
- * fight the CSS cascade.
+ * Pure vanilla, no dependencies. What is left here is a single effect, the
+ * Contact particle burst. The other effects in this module's history wrote
+ * custom properties that style.css reads (the gallery coverflow's `--cf-*`,
+ * the contact avatar's `--av-*`, the Projects cover parallax's `--cov-*`) plus
+ * rAF-gated transforms; they now live in React client components.
  *
  * Gating: the module is a no-op when the visitor asks for reduced motion, and
  * pointer-only effects are additionally gated to fine pointers (desktop) so
  * touch visitors keep the flat, static design.
  *
- * Still owned here: the Contact avatar tilt and the Contact particle burst.
- * The hero-name and skills-card tilt live in components/TiltEffects.tsx, the
- * gallery coverflow in components/Gallery3DEffects.tsx and the Projects cover
- * parallax in components/ProjectCoverEffects.tsx.
+ * Still owned here: the Contact particle burst. The hero-name and skills-card
+ * tilt live in components/TiltEffects.tsx, the gallery coverflow in
+ * components/Gallery3DEffects.tsx, the Projects cover parallax in
+ * components/ProjectCoverEffects.tsx and the Contact avatar tilt in
+ * components/ContactAvatarTilt.tsx.
  */
 (function () {
   'use strict';
 
   var reduce = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // Reduced motion: leave the DOM untouched so the flat design renders as-is.
   if (reduce) return;
@@ -35,50 +35,8 @@
   /* Projects cover parallax (initProjectCovers) moved to
      components/ProjectCoverEffects.tsx. */
 
-  /* ---------------------------------------------------------
-     Contact — 3D holographic avatar
-
-     The profile photo is tilted towards the cursor across the whole left
-     column. Only the `--av-rx` / `--av-ry` custom properties are written, so
-     the perspective, the holographic glow and the scan sweep stay in CSS and
-     the element's own entrance animation still owns `transform` until it ends.
-     --------------------------------------------------------- */
-  function initContactAvatar() {
-    var host = document.querySelector('#contact .contact-left');
-    var avatar = document.querySelector('#contact .profile-image');
-    if (!host || !avatar) return;
-
-    var raf = 0;
-    var rx = 0;
-    var ry = 0;
-
-    function apply() {
-      raf = 0;
-      avatar.style.setProperty('--av-rx', rx.toFixed(2) + 'deg');
-      avatar.style.setProperty('--av-ry', ry.toFixed(2) + 'deg');
-    }
-
-    function aim(e) {
-      var r = host.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-
-      var px = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      var py = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      if (px > 1) px = 1; else if (px < -1) px = -1;
-      if (py > 1) py = 1; else if (py < -1) py = -1;
-
-      ry = px * 20;
-      rx = -py * 16;
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    }
-
-    host.addEventListener('mousemove', aim, { passive: true });
-    host.addEventListener('mouseleave', function () {
-      rx = 0;
-      ry = 0;
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    }, { passive: true });
-  }
+  /* Contact avatar tilt (initContactAvatar) moved to
+     components/ContactAvatarTilt.tsx. */
 
   /* ---------------------------------------------------------
      Contact — 3D message particles
@@ -186,10 +144,6 @@
   }
 
   function init() {
-    if (finePointer) {
-      initContactAvatar();
-    }
-
     initContactParticles();
   }
 
