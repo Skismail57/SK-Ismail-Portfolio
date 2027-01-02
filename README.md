@@ -46,7 +46,7 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
   </tr>
 </table>
 
-<sub>Next.js 16 renders the page and exports it to plain static files; React 19 supplies the components and TypeScript types the whole front end. The CSS stays hand-written and shared with the original design, so the look is unchanged. Three.js drives the WebGL scenes, Lottie the isometric illustrations, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a service worker keeps the site working offline.</sub>
+<sub>Next.js 16 renders the page and exports it to plain static files; React 19 supplies the components and TypeScript types the whole front end. The CSS stays hand-written and shared with the original design, so the look is unchanged. Three.js drives the About lock and the Contact globe, while the galaxy star-field is hand-written WebGL with no library at all; Lottie plays the isometric illustrations and Devicon supplies the tech icons shown on the page. The body fonts are self-hosted, but Orbitron is loaded from Google Fonts and Font Awesome from cdnjs, and a service worker keeps the site working offline.</sub>
 
 ### Backend
 
@@ -57,7 +57,7 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
   </tr>
 </table>
 
-<sub>Express middleware: <code>bcryptjs</code> (password hashing) · <code>express-session</code> (admin sessions) · <code>express-rate-limit</code> (brute-force protection) · <code>multer</code> (image uploads) · <code>cors</code> · <code>compression</code> · <code>body-parser</code> · <code>dotenv</code> · <code>geoip-lite</code> (anonymous visitor stats). Transactional email is sent through Resend's HTTPS API.</sub>
+<sub>Express middleware: <code>bcryptjs</code> (password hashing) · <code>express-session</code> (admin sessions) · <code>express-rate-limit</code> (brute-force protection) · <code>multer</code> (image uploads) · <code>cors</code> · <code>compression</code> · <code>body-parser</code> · <code>dotenv</code> · <code>geoip-lite</code> (visitor location lookup). Transactional email is sent through Resend's HTTPS API.</sub>
 
 ### Database
 
@@ -132,6 +132,7 @@ You need **Node.js 24 or newer** and a **MongoDB** database (a free MongoDB Atla
 ```sh
 npm ci                 # install the exact locked dependencies (once)
 copy .env.example .env # Windows;  use:  cp .env.example .env  on macOS/Linux
+npm run next:build     # build the site into out/ — the folder the server publishes
 npm start              # start the server, then open http://localhost:3000
 ```
 
@@ -164,7 +165,8 @@ The four browser commands above (`check-nav`, `check-overflow`, `audit-mobile`, 
 | React 19 | The component model behind the page: every section, and every piece of interactive behaviour, is a component. |
 | TypeScript | Type-checks the whole front end. The page, its components and the build config are `.tsx` / `.ts`. |
 | HTML / CSS / JavaScript | The markup, the styling and the browser behaviour. The CSS is still hand-written and shared with the original design, so the look is unchanged. |
-| Three.js | Draws the 3D WebGL layer: the galaxy star-field, the animated lock in the About section and the glowing card effects, all rendered by the graphics card. |
+| Three.js | Draws the heavier 3D layer: the animated lock in the About section and the holographic globe, satellites and data streams in the Contact section, all rendered by the graphics card. It is pulled in lazily from `public/vendor/three.module.js`, so the ~2 MB never enters the main bundle. |
+| WebGL, no library | The galaxy star-field behind the page. [galaxy-stars.js](public/galaxy-stars.js) is hand-written WebGL — it talks to the graphics card directly and does not use Three.js. |
 | Lottie | Plays the small isometric illustrations next to Experience and Qualification. |
 | Font Awesome | The line icons used in buttons and headings. |
 | Node.js 24 | Runs the server-side code. |
@@ -175,7 +177,7 @@ The four browser commands above (`check-nav`, `check-overflow`, `audit-mobile`, 
 | express-rate-limit | Slows down anyone hammering the API, which blocks brute-force login attempts. |
 | multer | Handles image uploads from the admin panel. |
 | Resend (HTTPS API) | Sends the login verification code and the contact-form notification emails. Render's free tier blocks normal mail ports, so mail goes over the normal web port instead. |
-| geoip-lite | Turns a visitor's IP address into a country and city for the anonymous visitor statistics. |
+| geoip-lite | Turns a visitor's IP address into a country and city for the visitor statistics. |
 | Sharp | Runs only on my machine, never on the website. It resizes and converts the photographs. |
 | Render | The host. Every time I push a change to GitHub, Render rebuilds and puts the new version live. |
 | Netlify / Vercel | Alternative hosts, configured but not the primary one. |
@@ -283,30 +285,29 @@ All four browser scripts serve the built site out of `out/` over a local HTTP se
 | [User.js](models/User.js) | The admin account: hashed password, email, role. |
 | [Contact.js](models/Contact.js) | One row per contact-form message. |
 | [Project.js](models/Project.js) | One row per project: title, category, description, tech used, links, image, order. |
-| [Analytics.js](models/Analytics.js) | One row per anonymous visit, for the visitor statistics. |
+| [Analytics.js](models/Analytics.js) | One row per counted visit, for the visitor statistics. |
 | [Email.js](models/Email.js) | A log of the emails the site has sent. |
 
 ### `utils/`, `migrations/` and `test/`
 
 | File | What it is for |
 | --- | --- |
-| [visitorTracking.js](utils/visitorTracking.js) | Counts a visit once per visitor, ignores bots and static files, and stores only anonymous details. |
+| [visitorTracking.js](utils/visitorTracking.js) | Counts a visit once per visitor, ignores bots and static files, and records the visitor's IP address, browser (user-agent), the page visited, and the country and city that geoip-lite derives from the IP. |
 | `backup.js`, `migration.js`, `queryOptimizer.js` | The admin helpers: database backups, running migrations, and keeping slow queries fast. |
 | [001-initial-setup.js](migrations/001-initial-setup.js) | The first database migration. |
 | `server-smoke.test.js`, `visitor-tracking.test.js` | The automated tests run by `npm test`. |
 
-### `public/` — the icon and asset library
+### `public/` — the asset library
+
+Next.js copies this folder into `out/` untouched and the server serves it from the site root, so `public/fonts/poppins-400.woff2` is reached as `/fonts/poppins-400.woff2`. Every asset folder lives inside `public/`.
 
 | File | What it is for |
 | --- | --- |
+| [galaxy-stars.js](public/galaxy-stars.js) | The star-field behind the whole page. Hand-written WebGL — it talks to the graphics card directly and does not use Three.js. |
+| [sw.js](public/sw.js) | The service worker: caches the site so repeat visits load faster, and serves the `unplugged/` page when the server cannot be reached. |
 | `icons/*.svg` | The official brand icons for the Tech Stack section (Devicon set), each with an original colour version. |
 | `icons/skills/*` | The six skill illustrations, plus the neon social icons. |
 | `icons/nav/*`, `icons/social/*` | The small navigation and social icons. |
-
-### `assets/`, `vendor/`, `fonts/`, `videos/`, `images/` and `resume/`
-
-| File | What it is for |
-| --- | --- |
 | `assets/lottie/experience.js`, `assets/lottie/study.js` | The two isometric animations. |
 | `vendor/three.module.js`, `vendor/three.core.js`, `vendor/lottie.min.js` | Three.js and Lottie, stored inside the project rather than loaded from someone else's server. |
 | `fonts/*.woff2` | The self-hosted font files. |
@@ -314,12 +315,11 @@ All four browser scripts serve the built site out of `out/` over a local HTTP se
 | `images/*` | The profile photo, project covers and certificate scans, as WebP with PNG fallbacks. |
 | `resume/S_K_Ismail_Resume.pdf` | My CV. The Resume button downloads this file. |
 
-### `unplugged/`, `unplugged-404-v1.0.0/`, `404 Unplugged/`, `Animated Login Lamp/`
+### `unplugged/`, `404 Unplugged/` and `Animated Login Lamp/`
 
 | Folder | What it is for |
 | --- | --- |
 | `unplugged/` | The friendly offline / not-found page. No internet, no computer. Plug the cable back in and the page comes to life. |
-| `unplugged-404-v1.0.0/` | The packaged, reusable version of that page, with its own README and licence. |
 | `404 Unplugged/` | The server-side wiring that serves the unplugged page for unknown addresses. |
 | `Animated Login Lamp/` | A standalone animation-study project: a desk lamp you switch on by pulling its cord. Kept here as a separate experiment. |
 
@@ -391,7 +391,7 @@ Under the hood [ProjectsSection.tsx](components/ProjectsSection.tsx) asks the se
 | Projects | Add, edit, reorder and delete the project cards. |
 | Gallery | Manage the certificates and awards shown in the carousel. |
 | Messages | Read the contact-form messages that visitors send. |
-| Visitor statistics | Anonymous counts of visits, countries and pages — no cookies, no trackers, no personal data. |
+| Visitor statistics | Counts of visits, countries and pages. The server records the visitor's IP address, browser, page and location; the page also beacons Core Web Vitals speed measurements to `/api/rum`. No cookies and no third-party analytics — the data is collected by this server, not by an analytics company. |
 | Backups and migrations | Save a copy of the database, or apply a schema change safely. |
 
 The admin pages are marked `noindex`, never cached by the browser, and the sign-in route is rate-limited on top of the second factor.
@@ -410,7 +410,9 @@ git push
 
 Wait about a minute, then refresh the live address. Progress is visible on the host's Deployments tab.
 
-One-time setup, in the browser: create a Render **Web Service** from this repository. Render reads `package.json` on its own — the build command is `npm ci`, the start command is `npm start`, and the health check is `/api/health`. Add every variable from `.env.example` in the service's Environment tab, using a MongoDB Atlas connection string and a long random session secret. The included `keepalive.yml` workflow then keeps the free instance awake.
+One-time setup, in the browser: create a Render **Web Service** from this repository. Set the build command to `npm ci --include=dev && npm run next:build`, the start command to `npm start`, and the health check to `/api/health`.
+
+The `--include=dev` is not optional. Render installs with `NODE_ENV=production`, which makes a plain `npm ci` skip dev dependencies — and Next.js and TypeScript are both dev dependencies, so the build would have nothing to compile with. The build also has to produce `out/`, because that exported folder — not the repository root — is what the server publishes.
 
 Never commit `.env`. Generate a fresh session secret with:
 
@@ -428,7 +430,7 @@ If the live address ever changes, update it in the header of this README.
 
 **Your IP address.** A site like this never reveals it. The files sit on the host's servers around the world and visitors only ever connect to those. Your home connection is not involved once the site is published.
 
-**Your visitors' privacy.** The fonts are bundled inside the site rather than loaded from Google's servers, so no outside company sees who visits. There are no trackers, no analytics scripts and no cookies. The visitor statistics are counted on my own server and stored without personal details.
+**Your visitors' privacy.** The visitor statistics are counted on my own server rather than by an analytics company, and ordinary visitors get no cookie and are not followed across other sites. What the server does record for each counted visit is the IP address, the browser (user-agent), the page visited, the country and city that geoip-lite derives from the IP, and the time. The page also beacons load-speed measurements — TTFB, FCP, LCP and CLS — to `/api/rum`. Two third-party servers are called by the browser directly: Google Fonts (for Orbitron) and cdnjs (for Font Awesome). Everything else is self-hosted.
 
 **Secrets.** Passwords are hashed and never stored in readable form; API keys and the session secret live only in the host's environment settings; the database backups are excluded from Git because they contain real records.
 
