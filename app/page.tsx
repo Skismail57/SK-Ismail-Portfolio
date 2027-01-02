@@ -11,6 +11,7 @@ import FooterSection from '../components/FooterSection';
 import BackgroundVideos from '../components/BackgroundVideos';
 import GlowEffects from '../components/GlowEffects';
 import TypingEffects from '../components/TypingEffects';
+import Preloader from '../components/Preloader';
 import EncryptionLock from '../components/EncryptionLock';
 import AnchorNavFocus from '../components/AnchorNavFocus';
 import ScrollEffects from '../components/ScrollEffects';
@@ -38,6 +39,7 @@ import ServiceWorkerRegistration from '../components/ServiceWorkerRegistration';
 // entrance/tooltips and the contact form. BackgroundVideos owns the deferred
 // background clips and the hero clip; GlowEffects owns the Experience/
 // Qualification glow, Lottie and stagger; TypingEffects owns the hero typewriter;
+// Preloader owns the full-screen loader;
 // EncryptionLock owns the About lock; AnchorNavFocus owns in-page focus;
 // ScrollEffects owns the scroll-progress ring, the back-to-top arrow and the
 // active-section highlight; RevealObserver owns the reveal animations;
@@ -229,6 +231,11 @@ export default function Page() {
       {/* Page-wide behaviour: the hero role typewriter, started when the loader
           dispatches 'preloader:done'. Renders nothing of its own. */}
       <TypingEffects />
+
+      {/* Page-wide behaviour: the full-screen loader. Owns the #preloader DOM and
+          hands the page over by dispatching 'preloader:done'. Renders nothing of
+          its own. */}
+      <Preloader />
 
       {/* Page-wide behaviour: focus management for in-page `#` navigation.
           Renders nothing of its own. */}

@@ -101,9 +101,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* The behaviour layer, loaded from /public in the same order as
             index.html:980-1002 so every effect, animation and interaction is
             byte-for-byte the original implementation. three-d-effects.js owns
-            the 3D tilt/glow layer; preloader.js hands the page over last (its
-            `preloader:done` event is what starts the hero typing); script.js has
-            been fully ported and now holds no behaviour (kept as a tombstone).
+            the 3D tilt/glow layer; script.js has been fully ported and now holds
+            no behaviour (kept as a tombstone). The preloader is a client
+            component too (components/Preloader.tsx) — its `preloader:done` event
+            is what starts the hero typing.
             The projects renderer, the gallery, the tech-icon tooltips/entrance,
             the contact form, the Experience/Qualification glow + Lottie +
             stagger, the deferred background clips, the hero typewriter, the About
@@ -125,7 +126,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="three-scenes-idle-loader" strategy="afterInteractive">
           {THREE_SCENES_IDLE_LOADER}
         </Script>
-        <Script id="preloader-script" src="/preloader.js?v=3" strategy="afterInteractive" />
       </body>
     </html>
   );
