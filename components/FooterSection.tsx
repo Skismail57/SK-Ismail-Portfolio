@@ -4,12 +4,8 @@
  * FooterSection — port of index.html:864–945.
  *
  * Markup is byte-for-byte identical (image paths rebased from `public/…` to
- * root-absolute `/…`). The only behaviour the original footer owned was the
- * inline `#footerYear` script; it is reproduced here with a mount effect so the
- * copyright year is always the visitor's current year, exactly as before.
+ * root-absolute `/…`). The copyright year is fixed at 2026.
  */
-
-import { useEffect } from 'react';
 
 const QUICK_LINKS = [
   { href: '#home', label: 'Home' },
@@ -24,11 +20,6 @@ const QUICK_LINKS = [
 ];
 
 export default function FooterSection() {
-  useEffect(() => {
-    const y = document.getElementById('footerYear');
-    if (y) y.textContent = String(new Date().getFullYear());
-  }, []);
-
   return (
     <footer className="footer" id="footer">
       <div className="footer-wrap">
@@ -105,7 +96,7 @@ export default function FooterSection() {
 
         {/* Bottom bar */}
         <div className="footer-bottom">
-          <span>&copy; <span id="footerYear"></span> <b>S K Ismail</b>. All rights reserved.</span>
+          <span>&copy; 2026 <b>S K Ismail</b>. All rights reserved.</span>
           <a className="footer-top" href="#home" aria-label="Back to top"><i className="fa-solid fa-chevron-up"></i> Back to top</a>
           <span>Designed with <i className="fa-solid fa-heart footer-heart"></i> by <span className="footer-accent">S K Ismail</span></span>
         </div>
