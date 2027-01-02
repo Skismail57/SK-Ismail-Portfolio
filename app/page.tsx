@@ -17,6 +17,7 @@ import ScrollEffects from '../components/ScrollEffects';
 import RevealObserver from '../components/RevealObserver';
 import SmoothScroll from '../components/SmoothScroll';
 import TiltEffects from '../components/TiltEffects';
+import Gallery3DEffects from '../components/Gallery3DEffects';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -33,7 +34,7 @@ import TiltEffects from '../components/TiltEffects';
 // ScrollEffects owns the scroll-progress ring, the back-to-top arrow and the
 // active-section highlight; RevealObserver owns the reveal animations;
 // SmoothScroll owns in-page smooth scrolling; TiltEffects owns the hero-name and
-// skills-card 3D tilt.
+// skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel.
 export default function Page() {
   return (
     <>
@@ -238,6 +239,12 @@ export default function Page() {
       {/* Page-wide behaviour: the pointer-tracked 3D tilt on the hero name and
           the skills cards. Renders nothing of its own. */}
       <TiltEffects />
+
+      {/* Gallery behaviour: the coverflow carousel layered over the gallery
+          items. Mounted after GallerySection so the carousel is set up first,
+          matching the original script.js → three-d-effects.js order. Renders
+          nothing of its own. */}
+      <Gallery3DEffects />
     </>
   );
 }

@@ -285,7 +285,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             still carries the old behaviour. */}
         <Script id="script" src="/script.js?v=124" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
-        <Script id="three-d-effects" src="/three-d-effects.js?v=17" strategy="afterInteractive" />
+        <Script id="three-d-effects" src="/three-d-effects.js?v=18" strategy="afterInteractive" />
         <Script id="three-scenes-idle-loader" strategy="afterInteractive">
           {THREE_SCENES_IDLE_LOADER}
         </Script>
