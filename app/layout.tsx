@@ -43,8 +43,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('pl-lock');setTimeout(function(){document.documentElement.classList.remove('pl-lock')},15000)",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* The preloader's readout is set in Orbitron, which is not self-hosted. */}
@@ -63,13 +68,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="dark-mode">
-        {/* Runs before the page paints so nothing is visible until the loader
-            hands over. The 15s timeout is the safety net that keeps a broken
-            loader script from leaving the site black. */}
-        <Script id="preloader-lock" strategy="beforeInteractive">
-          {`document.documentElement.classList.add('pl-lock');setTimeout(function(){document.documentElement.classList.remove('pl-lock')},15000)`}
-        </Script>
-
         {/* Fixed galaxy star-field layer — the WebGL star sphere. The canvas and
             the script that drives it are the original pair, untouched: the script
             is loaded from /public as a plain file (not bundled) so React's

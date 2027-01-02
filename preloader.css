@@ -3,7 +3,7 @@
    ===================================================================== */
 /* While the loader runs, hide the rest of the page (navbar, counters, etc.) */
 html.pl-lock{background:#000}
-html.pl-lock body > *:not(#preloader){visibility:hidden !important}
+html.pl-lock body > *:not(#preloader){visibility:hidden !important;opacity:0 !important}
 
 #preloader{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;opacity:1;transition:opacity .5s ease,background .8s ease}
 #preloader.is-done{opacity:0;pointer-events:none}
