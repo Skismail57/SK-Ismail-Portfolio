@@ -30,5 +30,6 @@
 //   Mobile menu toggle + header scrolled state
 //     → components/Navbar.tsx (sole owner of the `scrolled` class)
 //
-// app/layout.tsx still loads this file so the request set is unchanged; it is a
-// no-op. See the migration notes in app/page.tsx.
+// Nothing loads this file any more: app/layout.tsx no longer emits a <script>
+// tag for it, so it is never even requested. See the migration notes in
+// app/page.tsx.

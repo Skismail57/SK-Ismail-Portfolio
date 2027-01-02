@@ -78,13 +78,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         {children}
 
-        {/* The behaviour layer, loaded from /public in the same order as
-            index.html:980-1002 so every effect, animation and interaction is
-            byte-for-byte the original implementation. three-d-effects.js owns
-            the 3D tilt/glow layer; script.js has been fully ported and now holds
-            no behaviour (kept as a tombstone). The preloader is a client
-            component too (components/Preloader.tsx) — its `preloader:done` event
-            is what starts the hero typing.
+        {/* The last behaviour layer, loaded from /public in the same order as the
+            original index.html:980-1002. Only the galaxy star-field is still
+            fetched as a plain script, so it stays out of the bundle and React's
+            StrictMode double-mount can never start a second render loop.
+            script.js and three-d-effects.js are fully ported and now hold no
+            behaviour, so their `<Script>` tags were removed: the no-op tombstones
+            in /public are never requested. The preloader is a client component
+            too (components/Preloader.tsx) — its `preloader:done` event is what
+            starts the hero typing.
             The projects renderer, the gallery, the tech-icon tooltips/entrance,
             the contact form, the Experience/Qualification glow + Lottie +
             stagger, the deferred background clips, the hero typewriter, the About
@@ -95,16 +97,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             GlowEffects.tsx, BackgroundVideos.tsx, TypingEffects.tsx,
             EncryptionLock.tsx, AnchorNavFocus.tsx, ScrollEffects.tsx,
             RevealObserver.tsx, SmoothScroll.tsx) and no longer need a /public
-            script. The version bump forces clients past any cached script.js that
-            still carries the old behaviour. The inline behaviour scripts that
-            used to sit in this file are client components too (AboutReadMore.tsx,
+            script. The inline behaviour scripts that used to sit in this file are
+            client components too (AboutReadMore.tsx,
             ProjectsChips.tsx, RumBeacon.tsx, ServiceWorkerRegistration.tsx), so
             their <Script> tags are gone; the WebGL 3D layer and the idle-loader
             that booted it are now components/ThreeScenes.tsx, which still fetches
             the vendored Three.js lazily under the same reduced-motion/WebGL gate. */}
-        <Script id="script" src="/script.js?v=124" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
-        <Script id="three-d-effects" src="/three-d-effects.js?v=21" strategy="afterInteractive" />
       </body>
     </html>
   );

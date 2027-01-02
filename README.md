@@ -34,6 +34,9 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
 
 <table>
   <tr>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=nextjs" width="48" height="48" alt="Next.js" /><br>Next.js</td>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" /><br>React</td>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br>TypeScript</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML5" /><br>HTML5</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS3" /><br>CSS3</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" /><br>JavaScript</td>
@@ -43,7 +46,7 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
   </tr>
 </table>
 
-<sub>Hand-written HTML/CSS/JavaScript — no framework. Three.js drives the WebGL scenes, Lottie the isometric illustrations, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a hand-written service worker keeps the site working offline.</sub>
+<sub>Next.js 16 renders the page and exports it to plain static files; React 19 supplies the components and TypeScript types the whole front end. The CSS stays hand-written and shared with the original design, so the look is unchanged. Three.js drives the WebGL scenes, Lottie the isometric illustrations, and Devicon supplies the tech icons shown on the page. Fonts are self-hosted and a service worker keeps the site working offline.</sub>
 
 ### Backend
 
@@ -71,13 +74,15 @@ This is the exact stack the portfolio is built on, end to end — the page, the 
 
 <table>
   <tr>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=nextjs" width="48" height="48" alt="Next.js" /><br>Next.js</td>
+    <td align="center" width="92"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br>TypeScript</td>
     <td align="center" width="92"><img src="https://skillicons.dev/icons?i=npm" width="48" height="48" alt="npm" /><br>npm</td>
     <td align="center" width="92"><img src="https://cdn.simpleicons.org/nodemon" width="42" height="42" alt="Nodemon" /><br>Nodemon</td>
     <td align="center" width="92"><img src="https://cdn.simpleicons.org/sharp" width="42" height="42" alt="Sharp" /><br>Sharp</td>
   </tr>
 </table>
 
-<sub>npm for dependencies and scripts · Nodemon for auto-restart while developing · Sharp (local only) generates the WebP images and resized widths.</sub>
+<sub>Next.js builds the page into `out/` (`npm run next:build`) and type-checks it with TypeScript in the same step · npm for dependencies and scripts · Nodemon for auto-restart while developing · Sharp (local only) generates the WebP images and resized widths.</sub>
 
 ### DevOps & Hosting
 
@@ -136,6 +141,8 @@ Fill in `.env` before starting. The admin account is only created when `DEFAULT_
 | --- | --- |
 | `npm start` | Runs the site and the API on `http://localhost:3000`. |
 | `npm run dev` | The same, but restarts by itself every time a file changes. |
+| `npm run next:build` | Builds the Next.js site into `out/` — the HTML the server actually publishes. |
+| `npm run next:dev` | Runs the Next.js dev server on its own, with hot reload, for front-end work. |
 | `npm run optimize-images` | Prepares the photographs (see section 6). |
 | `npm run check` | Checks every JavaScript file for syntax mistakes. |
 | `npm test` | Runs the unit and backend smoke tests. |
@@ -147,7 +154,10 @@ Fill in `.env` before starting. The admin account is only created when `DEFAULT_
 
 | Tool | What it actually does here |
 | --- | --- |
-| HTML / CSS / JavaScript | The site itself. No framework — the whole page is hand-written, which keeps it small and makes the look entirely mine. |
+| Next.js 16 | Builds the page. It renders the App Router tree to plain HTML/CSS at build time (into `out/`) and hydrates it in the browser, so what ships is still just static files. |
+| React 19 | The component model behind the page: every section, and every piece of interactive behaviour, is a component. |
+| TypeScript | Type-checks the whole front end. The page, its components and the build config are `.tsx` / `.ts`. |
+| HTML / CSS / JavaScript | The markup, the styling and the browser behaviour. The CSS is still hand-written and shared with the original design, so the look is unchanged. |
 | Three.js | Draws the 3D WebGL layer: the galaxy star-field, the animated lock in the About section and the glowing card effects, all rendered by the graphics card. |
 | Lottie | Plays the small isometric illustrations next to Experience and Qualification. |
 | Font Awesome | The line icons used in buttons and headings. |
@@ -201,17 +211,11 @@ Short explanations of the concepts a developer would look for.
 
 | File | What it is for |
 | --- | --- |
-| [index.html](index.html) | The whole website: every section, in order, in one file. |
-| [style.css](style.css) | The main look — colours, layout, cards, buttons, glow effects and animations. |
-| [gallery.css](gallery.css) | Styling for the certificate carousel and the lightbox. |
-| [preloader.css](preloader.css) / [preloader.js](preloader.js) | The loading animation that plays before the page appears. |
-| [script.js](script.js) | The main behaviour: mobile menu, role text animation, project cards and filters, counters, gallery, and the fallback project list. |
-| [contact-handler.js](contact-handler.js) | The contact form — validation, sending it to `/api/contact`, and the on-page reply. |
-| [galaxy-stars.js](galaxy-stars.js) | The drifting star-field behind the whole page, drawn on a canvas. |
-| [three-scenes.js](three-scenes.js) | The WebGL effects: one renderer per section, built lazily when that section scrolls into view. |
-| [three-d-effects.js](three-d-effects.js) | The shared 3D tilt and glare effect used on cards and headings. |
-| [sw.js](sw.js) | The service worker: faster repeat visits, and the offline page when the server is unreachable. |
-| [auth-fonts.css](auth-fonts.css) | The fonts used by the password-reset and verification pages. |
+| [style.css](style.css) | The main look — colours, layout, cards, buttons, glow effects and animations. Imported by `app/layout.tsx` and folded into the build. |
+| [gallery.css](gallery.css) | Styling for the certificate carousel and the lightbox. Also imported by `app/layout.tsx`. |
+| [preloader.css](preloader.css) | The styling for the loading animation that plays before the page appears. |
+| [next.config.ts](next.config.ts) | The Next.js settings: static export into `out/`, unoptimized images (the markup ships its own `<picture>`/`srcset`), strict mode. |
+| [tsconfig.json](tsconfig.json) | The TypeScript settings for the app. |
 | [package.json](package.json) | The project's ID card: its name, the `npm run` commands, and the outside code it needs. |
 | [package-lock.json](package-lock.json) | Records the exact versions installed, so the site builds identically on any machine. Never edited by hand. |
 | [.env.example](.env.example) | A template listing every setting the server expects. Copy it to `.env` and fill it in. |
@@ -222,6 +226,16 @@ Short explanations of the concepts a developer would look for.
 | [.netlifyignore](.netlifyignore) / [.vercelignore](.vercelignore) | Files the two alternative hosts should not upload. |
 | [.gitattributes](.gitattributes) | Keeps line endings consistent across machines. |
 | README.md | This file. |
+
+The original single-file site (`index.html`, `script.js`, `three-d-effects.js`, `three-scenes.js`, `galaxy-stars.js`, `preloader.js`, `contact-handler.js`, `sw.js`, `auth-fonts.css`) no longer sits at the repo root: each one is either fully ported into a React component under `components/` or now lives only under `public/` where the server serves it. The three stylesheets above stay at the root because `app/layout.tsx` imports them directly.
+
+### `app/` and `components/` — the page itself
+
+| File | What it is for |
+| --- | --- |
+| [layout.tsx](app/layout.tsx) | The page shell: the `<title>`/`<meta>` metadata, the three stylesheets, the fixed galaxy canvas and the one `/public` script that is left. |
+| [page.tsx](app/page.tsx) | The page, assembled in order (header → hero → About → … → footer), followed by the behaviour components that are mounted with it. |
+| `components/*.tsx` | One file per section (Navbar, AboutSection, ExperienceSection, TechStackSection, SkillsSection, QualificationSection, ProjectsSection, GallerySection, ContactSection, FooterSection) and one per behaviour (Preloader, EncryptionLock, TiltEffects, Gallery3DEffects, ProjectCoverEffects, ContactAvatarTilt, ContactParticles, ThreeScenes, ScrollEffects, RevealObserver, SmoothScroll, GlowEffects, BackgroundVideos, TypingEffects, AnchorNavFocus, AboutReadMore, ProjectsChips, RumBeacon, ServiceWorkerRegistration). Most render nothing — they only attach an effect. |
 
 ### `.github/workflows/`
 
@@ -302,12 +316,12 @@ Short explanations of the concepts a developer would look for.
 
 ## 5. Changing the words
 
-Almost every word on the site lives directly in [index.html](index.html). Open it, find the text you want to change, edit it between the tags, save, and refresh.
+Almost every word on the site lives in the section components under `components/` — the hero and the top of the page are in [page.tsx](app/page.tsx), the About copy in [AboutSection.tsx](components/AboutSection.tsx), the footer in [FooterSection.tsx](components/FooterSection.tsx), and so on. Open the component for the section you want, find the text between the tags, edit it, save, and the dev server refreshes.
 
 Three rules so nothing breaks:
 
-- Keep the opening and closing tags around your text (`<p>your text</p>`).
-- If your text contains `&` or `<`, write `&amp;` and `&lt;` instead.
+- Keep the opening and closing tags around your text (`<p>your text</p>` — the same tags, now in JSX).
+- Watch the characters JSX gives a special meaning to: `{`, `}`, `<` and `&`. If you need one as literal text, escape it (`{'{'}` or `&amp;`).
 - Only edit the text, never the attributes like `id="about"` or `href="#contact"` — the menu and the styling are wired to them.
 
 The **projects** are the exception. They are stored in the database and can be edited without touching any code (see section 8).
@@ -329,10 +343,10 @@ Worth knowing: enlarging a photo cannot add detail the camera never captured. Th
 
 The button already works: it downloads `resume/S_K_Ismail_Resume.pdf`.
 
-To use a newer copy, replace that file keeping the same name. To use a different name or location, update this line in [index.html](index.html):
+To use a newer copy, replace that file keeping the same name. To use a different name or location, update this line in [page.tsx](app/page.tsx) (the Contact section has a second link to the same file in [ContactSection.tsx](components/ContactSection.tsx)):
 
-```html
-<a href="resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" class="btn btn--secondary">
+```jsx
+<a href="/resume/S_K_Ismail_Resume.pdf" download="S_K_Ismail_Resume.pdf" className="btn btn--secondary">
 ```
 
 Remove the whole `<a>` block to hide the button.
@@ -347,7 +361,7 @@ Projects are managed from the admin panel, not from code.
 2. Open the Projects tab and add a project: title, category, description, the tech used, a cover image, and the links.
 3. Save. The card appears on the site immediately.
 
-Under the hood the page asks the server for `/api/projects` when it loads. If the server is not reachable, the copy built into [script.js](script.js) is shown instead, so the section is never empty — it just will not show your newest edits until the server is back.
+Under the hood [ProjectsSection.tsx](components/ProjectsSection.tsx) asks the server for `/api/projects` when it loads. If the server is not reachable, the copy bundled into that component is shown instead, so the section is never empty — it just will not show your newest edits until the server is back.
 
 | Field | What it does |
 | --- | --- |
