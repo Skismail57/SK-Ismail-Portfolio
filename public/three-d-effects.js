@@ -1,17 +1,18 @@
 /**
  * three-d-effects.js — shared 3D interaction layer for the portfolio.
  *
- * Pure vanilla, no dependencies. Provides pointer-tracked 3D tilt with a
- * mouse-following glare highlight and a dynamic shadow offset, driven by the
- * `--mx`, `--my`, `--sh-x` and `--sh-y` custom properties that style.css reads.
+ * Pure vanilla, no dependencies. The effects left here write custom properties
+ * that style.css reads (for example the gallery coverflow's `--cf-*` and the
+ * contact avatar's `--av-*`) plus rAF-gated transforms, so they never have to
+ * fight the CSS cascade.
  *
  * Gating: the module is a no-op when the visitor asks for reduced motion, and
  * pointer-only effects are additionally gated to fine pointers (desktop) so
  * touch visitors keep the flat, static design.
  *
- * Sections covered: Hero name, About (CSS only), My Skills, Qualification,
- * Gallery, Contact and Projects. (Contact is shapes-only and Projects is
- * cover-parallax-only — their other effects are pure CSS in style.css.)
+ * Still owned here: the Gallery coverflow, the Projects cover parallax, the
+ * Contact avatar tilt and the Contact particle burst. The hero-name and
+ * skills-card tilt have moved to components/TiltEffects.tsx.
  */
 (function () {
   'use strict';
@@ -26,109 +27,6 @@
 
   /* Hero-name tilt and skills-card tilt moved to
      components/TiltEffects.tsx. The shared bindTilt helper went with them. */
-
-  /* ---------------------------------------------------------
-     Qualification — flip cards
-
-     Each entry only ships one face, so a detail face is generated at runtime
-     from that same entry (icon, title, institution, year) rather than being
-     duplicated in the markup. The generated card keeps the exact position of
-     the original column, so the responsive grid ordering still applies.
-     --------------------------------------------------------- */
-  function buildQualificationCard(col) {
-    var titleEl = col.querySelector('.qualification-title');
-    var subEl = col.querySelector('.qualification-subtitle');
-    var calEl = col.querySelector('.qualification-calendar');
-    var iconEl = col.querySelector('.qualification-logo i');
-
-    var titleHTML = titleEl ? titleEl.innerHTML : '';
-    var subText = subEl ? subEl.textContent : '';
-    var calText = calEl ? calEl.textContent : '';
-    var iconClass = iconEl ? iconEl.className : 'fas fa-award';
-
-    var card = document.createElement('div');
-    card.className = 'qualification-card';
-
-    var flip = document.createElement('div');
-    flip.className = 'qualification-flip';
-
-    var front = document.createElement('div');
-    front.className = 'qualification-face qualification-front';
-    while (col.firstChild) front.appendChild(col.firstChild);
-
-    var back = document.createElement('div');
-    back.className = 'qualification-face qualification-back';
-
-    var label = document.createElement('span');
-    label.className = 'qualification-back-label';
-    label.textContent = 'Details';
-
-    var logo = document.createElement('div');
-    logo.className = 'qualification-logo';
-    var icon = document.createElement('i');
-    icon.className = iconClass;
-    logo.appendChild(icon);
-
-    var title = document.createElement('p');
-    title.className = 'qualification-back-title';
-    title.innerHTML = titleHTML;
-
-    var sub = document.createElement('p');
-    sub.className = 'qualification-back-sub';
-    sub.textContent = subText;
-
-    var cal = document.createElement('p');
-    cal.className = 'qualification-back-cal';
-    cal.textContent = calText;
-
-    back.appendChild(label);
-    back.appendChild(logo);
-    back.appendChild(title);
-    back.appendChild(sub);
-    back.appendChild(cal);
-
-    flip.appendChild(front);
-    flip.appendChild(back);
-    card.appendChild(flip);
-
-    return card;
-  }
-
-  function initQualificationFlips() {
-    var items = document.querySelectorAll('.qualification-data');
-
-    for (var i = 0; i < items.length; i++) {
-      var item = items[i];
-      if (item.dataset.flipReady === '1') continue;
-
-      // The entry text lives in whichever column holds the title; the other
-      // columns carry the timeline node and connector.
-      var col = null;
-      var kids = item.children;
-      for (var j = 0; j < kids.length; j++) {
-        if (kids[j].querySelector('.qualification-title')) {
-          col = kids[j];
-          break;
-        }
-      }
-      if (!col) continue;
-
-      item.dataset.flipReady = '1';
-      item.replaceChild(buildQualificationCard(col), col);
-    }
-
-    // Touch visitors have no hover, so a tap toggles the detail face instead.
-    if (!finePointer) {
-      var cards = document.querySelectorAll('.qualification-card');
-      for (var k = 0; k < cards.length; k++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            card.classList.toggle('is-flipped');
-          });
-        })(cards[k]);
-      }
-    }
-  }
 
   /* ---------------------------------------------------------
      Gallery — coverflow carousel, certificate flip, reflection and
@@ -651,7 +549,6 @@
       initContactAvatar();
     }
 
-    initQualificationFlips();
     initGallery3D();
     initContactParticles();
   }
