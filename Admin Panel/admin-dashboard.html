@@ -195,6 +195,13 @@ ul{margin:0;padding:0}
 
 /* tables */
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rwrap{position:relative;display:inline-flex}
+.rmenu{position:absolute;top:calc(100% + 8px);left:0;min-width:200px;background:var(--panel-solid);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;z-index:60;animation:pop .18s var(--ease) both}
+.rmenu[hidden]{display:none}
+.rmi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--fg);font:600 13.5px var(--f-body);text-decoration:none;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease)}
+.rmi:hover{background:var(--acc-soft)}
+.rmi .ic{color:var(--acc-2)}
+.rmi .ic.wa{color:#25d366}
 .field{position:relative;display:flex;align-items:center;flex:1;min-width:180px}
 .field .ic{position:absolute;left:12px;color:var(--mute);pointer-events:none}
 input,select,textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--raise);transition:border-color .2s,box-shadow .2s}
@@ -390,6 +397,7 @@ td.mono{font-family:var(--f-mono);font-size:12.5px}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="m21 16-5-5-8 8"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-8 8-8s8 3.600 8 8"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </defs></svg>
 
 <div class="app" id="app" data-collapsed="false" data-open="false">
@@ -558,6 +566,8 @@ const dom=()=>$('#view');
 const skel=(n=4)=>`<div class="grid kpis">${Array.from({length:n},()=>'<div class="panel" style="padding:16px"><div class="skel" style="height:96px"></div></div>').join('')}</div>`;
 const empty=(i,t,s,btn='')=>`<div class="empty">${ico(i)}<b>${esc(t)}</b><span>${esc(s)}</span>${btn}</div>`;
 const pageH=(t,s,right='')=>`<div class="page-h"><div><h2>${esc(t)}</h2><p>${esc(s)}</p></div>${right}</div>`;
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d=d.replace(/^0+/,'');if(d.length===10)d='91'+d;return d};
+document.addEventListener('click',e=>{if(e.target.closest('.rwrap'))return;document.querySelectorAll('.rmenu:not([hidden])').forEach(m=>{m.hidden=true;const r=m.closest('.rwrap')?.querySelector('#reply');if(r)r.setAttribute('aria-expanded','false')})});
 
 /* ---------- charts ---------- */
 function countUp(el,to,ms=900){if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='off'){el.textContent=fmt(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -630,12 +640,13 @@ V.messages=async el=>{el.innerHTML=skel(1);let list=await api('/api/contacts');l
   const drawL=()=>{const r=list.filter(c=>(f==='all'||stat(c)===f)&&(!q||[c.name,c.email,c.message].join(' ').toLowerCase().includes(q)));
     $('#ml',el).innerHTML=r.length?r.map(c=>`<button class="msg ${sel===c._id?'sel':''}" data-id="${esc(c._id)}"><div class="avatar">${esc(initials(c.name))}</div><div class="mt"><b><span>${esc(c.name)}</span>${isNew(c)?'<i class="unread-dot"></i>':''}<time>${when(tsOf(c))}</time></b><p>${esc(c.message)}</p></div></button>`).join(''):empty('mail','No messages','Nothing matches this filter.')};
   const drawD=()=>{const c=list.find(x=>x._id===sel),d=$('#md',el);if(!c){d.innerHTML=empty('mail','Select a message','Pick a conversation to read it.');return}
+    const wa=waNum(c.phone);
     d.innerHTML=`<button class="btn sm back" id="bk">${ico('chev','sm')}Back</button><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="avatar" style="width:52px;height:52px;border-radius:50%;font-size:18px">${esc(initials(c.name))}</div><div style="min-width:0;flex:1"><h3 style="font:600 18px var(--f-head)">${esc(c.name)}</h3><span class="hint" style="overflow-wrap:anywhere">${esc(c.email)}${c.phone?' · '+esc(c.phone):''}</span></div><span class="chip ${stat(c)==='new'?'info':stat(c)==='replied'?'good':''}">${esc(stat(c))}</span></div>
     <div class="hint">${ico('clock','sm')} ${tsOf(c)?esc(new Date(tsOf(c)).toLocaleString()):'—'}${c.location?.country?' · '+esc([c.location.city,c.location.country].filter(Boolean).join(', ')):''}</div><div class="mbody">${esc(c.message)}</div>
-    <div class="tools"><a class="btn pri" href="mailto:${encodeURIComponent(c.email||'')}?subject=Re: your message">${ico('send','sm')}Reply</a><button class="btn" data-st="read">Mark read</button><button class="btn" data-st="replied">Replied</button><button class="btn" data-st="archived">Archive</button></div>`};
+    <div class="tools"><div class="rwrap"><button class="btn pri" type="button" id="reply" aria-haspopup="menu" aria-expanded="false">${ico('send','sm')}Reply</button><div class="rmenu" id="rmenu" role="menu" hidden>${c.email?`<a class="rmi" role="menuitem" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Re: your message')}">${ico('mail','sm')}<span>Email</span></a>`:''}${wa?`<a class="rmi" role="menuitem" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi '+(c.name||'there')+', thanks for reaching out through my portfolio.')}" target="_blank" rel="noopener">${ico('whatsapp','sm wa')}<span>WhatsApp</span></a>`:''}</div></div><button class="btn" data-st="read">Mark read</button><button class="btn" data-st="replied">Replied</button><button class="btn" data-st="archived">Archive</button></div>`};
   const setSt=async(c,s)=>{const old=c.status;c.status=s;try{await api('/api/contacts/'+encodeURIComponent(c._id),{method:'PATCH',body:{status:s}});setUnread(list.filter(isNew).length)}catch(e){c.status=old;toast(e.message,'err')}drawL();drawD()};
   $('#ml',el).onclick=e=>{const b=e.target.closest('.msg');if(!b)return;sel=b.dataset.id;$('#inbox',el).dataset.pane='detail';const c=list.find(x=>x._id===sel);if(isNew(c))setSt(c,'read');drawL();drawD()};
-  $('#md',el).onclick=e=>{if(e.target.closest('#bk')){$('#inbox',el).dataset.pane='list';return}const b=e.target.closest('[data-st]');if(b)setSt(list.find(x=>x._id===sel),b.dataset.st)};
+  $('#md',el).onclick=e=>{if(e.target.closest('#bk')){$('#inbox',el).dataset.pane='list';return}if(e.target.closest('#reply')){const m=$('#rmenu',el);if(m){m.hidden=!m.hidden;e.target.closest('#reply').setAttribute('aria-expanded',String(!m.hidden))}return}if(e.target.closest('.rmi')){const m=$('#rmenu',el);if(m)m.hidden=true;$('#reply',el).setAttribute('aria-expanded','false');return}const b=e.target.closest('[data-st]');if(b)setSt(list.find(x=>x._id===sel),b.dataset.st)};
   $('#flt',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;$$('#flt button',el).forEach(x=>x.classList.toggle('on',x===b));drawL()};
   $('#q',el).oninput=e=>{q=e.target.value.toLowerCase();drawL()};
   $('#markall',el).onclick=async()=>{for(const c of list.filter(isNew))await setSt(c,'read');toast('All messages marked as read')};
