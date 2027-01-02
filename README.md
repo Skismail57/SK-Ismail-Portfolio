@@ -442,6 +442,29 @@ If the live address ever changes, update it in the header of this README.
 
 **Built and maintained by S K Ismail** · Bengaluru, India
 
-[GitHub](https://github.com/Skismail57) · [LinkedIn](https://www.linkedin.com/in/s-k-ismail-b5ba942b7) · [Email](mailto:shaikhmismail66@gmail.com)
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="170">
+      <a href="https://github.com/Skismail57" title="GitHub">
+        <img src="public/icons/nav/github.png" width="46" height="46" alt="GitHub" /><br>
+        <b>GitHub</b>
+      </a>
+    </td>
+    <td align="center" width="170">
+      <a href="https://www.linkedin.com/in/s-k-ismail-b5ba942b7" title="LinkedIn">
+        <img src="public/icons/nav/linkedin.png" width="46" height="46" alt="LinkedIn" /><br>
+        <b>LinkedIn</b>
+      </a>
+    </td>
+    <td align="center" width="170">
+      <a href="mailto:shaikhmismail66@gmail.com" title="Email">
+        <img src="public/icons/nav/gmail.png" width="46" height="46" alt="Email" /><br>
+        <b>Email</b>
+      </a>
+    </td>
+  </tr>
+</table>
 
 </div>
