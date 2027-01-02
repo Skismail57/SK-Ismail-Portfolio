@@ -1,9 +1,10 @@
 // About section — markup only, copied 1:1 from index.html:188-292.
 //
-// Everything that makes it work is left to the original scripts, exactly as
-// before: the encryption-lock state machine, the SVG/WebGL shackle animation and
-// the `#about .animated-role` typing effect all live in script.js (loaded from
-// /public), which drives the `#encryptionLock` / `#aboutContent` ids below.
+// The encryption-lock state machine (including the SVG/WebGL shackle animation
+// and the `#about .animated-role` typing it starts) now lives in
+// components/EncryptionLock.tsx, which drives the `#encryptionLock` /
+// `#aboutContent` ids below. The `#aboutEncryption` background clip is owned by
+// components/BackgroundVideos.tsx.
 export default function AboutSection() {
   return (
     <section id="about">

@@ -267,15 +267,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         {/* The behaviour layer, loaded from /public in the same order as
             index.html:980-1002 so every effect, animation and interaction is
-            byte-for-byte the original implementation. script.js owns reveals,
-            the typing effects and the shared scroll handler; three-d-effects.js
-            owns the 3D tilt/glow layer; preloader.js hands the page over last
-            (its `preloader:done` event is what starts the hero typing). The
-            projects renderer, the gallery, the tech-icon tooltips/entrance and
-            the contact form are client components (components/ProjectsSection.tsx,
-            GallerySection.tsx, TechStackSection.tsx, ContactSection.tsx) and no
-            longer need a /public script. */}
-        <Script id="script" src="/script.js?v=122" strategy="afterInteractive" />
+            byte-for-byte the original implementation. script.js owns the
+            reveal observer, the shared scroll handler and smooth scrolling;
+            three-d-effects.js owns the 3D tilt/glow layer; preloader.js hands
+            the page over last (its `preloader:done` event is what starts the
+            hero typing). The projects renderer, the gallery, the tech-icon
+            tooltips/entrance, the contact form, the Experience/Qualification
+            glow + Lottie + stagger, the deferred background clips, the hero
+            typewriter, the About encryption lock and in-page focus are client
+            components (components/ProjectsSection.tsx, GallerySection.tsx,
+            TechStackSection.tsx, ContactSection.tsx, GlowEffects.tsx,
+            BackgroundVideos.tsx, TypingEffects.tsx, EncryptionLock.tsx,
+            AnchorNavFocus.tsx) and no longer need a /public script. */}
+        <Script id="script" src="/script.js?v=123" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
         <Script id="three-d-effects" src="/three-d-effects.js?v=16" strategy="afterInteractive" />
         <Script id="three-scenes-idle-loader" strategy="afterInteractive">

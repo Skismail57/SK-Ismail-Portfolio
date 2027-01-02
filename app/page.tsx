@@ -10,6 +10,9 @@ import ContactSection from '../components/ContactSection';
 import FooterSection from '../components/FooterSection';
 import BackgroundVideos from '../components/BackgroundVideos';
 import GlowEffects from '../components/GlowEffects';
+import TypingEffects from '../components/TypingEffects';
+import EncryptionLock from '../components/EncryptionLock';
+import AnchorNavFocus from '../components/AnchorNavFocus';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -20,7 +23,9 @@ import GlowEffects from '../components/GlowEffects';
 // ProjectsSection, GallerySection, TechStackSection and ContactSection are the
 // client components: they own the projects renderer, the gallery, the tech-icon
 // entrance/tooltips and the contact form. BackgroundVideos owns the deferred
-// background clips and the hero clip for the whole page.
+// background clips and the hero clip; GlowEffects owns the Experience/
+// Qualification glow, Lottie and stagger; TypingEffects owns the hero typewriter;
+// EncryptionLock owns the About lock; AnchorNavFocus owns in-page focus.
 export default function Page() {
   return (
     <>
@@ -197,6 +202,18 @@ export default function Page() {
           illustrations and the card-column stagger of the Experience and
           Qualification sections. Renders nothing of its own. */}
       <GlowEffects />
+
+      {/* Page-wide behaviour: the hero role typewriter, started when the loader
+          dispatches 'preloader:done'. Renders nothing of its own. */}
+      <TypingEffects />
+
+      {/* Page-wide behaviour: focus management for in-page `#` navigation.
+          Renders nothing of its own. */}
+      <AnchorNavFocus />
+
+      {/* About section behaviour: the encryption lock that gates #aboutContent
+          and starts its typewriter on unlock. Renders nothing of its own. */}
+      <EncryptionLock />
     </>
   );
 }
