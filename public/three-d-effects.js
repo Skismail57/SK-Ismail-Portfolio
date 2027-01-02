@@ -24,111 +24,8 @@
   // Reduced motion: leave the DOM untouched so the flat design renders as-is.
   if (reduce) return;
 
-  /**
-   * Bind pointer-tracked 3D tilt to an element.
-   *
-   * The element is rotated around X and Y by up to `max` degrees as the cursor
-   * travels across it. A rAF gate keeps the work to one transform write per
-   * frame; mouseleave clears the inline transform so CSS transitions it back.
-   *
-   * @param {HTMLElement} el
-   * @param {{max?: number, shadow?: number, scale?: number}} [opts]
-   */
-  function bindTilt(el, opts) {
-    opts = opts || {};
-    var max = typeof opts.max === 'number' ? opts.max : 10;
-    var shadow = typeof opts.shadow === 'number' ? opts.shadow : 0;
-    var scale = typeof opts.scale === 'number' ? opts.scale : 1;
-
-    var raf = 0;
-    var rx = 0;
-    var ry = 0;
-
-    function apply() {
-      raf = 0;
-      var t = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      if (scale !== 1) t += ' scale(' + scale + ')';
-      el.style.transform = t;
-    }
-
-    function onMove(e) {
-      var r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-
-      var px = (e.clientX - r.left) / r.width;   // 0 .. 1 across the element
-      var py = (e.clientY - r.top) / r.height;   // 0 .. 1 down the element
-
-      ry = (px - 0.5) * 2 * max;
-      rx = -(py - 0.5) * 2 * max;
-
-      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-
-      if (shadow) {
-        el.style.setProperty('--sh-x', ((px - 0.5) * 2 * shadow).toFixed(1));
-        el.style.setProperty('--sh-y', ((py - 0.5) * 2 * shadow).toFixed(1));
-      }
-
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    }
-
-    function reset() {
-      if (raf) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
-      }
-      el.style.transform = '';
-    }
-
-    el.addEventListener('mousemove', onMove, { passive: true });
-    el.addEventListener('mouseleave', reset, { passive: true });
-  }
-
-  /* ---------------------------------------------------------
-     Hero — 3D tilt on the name
-     The name carries an inline entrance animation, and CSS animations win
-     over inline styles, so the entrance is finished (and cleared) before the
-     tilt transform can take effect.
-     --------------------------------------------------------- */
-  function initHeroName() {
-    var el = document.querySelector('.hero-text-container .hero-name');
-    if (!el || el.dataset.tiltReady === '1') return;
-    el.dataset.tiltReady = '1';
-
-    var enabled = false;
-
-    function enable() {
-      if (enabled) return;
-      enabled = true;
-
-      // Clear the entrance animation so the tilt transform is not overridden
-      // by the (fill-forwards) keyframes.
-      el.style.animation = 'none';
-      el.style.opacity = '1';
-
-      el.classList.add('tilt-3d');
-      bindTilt(el, { max: 14, scale: 1.02 });
-    }
-
-    // Arm only after the loader has gone: a timer started at page load fires
-    // while the loader is still up and cancels the slide-in before it is seen.
-    function arm() {
-      el.addEventListener('animationend', enable, { once: true });
-      window.setTimeout(enable, 2000); // safety net if the event is missed
-    }
-    if (document.body.classList.contains('site-in')) arm();
-    else document.addEventListener('preloader:done', arm, { once: true });
-  }
-
-  /* ---------------------------------------------------------
-     My Skills — tilt + glare + dynamic shadow on each card
-     --------------------------------------------------------- */
-  function initServiceCards() {
-    var cards = document.querySelectorAll('.services-grid .service-card');
-    for (var i = 0; i < cards.length; i++) {
-      bindTilt(cards[i], { max: 9, shadow: 18 });
-    }
-  }
+  /* Hero-name tilt and skills-card tilt moved to
+     components/TiltEffects.tsx. The shared bindTilt helper went with them. */
 
   /* ---------------------------------------------------------
      Qualification — flip cards
@@ -750,8 +647,6 @@
 
   function init() {
     if (finePointer) {
-      initHeroName();
-      initServiceCards();
       initProjectCovers();
       initContactAvatar();
     }

@@ -16,6 +16,7 @@ import AnchorNavFocus from '../components/AnchorNavFocus';
 import ScrollEffects from '../components/ScrollEffects';
 import RevealObserver from '../components/RevealObserver';
 import SmoothScroll from '../components/SmoothScroll';
+import TiltEffects from '../components/TiltEffects';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -31,7 +32,8 @@ import SmoothScroll from '../components/SmoothScroll';
 // EncryptionLock owns the About lock; AnchorNavFocus owns in-page focus;
 // ScrollEffects owns the scroll-progress ring, the back-to-top arrow and the
 // active-section highlight; RevealObserver owns the reveal animations;
-// SmoothScroll owns in-page smooth scrolling.
+// SmoothScroll owns in-page smooth scrolling; TiltEffects owns the hero-name and
+// skills-card 3D tilt.
 export default function Page() {
   return (
     <>
@@ -232,6 +234,10 @@ export default function Page() {
       {/* Page-wide behaviour: smooth in-page scrolling for `#` anchors. Renders
           nothing of its own. */}
       <SmoothScroll />
+
+      {/* Page-wide behaviour: the pointer-tracked 3D tilt on the hero name and
+          the skills cards. Renders nothing of its own. */}
+      <TiltEffects />
     </>
   );
 }
