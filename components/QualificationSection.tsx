@@ -1,7 +1,8 @@
 // Qualification section — markup only, copied 1:1 from index.html:526-596.
 //
 // Same pattern as Experience: `.glow-card` + `.q-lottie[data-lottie="study"]`
-// are the hooks script.js uses for the pointer glow and the Lottie illustration.
+// are the hooks components/GlowEffects.tsx uses for the pointer glow, the Lottie
+// illustration and the card-column stagger.
 export default function QualificationSection() {
   return (
     <section id="qualification" className="qualification section">

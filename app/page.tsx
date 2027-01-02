@@ -9,6 +9,7 @@ import GallerySection from '../components/GallerySection';
 import ContactSection from '../components/ContactSection';
 import FooterSection from '../components/FooterSection';
 import BackgroundVideos from '../components/BackgroundVideos';
+import GlowEffects from '../components/GlowEffects';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -191,6 +192,11 @@ export default function Page() {
           (About / Technical Skills / Tech-Stack) and the hero clip. Renders
           nothing of its own. */}
       <BackgroundVideos />
+
+      {/* Page-wide behaviour: the pointer-tracked glow, the isometric Lottie
+          illustrations and the card-column stagger of the Experience and
+          Qualification sections. Renders nothing of its own. */}
+      <GlowEffects />
     </>
   );
 }

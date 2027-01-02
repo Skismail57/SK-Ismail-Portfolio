@@ -1,8 +1,9 @@
 // Experience section — markup only, copied 1:1 from index.html:294-380.
 //
-// The pointer-tracked glow on each `.glow-card` and the isometric Lottie in
-// `.q-lottie[data-lottie="experience"]` are both driven by script.js, exactly as
-// before; the class names and data attributes below are its hooks.
+// The pointer-tracked glow on each `.glow-card`, the isometric Lottie in
+// `.q-lottie[data-lottie="experience"]` and the card-column stagger are all
+// driven by components/GlowEffects.tsx; the class names and data attributes
+// below are its hooks.
 export default function ExperienceSection() {
   return (
     <section id="experience" className="experience section">

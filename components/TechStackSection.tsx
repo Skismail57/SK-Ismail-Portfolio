@@ -5,8 +5,8 @@
  * to live in script.js: the staggered entrance of the technology icons
  * (staggerSkillIcons) and the tap/click tooltips on `.skill-icon-box`.
  *
- * The `.bg-defer-video` background clip is still driven by script.js
- * (lazyBackgroundVideos), which owns every deferred background video on the page.
+ * The `.bg-defer-video` background clip is driven by components/BackgroundVideos.tsx,
+ * which owns every deferred background video on the page.
  *
  * Markup is byte-for-byte identical to the original — every class, title and
  * attribute is kept, only the grid container gained a ref.
