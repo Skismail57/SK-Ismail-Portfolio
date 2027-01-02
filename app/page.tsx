@@ -13,19 +13,25 @@ import GlowEffects from '../components/GlowEffects';
 import TypingEffects from '../components/TypingEffects';
 import EncryptionLock from '../components/EncryptionLock';
 import AnchorNavFocus from '../components/AnchorNavFocus';
+import ScrollEffects from '../components/ScrollEffects';
+import RevealObserver from '../components/RevealObserver';
+import SmoothScroll from '../components/SmoothScroll';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
 // Qualification → Projects → Gallery → Contact → footer, then the two global
 // floating widgets (scroll-progress ring and back-to-top arrow). Every section
 // is a markup-only port; the galaxy layer lives in app/layout.tsx and the
-// behaviour scripts (script.js, three-d-effects.js) are loaded from /public.
+// remaining behaviour script (three-d-effects.js) is loaded from /public.
 // ProjectsSection, GallerySection, TechStackSection and ContactSection are the
 // client components: they own the projects renderer, the gallery, the tech-icon
 // entrance/tooltips and the contact form. BackgroundVideos owns the deferred
 // background clips and the hero clip; GlowEffects owns the Experience/
 // Qualification glow, Lottie and stagger; TypingEffects owns the hero typewriter;
-// EncryptionLock owns the About lock; AnchorNavFocus owns in-page focus.
+// EncryptionLock owns the About lock; AnchorNavFocus owns in-page focus;
+// ScrollEffects owns the scroll-progress ring, the back-to-top arrow and the
+// active-section highlight; RevealObserver owns the reveal animations;
+// SmoothScroll owns in-page smooth scrolling.
 export default function Page() {
   return (
     <>
@@ -214,6 +220,18 @@ export default function Page() {
       {/* About section behaviour: the encryption lock that gates #aboutContent
           and starts its typewriter on unlock. Renders nothing of its own. */}
       <EncryptionLock />
+
+      {/* Page-wide behaviour: the scroll-progress ring, the back-to-top arrow and
+          the active-section highlight. Renders nothing of its own. */}
+      <ScrollEffects />
+
+      {/* Page-wide behaviour: the reveal animations for sections, skill cards and
+          gallery items. Renders nothing of its own. */}
+      <RevealObserver />
+
+      {/* Page-wide behaviour: smooth in-page scrolling for `#` anchors. Renders
+          nothing of its own. */}
+      <SmoothScroll />
     </>
   );
 }

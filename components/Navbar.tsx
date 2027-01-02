@@ -83,8 +83,11 @@ export default function Navbar() {
     if (overlay) overlay.addEventListener('click', onOverlayClick);
 
     // Once the page moves past the hero the header gets a mostly-solid
-    // background and a thin border; only the class is toggled here.
-    const updateScrolled = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+    // background and a thin border. This component is now the only owner of the
+    // `scrolled` class — the old unified scroll handler in script.js toggled the
+    // same class at >50px, and because it registered after this one it was its
+    // value that won. The threshold is kept at 50px so the look is unchanged.
+    const updateScrolled = () => nav.classList.toggle('scrolled', window.scrollY > 50);
     updateScrolled();
     window.addEventListener('scroll', updateScrolled, { passive: true });
 
