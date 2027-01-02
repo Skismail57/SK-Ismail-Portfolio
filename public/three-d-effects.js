@@ -10,10 +10,10 @@
  * pointer-only effects are additionally gated to fine pointers (desktop) so
  * touch visitors keep the flat, static design.
  *
- * Still owned here: the Projects cover parallax, the Contact avatar tilt and
- * the Contact particle burst. The hero-name and skills-card tilt live in
- * components/TiltEffects.tsx and the gallery coverflow in
- * components/Gallery3DEffects.tsx.
+ * Still owned here: the Contact avatar tilt and the Contact particle burst.
+ * The hero-name and skills-card tilt live in components/TiltEffects.tsx, the
+ * gallery coverflow in components/Gallery3DEffects.tsx and the Projects cover
+ * parallax in components/ProjectCoverEffects.tsx.
  */
 (function () {
   'use strict';
@@ -32,81 +32,8 @@
   /* Gallery coverflow (galleryCoverflow, buildGalleryItem, teardownGalleryItem
      and initGallery3D) moved to components/Gallery3DEffects.tsx. */
 
-  /* ---------------------------------------------------------
-     Projects — 3D parallax on the cover
-
-     Cards are re-rendered from scratch on every search/filter, so the
-     pointer handlers are delegated from the stack container instead of
-     being re-bound per card. Only custom properties are written; the
-     real `transform` stays in style.css so the reveal/hover transforms
-     on `.card` are never clobbered by an inline style.
-     --------------------------------------------------------- */
-  function initProjectCovers() {
-    var stack = document.getElementById('stack');
-    if (!stack) return;
-
-    var COVER_PROPS = ['--cov-x', '--cov-y', '--cov-ry', '--cov-rx'];
-    var current = null;     // the card currently under the pointer
-    var pendCard = null;
-    var pendX = 0;
-    var pendY = 0;
-    var raf = 0;
-
-    function clear(card) {
-      for (var i = 0; i < COVER_PROPS.length; i++) card.style.removeProperty(COVER_PROPS[i]);
-    }
-
-    function apply() {
-      raf = 0;
-      var card = pendCard;
-      if (!card || !card.isConnected) return;
-
-      var cover = card.querySelector('.cover');
-      if (!cover) return;
-
-      var r = cover.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-
-      var kx = ((pendX - r.left) / r.width - 0.5) * 2;
-      var ky = ((pendY - r.top) / r.height - 0.5) * 2;
-      if (kx > 1) kx = 1; else if (kx < -1) kx = -1;
-      if (ky > 1) ky = 1; else if (ky < -1) ky = -1;
-
-      // 2% of the cover's own size: comfortably inside the 3% per-side
-      // margin the image's 6% overscale provides, at any card width.
-      card.style.setProperty('--cov-x', (kx * r.width * 0.02).toFixed(1) + 'px');
-      card.style.setProperty('--cov-y', (ky * r.height * 0.02).toFixed(1) + 'px');
-      card.style.setProperty('--cov-ry', (kx * 2.5).toFixed(2) + 'deg');
-      card.style.setProperty('--cov-rx', (-ky * 2.5).toFixed(2) + 'deg');
-    }
-
-    stack.addEventListener('mousemove', function (e) {
-      var card = e.target.closest ? e.target.closest('.card') : null;
-
-      if (current && current !== card) {
-        clear(current);
-        current = null;
-      }
-      if (!card) {
-        pendCard = null;
-        return;
-      }
-
-      current = card;
-      pendCard = card;
-      pendX = e.clientX;
-      pendY = e.clientY;
-      if (!raf) raf = window.requestAnimationFrame(apply);
-    }, { passive: true });
-
-    stack.addEventListener('mouseleave', function () {
-      if (current) {
-        clear(current);
-        current = null;
-      }
-      pendCard = null;
-    }, { passive: true });
-  }
+  /* Projects cover parallax (initProjectCovers) moved to
+     components/ProjectCoverEffects.tsx. */
 
   /* ---------------------------------------------------------
      Contact — 3D holographic avatar
@@ -260,7 +187,6 @@
 
   function init() {
     if (finePointer) {
-      initProjectCovers();
       initContactAvatar();
     }
 

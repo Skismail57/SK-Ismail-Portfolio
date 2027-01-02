@@ -18,6 +18,7 @@ import RevealObserver from '../components/RevealObserver';
 import SmoothScroll from '../components/SmoothScroll';
 import TiltEffects from '../components/TiltEffects';
 import Gallery3DEffects from '../components/Gallery3DEffects';
+import ProjectCoverEffects from '../components/ProjectCoverEffects';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
@@ -34,7 +35,8 @@ import Gallery3DEffects from '../components/Gallery3DEffects';
 // ScrollEffects owns the scroll-progress ring, the back-to-top arrow and the
 // active-section highlight; RevealObserver owns the reveal animations;
 // SmoothScroll owns in-page smooth scrolling; TiltEffects owns the hero-name and
-// skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel.
+// skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel;
+// ProjectCoverEffects owns the Projects cover parallax.
 export default function Page() {
   return (
     <>
@@ -245,6 +247,11 @@ export default function Page() {
           matching the original script.js → three-d-effects.js order. Renders
           nothing of its own. */}
       <Gallery3DEffects />
+
+      {/* Projects behaviour: the pointer-tracked 3D parallax on each project
+          cover, delegated from #stack so it survives the search/filter
+          re-renders. Renders nothing of its own. */}
+      <ProjectCoverEffects />
     </>
   );
 }
