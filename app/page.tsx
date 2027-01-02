@@ -20,13 +20,15 @@ import TiltEffects from '../components/TiltEffects';
 import Gallery3DEffects from '../components/Gallery3DEffects';
 import ProjectCoverEffects from '../components/ProjectCoverEffects';
 import ContactAvatarTilt from '../components/ContactAvatarTilt';
+import ContactParticles from '../components/ContactParticles';
 
 // The single-page route, assembled in the exact DOM order of the original
 // index.html: header → hero → About → Experience → Tech-Stack → My Skills →
 // Qualification → Projects → Gallery → Contact → footer, then the two global
 // floating widgets (scroll-progress ring and back-to-top arrow). Every section
-// is a markup-only port; the galaxy layer lives in app/layout.tsx and the
-// remaining behaviour script (three-d-effects.js) is loaded from /public.
+// is a markup-only port; the galaxy layer lives in app/layout.tsx and every 3D
+// behaviour now runs as a React client component (public/three-d-effects.js is a
+// no-op tombstone).
 // ProjectsSection, GallerySection, TechStackSection and ContactSection are the
 // client components: they own the projects renderer, the gallery, the tech-icon
 // entrance/tooltips and the contact form. BackgroundVideos owns the deferred
@@ -38,7 +40,8 @@ import ContactAvatarTilt from '../components/ContactAvatarTilt';
 // SmoothScroll owns in-page smooth scrolling; TiltEffects owns the hero-name and
 // skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel;
 // ProjectCoverEffects owns the Projects cover parallax; ContactAvatarTilt owns
-// the Contact avatar tilt.
+// the Contact avatar tilt; ContactParticles owns the Contact message-particle
+// burst (window.__contactBurst).
 export default function Page() {
   return (
     <>
@@ -260,6 +263,11 @@ export default function Page() {
           3D state class (.contact-3d-on) stays owned by three-scenes.js.
           Renders nothing of its own. */}
       <ContactAvatarTilt />
+
+      {/* Contact behaviour: the message-particle burst released on a successful
+          submit. Publishes window.__contactBurst, which ContactSection calls.
+          Renders nothing of its own. */}
+      <ContactParticles />
     </>
   );
 }
