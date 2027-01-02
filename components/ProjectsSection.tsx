@@ -77,9 +77,9 @@ const PROJECTS: Project[] = [
     image: 'images/portfolio cover image.png',
     coverRatio: '1783 / 826',
     live: 'https://sk-ismail-portfolio.onrender.com/',
-    tools: ['html5', 'css3', 'javascript', 'nodejs', 'express', 'mongodb', 'githubactions'],
+    tools: ['nextjs', 'react', 'typescript', 'nodejs', 'express', 'mongodb'],
     category: 'Web Development',
-    desc: 'A production-grade personal portfolio built from scratch with vanilla HTML5, CSS3 and JavaScript on the front end and a Node.js/Express API backed by MongoDB. It pairs a WebGL star-field, scroll-driven reveals and a flowing hero with a secure admin panel for live content management, a certificate gallery with lightbox, and a validated contact pipeline. Engineered for speed, accessibility and pixel-perfect responsiveness from 320px to 2560px.',
+    desc: 'My developer portfolio built with Next.js 16, React 19 and TypeScript, featuring a WebGL galaxy, Three.js scenes and Lottie animations. Backed by a Node.js + Express API and MongoDB, with an admin panel secured by email 2FA.',
   },
   {
     title: 'UPI Fraud Detection Using Machine Learning',
