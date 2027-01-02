@@ -10,7 +10,9 @@
  *  - text rendered below 12px
  *  - fixed widths wider than the viewport
  *
- * Usage: node scripts/audit-mobile.mjs [--json]
+ * Checks the built site, so run `npm run next:build` first.
+ *
+ * Usage: npm run audit-mobile [-- --json]
  */
 import { chromium } from 'playwright';
 import { createServer } from 'http';
@@ -19,7 +21,8 @@ import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const root = join(__dirname, '..');
+// The page the server actually publishes is the Next.js export in out/.
+const siteRoot = join(__dirname, '..', 'out');
 
 const mime = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -32,7 +35,7 @@ const mime = {
 function serve(req, res) {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
   const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const file = join(root, rel);
+  const file = join(siteRoot, rel);
   try {
     const data = readFileSync(file);
     res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });

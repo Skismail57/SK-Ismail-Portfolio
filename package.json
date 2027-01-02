@@ -10,7 +10,11 @@
     "next:build": "next build",
     "check": "node scripts/check-syntax.mjs",
     "test": "node --test",
-    "optimize-images": "node scripts/optimize-images.mjs"
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "check-nav": "node scripts/check-nav.mjs",
+    "check-overflow": "node scripts/check-overflow.mjs",
+    "audit-mobile": "node scripts/audit-mobile.mjs",
+    "audit-detail": "node scripts/audit-detail.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -34,6 +38,7 @@
     "ffmpeg-static": "^5.3.0",
     "next": "^16.5.3",
     "nodemon": "^3.0.1",
+    "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.5",

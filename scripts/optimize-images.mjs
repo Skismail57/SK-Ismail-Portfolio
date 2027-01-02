@@ -32,8 +32,10 @@
  *   npm run optimize-images          # skips variants that are already current
  *   npm run optimize-images -- --force
  *
- * If a variant is missing the page still renders: script.js swaps the cover
- * back to the original PNG on `error`.
+ * Reads the built site (out/index.html), so run `npm run next:build` first.
+ * If a variant is missing the page still renders: the master PNG stays as the
+ * cover's `src`, so a browser without srcset — or one whose variant request
+ * fails — still gets the original.
  */
 import { readFileSync, writeFileSync, statSync, existsSync, rmSync } from 'fs';
 import { join, dirname, basename, extname } from 'path';
@@ -41,13 +43,15 @@ import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Every asset below is served out of public/ (the Next.js static directory).
+const publicDir = join(root, 'public');
 const force = process.argv.includes('--force');
 
-// Cover sources are read out of script.js so the project keeps exactly one
-// list of project images.
-const scriptSrc = readFileSync(join(root, 'script.js'), 'utf8');
-const covers = [...scriptSrc.matchAll(/image:\s*"(images\/[^"]+)"/g)].map((m) => m[1]);
-if (!covers.length) throw new Error('No cover images found in script.js');
+// Cover sources are read out of the projects component so the project keeps
+// exactly one list of project images.
+const projectsSrc = readFileSync(join(root, 'components', 'ProjectsSection.tsx'), 'utf8');
+const covers = [...projectsSrc.matchAll(/image:\s*'([^']*images\/[^']+\.png)'/g)].map((m) => m[1]);
+if (!covers.length) throw new Error('No cover images found in components/ProjectsSection.tsx');
 
 // The single portrait is shared by the About and the Contact section.
 const portraits = ['images/your-photo.png'];
@@ -56,7 +60,7 @@ const portraits = ['images/your-photo.png'];
 const COVER_WIDTHS = [640, 1280];
 const PORTRAIT_WIDTHS = [800, 1400];
 
-/** Must stay identical to `slug()` in script.js — that is how srcset finds these. */
+/** Must stay identical to `slug()` in components/ProjectsSection.tsx — that is how srcset finds these. */
 const slug = (file) =>
   basename(file, extname(file))
     .toLowerCase()
@@ -69,11 +73,18 @@ const SCREENSHOT = { nearLossless: true, quality: 60, effort: 6 };
 const PHOTO = { quality: 92, effort: 6, chromaSubsampling: '4:4:4' };
 
 // Certificate gallery scans + the hero backdrop. These are referenced straight
-// from index.html, so a same-name `.webp` sibling is written next to each PNG
-// and wired up as a <picture> source (the PNG stays as the fallback).
-const htmlSrc = readFileSync(join(root, 'index.html'), 'utf8');
+// from the rendered page, so the list is taken from the built export rather
+// than from any single component; a same-name `.webp` sibling is written next
+// to each PNG and wired up as a <picture> source (the PNG stays the fallback).
+const outHtml = join(root, 'out', 'index.html');
+if (!existsSync(outHtml)) throw new Error('out/index.html not found — run `npm run next:build` first.');
+// Attribute values are HTML-escaped in the export, so `&` comes back as `&amp;`.
+const htmlSrc = readFileSync(outHtml, 'utf8').replace(/&amp;/g, '&');
+/** '/images/x.png' -> 'images/x.png', so every path below has one shape. */
+const rel = (p) => p.replace(/^\/+/, '');
+
 const inlinePngs = [
-  ...new Set([...htmlSrc.matchAll(/<img\s+src="(images\/[^"]+\.png)"/g)].map((m) => m[1]))
+  ...new Set([...htmlSrc.matchAll(/<img[^>]+src="(\/images\/[^"]+\.png)"/g)].map((m) => rel(m[1])))
 ].filter((f) => !covers.includes(f) && !portraits.includes(f));
 
 const INLINE_MAX = 1600; // widest a certificate is ever painted (lightbox zoom)
@@ -93,10 +104,10 @@ const BACKDROP_ENCODERS = [{ quality: 90, effort: 6 }];
 const ICON_MAX = 256;
 const ICON_ENCODERS = [{ nearLossless: true, quality: 60, effort: 6 }];
 
-// Large icon PNGs referenced straight from index.html.
+// Large icon PNGs referenced straight from the rendered page.
 const iconPngs = [
   ...new Set(
-    [...htmlSrc.matchAll(/<img[^>]+src="(public\/icons\/skills\/[^"]+\.png)"/g)].map((m) => m[1])
+    [...htmlSrc.matchAll(/<img[^>]+src="(\/icons\/skills\/[^"]+\.png)"/g)].map((m) => rel(m[1]))
   )
 ];
 
@@ -107,7 +118,7 @@ const inlineTotals = { source: 0, out: 0 };
 const iconTotals = { source: 0, out: 0 };
 
 async function build(rel, widths, encode) {
-  const src = join(root, rel);
+  const src = join(publicDir, rel);
   if (!existsSync(src)) {
     console.log(`  ! MISSING  ${rel}`);
     return;
@@ -147,9 +158,9 @@ function score(n) {
   return Math.round(n).toString();
 }
 
-/** Write a same-name `.webp` sibling for a single PNG referenced from index.html. */
+/** Write a same-name `.webp` sibling for a single PNG referenced from the page. */
 async function buildSibling(rel, encoders, maxWidth, totals) {
-  const src = join(root, rel);
+  const src = join(publicDir, rel);
   if (!existsSync(src)) {
     console.log(`  ! MISSING  ${rel}`);
     return;

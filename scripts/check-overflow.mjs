@@ -5,12 +5,14 @@ import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const root = join(__dirname, '..');
+// The portfolio is the Next.js export in out/, so run `npm run next:build`
+// first. The repository root is kept as a fallback so the standalone pages
+// that are not part of the export can still be checked.
+const roots = [join(__dirname, '..', 'out'), join(__dirname, '..')];
 
 // Target page is the first CLI argument, e.g.
-//   node scripts/check-overflow.mjs "/Animated Login Lamp/index.html"
-//   node scripts/check-overflow.mjs "/admin-dashboard.html"
-// Defaults to the portfolio root.
+//   npm run check-overflow                              # the portfolio
+//   npm run check-overflow -- "/Animated Login Lamp/index.html"
 const target = process.argv[2] || '/';
 
 const mime = {
@@ -35,15 +37,19 @@ const mime = {
 function serve(req, res) {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
   const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const path = join(root, rel);
-  try {
-    const data = readFileSync(path);
-    res.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream' });
-    res.end(data);
-  } catch {
-    res.writeHead(404);
-    res.end('Not found');
+  for (const root of roots) {
+    const path = join(root, rel);
+    try {
+      const data = readFileSync(path);
+      res.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream' });
+      res.end(data);
+      return;
+    } catch {
+      // Not in this root — try the next one.
+    }
   }
+  res.writeHead(404);
+  res.end('Not found');
 }
 
 // Required responsive test matrix (portrait + landscape + large desktop).

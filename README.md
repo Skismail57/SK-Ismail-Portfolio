@@ -146,7 +146,13 @@ Fill in `.env` before starting. The admin account is only created when `DEFAULT_
 | `npm run optimize-images` | Prepares the photographs (see section 6). |
 | `npm run check` | Checks every JavaScript file for syntax mistakes. |
 | `npm test` | Runs the unit and backend smoke tests. |
+| `npm run check-nav` | Opens the built site in a phone-sized browser and checks the menu opens, closes on Escape and on a link tap, and every link is a full-size tap target. |
+| `npm run check-overflow` | Opens the built site at 15 screen sizes and fails if the page ever scrolls sideways. |
+| `npm run audit-mobile` | A deep mobile report: sideways overflow, clipped text, overlapping blocks, small tap targets, tiny text. |
+| `npm run audit-detail` | Prints the measured geometry of every section at one screen size, for chasing a layout problem. |
 | `npm audit --omit=dev` | Lists known security advisories in the packages used in production. |
+
+The four browser commands above (`check-nav`, `check-overflow`, `audit-mobile`, `audit-detail`) read the **built** site, so run `npm run next:build` first. The browser they drive is a one-time install: `npx playwright install chromium`.
 
 ---
 
@@ -248,9 +254,14 @@ The original single-file site (`index.html`, `script.js`, `three-d-effects.js`, 
 
 | File | What it is for |
 | --- | --- |
-| [optimize-images.mjs](scripts/optimize-images.mjs) | Run by `npm run optimize-images`. Makes the WebP versions and the smaller widths of every photograph. |
+| [optimize-images.mjs](scripts/optimize-images.mjs) | Run by `npm run optimize-images`. Makes the WebP versions and the smaller widths of every photograph. Reads the cover list from `components/ProjectsSection.tsx` and the rest of the images from the built `out/index.html`. |
 | [check-syntax.mjs](scripts/check-syntax.mjs) | Run by `npm run check`. Walks every JavaScript file and reports syntax errors. |
-| `audit-detail.mjs`, `audit-mobile.mjs`, `responsive-check.mjs`, `check-nav.mjs`, `check-overflow.mjs` | Browser-based checks I run while working: how the page looks on phones, whether anything overflows sideways, whether every menu link lands on a real section. |
+| [check-nav.mjs](scripts/check-nav.mjs) | Run by `npm run check-nav`. Opens the built site at eight widths and checks the menu opens, closes and stays inside the screen. |
+| [check-overflow.mjs](scripts/check-overflow.mjs) | Run by `npm run check-overflow`. Fails if the page scrolls sideways at any of 15 screen sizes. Takes an optional page path, so it can also check a standalone page from the repository root. |
+| [audit-mobile.mjs](scripts/audit-mobile.mjs) | Run by `npm run audit-mobile`. The long mobile report — overflow, clipped text, overlaps, small tap targets, tiny text. Add `-- --json` for machine-readable output. |
+| [audit-detail.mjs](scripts/audit-detail.mjs) | Run by `npm run audit-detail`. Dumps the geometry of every section at one width, for tracking down a layout problem. |
+
+All four browser scripts serve the built site out of `out/` over a local HTTP server, so they need `npm run next:build` first. They use the `playwright` package (a dev dependency).
 
 ### `Admin Panel/` — the private control room
 
@@ -330,10 +341,10 @@ The **projects** are the exception. They are stored in the database and can be e
 
 ## 6. Changing your photo
 
-1. Replace `images/your-photo.png` with your largest original.
-2. Run `npm run optimize-images`.
+1. Replace `public/images/your-photo.png` with your largest original.
+2. Run `npm run next:build`, then `npm run optimize-images`.
 
-That rebuilds `images/your-photo-800.webp` and `images/your-photo-1400.webp`, which the About section picks up automatically.
+That rebuilds `public/images/your-photo-800.webp` and `public/images/your-photo-1400.webp`, which the About section picks up automatically.
 
 Worth knowing: enlarging a photo cannot add detail the camera never captured. The script only ever shrinks — it never stretches a photo beyond its real pixels, because that only makes it blurrier.
 

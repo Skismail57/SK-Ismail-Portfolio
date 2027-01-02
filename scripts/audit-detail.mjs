@@ -1,6 +1,8 @@
 /**
  * Detailed per-section geometry dump at a given width.
- * Usage: node scripts/audit-detail.mjs [width] [height]
+ * Checks the built site, so run `npm run next:build` first.
+ *
+ * Usage: npm run audit-detail [-- 390 844]
  */
 import { chromium } from 'playwright';
 import { createServer } from 'http';
@@ -9,12 +11,13 @@ import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const root = join(__dirname, '..');
+// The page the server actually publishes is the Next.js export in out/.
+const siteRoot = join(__dirname, '..', 'out');
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webm': 'video/webm', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 function serve(req, res) {
   const p = decodeURIComponent(req.url.split('?')[0]);
   const rel = p === '/' ? 'index.html' : p.replace(/^\/+/, '');
-  try { const d = readFileSync(join(root, rel)); res.writeHead(200, { 'Content-Type': mime[extname(join(root, rel))] || 'application/octet-stream' }); res.end(d); }
+  try { const d = readFileSync(join(siteRoot, rel)); res.writeHead(200, { 'Content-Type': mime[extname(join(siteRoot, rel))] || 'application/octet-stream' }); res.end(d); }
   catch { res.writeHead(404); res.end('nf'); }
 }
 
