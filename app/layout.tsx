@@ -41,26 +41,6 @@ export const viewport: Viewport = {
   themeColor: '#667eea',
 };
 
-// Verbatim port of the inline <script type="module"> at index.html:983-1001: the
-// WebGL encryption-lock scene (three-scenes.js + ~2 MB of vendored Three.js) is
-// imported once the browser is idle, and skipped entirely under reduced motion
-// or when WebGL is unavailable. The dynamic import() works from a classic
-// script, so no `type="module"` is required. Path rebased to root-absolute.
-const THREE_SCENES_IDLE_LOADER = `
-(function () {
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-  try {
-    var c = document.createElement('canvas');
-    if (!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))) return;
-  } catch (e) { return; }
-
-  function load() { import('/three-scenes.js?v=4'); }
-  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2500 });
-  else setTimeout(load, 1200);
-})();
-`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -119,13 +99,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             still carries the old behaviour. The inline behaviour scripts that
             used to sit in this file are client components too (AboutReadMore.tsx,
             ProjectsChips.tsx, RumBeacon.tsx, ServiceWorkerRegistration.tsx), so
-            their <Script> tags are gone. */}
+            their <Script> tags are gone; the WebGL 3D layer and the idle-loader
+            that booted it are now components/ThreeScenes.tsx, which still fetches
+            the vendored Three.js lazily under the same reduced-motion/WebGL gate. */}
         <Script id="script" src="/script.js?v=124" strategy="afterInteractive" />
         <Script id="galaxy-stars-script" src="/galaxy-stars.js?v=37" strategy="afterInteractive" />
         <Script id="three-d-effects" src="/three-d-effects.js?v=21" strategy="afterInteractive" />
-        <Script id="three-scenes-idle-loader" strategy="afterInteractive">
-          {THREE_SCENES_IDLE_LOADER}
-        </Script>
       </body>
     </html>
   );

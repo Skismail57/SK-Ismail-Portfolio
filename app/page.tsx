@@ -22,6 +22,7 @@ import Gallery3DEffects from '../components/Gallery3DEffects';
 import ProjectCoverEffects from '../components/ProjectCoverEffects';
 import ContactAvatarTilt from '../components/ContactAvatarTilt';
 import ContactParticles from '../components/ContactParticles';
+import ThreeScenes from '../components/ThreeScenes';
 import AboutReadMore from '../components/AboutReadMore';
 import ProjectsChips from '../components/ProjectsChips';
 import RumBeacon from '../components/RumBeacon';
@@ -47,7 +48,8 @@ import ServiceWorkerRegistration from '../components/ServiceWorkerRegistration';
 // skills-card 3D tilt; Gallery3DEffects owns the gallery coverflow carousel;
 // ProjectCoverEffects owns the Projects cover parallax; ContactAvatarTilt owns
 // the Contact avatar tilt; ContactParticles owns the Contact message-particle
-// burst (window.__contactBurst); AboutReadMore owns the phone "Read more"
+// burst (window.__contactBurst); ThreeScenes owns the WebGL 3D layer (the About
+// lock hook and the Contact hologram); AboutReadMore owns the phone "Read more"
 // toggle; ProjectsChips owns the "+N" chip and sticky-stack fit; RumBeacon owns
 // the /api/rum Core Web Vitals beacon; ServiceWorkerRegistration registers
 // /sw.js in production.
@@ -274,7 +276,7 @@ export default function Page() {
 
       {/* Contact behaviour: tilts the holographic avatar towards the cursor
           across the left column. Only writes --av-rx/--av-ry; the section's
-          3D state class (.contact-3d-on) stays owned by three-scenes.js.
+          3D state class (.contact-3d-on) stays owned by ThreeScenes.
           Renders nothing of its own. */}
       <ContactAvatarTilt />
 
@@ -282,6 +284,12 @@ export default function Page() {
           submit. Publishes window.__contactBurst, which ContactSection calls.
           Renders nothing of its own. */}
       <ContactParticles />
+
+      {/* Page-wide behaviour: the WebGL 3D layer (About lock hook + Contact
+          hologram). Boots once the browser is idle and fetches the vendored
+          Three.js lazily, under the same reduced-motion/WebGL gate as the
+          original public/three-scenes.js. Renders nothing of its own. */}
+      <ThreeScenes />
 
       {/* About behaviour: clamps the copy and wires the phone "Read more"
           toggle. Renders nothing of its own. */}
